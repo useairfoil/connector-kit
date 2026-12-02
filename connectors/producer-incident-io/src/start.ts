@@ -12,6 +12,7 @@ import { Command } from "effect/cli";
 import * as IncidentIoClient from "./client/client";
 import { IncidentIoConnector } from "./index";
 import { IncidentIoConnectionConfigDef, IncidentIoWebhookConfigDef } from "./manifest";
+import { tableSchemas } from "./tables";
 
 const ConnectorLayer = IncidentIoConnector.layerConfig(
   IncidentIoConnector.IncidentIoConfigDef.config,
@@ -55,4 +56,9 @@ export const webhookCommand = ConnectorApp.makeWebhookCommand(
 
 export const checkCommand = ConnectorApp.makeCheckCommand(
   IncidentIoConnector.resources.pipe(Effect.provide(ConnectionLayer)),
+);
+
+export const deleteTablesCommand = ConnectorApp.makeDeleteTablesCommand(tableSchemas).pipe(
+  Command.provide(StateStoreLayer),
+  Command.provide(RuntimeConfig.layerHosted()),
 );

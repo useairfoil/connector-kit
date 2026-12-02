@@ -502,6 +502,9 @@ importers:
       iceberg-js:
         specifier: 'catalog:'
         version: 1.0.0
+      nice-grpc-common:
+        specifier: 'catalog:'
+        version: 2.0.3
     devDependencies:
       '@effect/vitest':
         specifier: 'catalog:'

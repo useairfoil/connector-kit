@@ -10,6 +10,7 @@ import { Config, Effect, Layer, Logger, Schema } from "effect";
 import { Command } from "effect/cli";
 
 import { GoogleAnalyticsConnector } from "./index";
+import { tableSchemas } from "./tables";
 
 const ConnectorLayer = GoogleAnalyticsConnector.layerConfig(
   GoogleAnalyticsConnector.GoogleAnalyticsConfigDef.config,
@@ -47,4 +48,9 @@ export const checkCommand = ConnectorApp.makeCheckCommand(
     Effect.map((connector) => connector.resources),
     Effect.provide(ConnectorLayer),
   ),
+);
+
+export const deleteTablesCommand = ConnectorApp.makeDeleteTablesCommand(tableSchemas).pipe(
+  Command.provide(StateStoreLayer),
+  Command.provide(RuntimeConfig.layerHosted()),
 );

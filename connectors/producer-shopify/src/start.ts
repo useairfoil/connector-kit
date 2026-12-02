@@ -13,6 +13,7 @@ import * as ShopifyAuth from "./api/auth";
 import * as ShopifyApiClient from "./api/client";
 import { ShopifyConnector } from "./index";
 import { ShopifyConnectionConfigDef, ShopifyWebhookConfigDef } from "./manifest";
+import { tableSchemas } from "./tables";
 
 const ConnectorLayer = ShopifyConnector.layerConfig(ShopifyConnector.ShopifyConfigDef.config);
 
@@ -59,4 +60,9 @@ export const webhookCommand = ConnectorApp.makeWebhookCommand(
 
 export const checkCommand = ConnectorApp.makeCheckCommand(
   ShopifyConnector.resources.pipe(Effect.provide(ConnectionLayer)),
+);
+
+export const deleteTablesCommand = ConnectorApp.makeDeleteTablesCommand(tableSchemas).pipe(
+  Command.provide(StateStoreLayer),
+  Command.provide(RuntimeConfig.layerHosted()),
 );

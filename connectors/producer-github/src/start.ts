@@ -12,6 +12,7 @@ import { Command } from "effect/cli";
 import * as GitHubClient from "./client/client";
 import { GitHubConnector } from "./index";
 import { GitHubConnectionConfigDef, GitHubWebhookConfigDef } from "./manifest";
+import { tableSchemas } from "./tables";
 
 const ConnectorLayer = GitHubConnector.layerConfig(GitHubConnector.GitHubConfigDef.config);
 const TelemetryLayer = Telemetry.layerOtlp();
@@ -53,4 +54,9 @@ export const webhookCommand = ConnectorApp.makeWebhookCommand(
 
 export const checkCommand = ConnectorApp.makeCheckCommand(
   GitHubConnector.resources.pipe(Effect.provide(ConnectionLayer)),
+);
+
+export const deleteTablesCommand = ConnectorApp.makeDeleteTablesCommand(tableSchemas).pipe(
+  Command.provide(StateStoreLayer),
+  Command.provide(RuntimeConfig.layerHosted()),
 );

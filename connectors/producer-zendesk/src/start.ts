@@ -10,6 +10,7 @@ import { Config, Effect, Layer, Logger, Schema } from "effect";
 import { Command } from "effect/cli";
 
 import { ZendeskConnector } from "./index";
+import { tableSchemas } from "./tables";
 
 const ConnectorLayer = ZendeskConnector.layerConfig(ZendeskConnector.ZendeskConfigDef.config);
 const TelemetryLayer = Telemetry.layerOtlp();
@@ -45,4 +46,9 @@ export const checkCommand = ConnectorApp.makeCheckCommand(
     Effect.map((connector) => connector.resources),
     Effect.provide(ConnectorLayer),
   ),
+);
+
+export const deleteTablesCommand = ConnectorApp.makeDeleteTablesCommand(tableSchemas).pipe(
+  Command.provide(StateStoreLayer),
+  Command.provide(RuntimeConfig.layerHosted()),
 );

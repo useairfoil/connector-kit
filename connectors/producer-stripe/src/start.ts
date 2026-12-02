@@ -11,6 +11,7 @@ import { Command } from "effect/cli";
 
 import { StripeClient, StripeConnector } from "./index";
 import { StripeConnectionConfigDef, StripeWebhookConfigDef } from "./manifest";
+import { tableSchemas } from "./tables";
 
 const ConnectorLayer = StripeConnector.layerConfig(StripeConnector.StripeConfigDef.config);
 const TelemetryLayer = Telemetry.layerOtlp();
@@ -52,4 +53,9 @@ export const webhookCommand = ConnectorApp.makeWebhookCommand(
 
 export const checkCommand = ConnectorApp.makeCheckCommand(
   StripeConnector.resources.pipe(Effect.provide(ConnectionLayer)),
+);
+
+export const deleteTablesCommand = ConnectorApp.makeDeleteTablesCommand(tableSchemas).pipe(
+  Command.provide(StateStoreLayer),
+  Command.provide(RuntimeConfig.layerHosted()),
 );

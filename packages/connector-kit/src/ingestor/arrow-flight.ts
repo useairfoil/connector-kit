@@ -1,8 +1,8 @@
 import type { RecordBatch, TypeMap } from "apache-arrow";
 import type { TableIdentifier } from "iceberg-js";
 
-import { CatalogManager } from "@useairfoil/api";
-import { Config, Effect, Layer } from "effect";
+import { CatalogManager, type Ingestor as EngineIngestor } from "@useairfoil/api";
+import { Config, Effect, Layer, Schedule, ScopedRef, Semaphore } from "effect";
 import { FetchHttpClient } from "effect/http";
 
 import type { TableSource } from "../core/types";
@@ -61,28 +61,48 @@ export const layerArrowFlight = <const Source extends TableSource>(
 
       const entries = new Map<string, IngestorEntry>();
       for (const { resource, identifier, encode } of prepared) {
-        const ingestor = yield* manager
-          .ingestor({
-            catalog: config.catalog,
-            namespace: identifier.namespace,
-            table: identifier.name,
-          })
-          .pipe(
-            Effect.mapError((cause) =>
-              connectorError(`Failed to open ingestor for ${resource}`, cause),
+        const open = manager.ingestor({
+          catalog: config.catalog,
+          namespace: identifier.namespace,
+          table: identifier.name,
+        });
+        const current = yield* ScopedRef.fromAcquire(open).pipe(
+          Effect.mapError((cause) =>
+            connectorError(`Failed to open ingestor for ${resource}`, cause),
+          ),
+        );
+        const reopening = yield* Semaphore.make(1);
+
+        // A fenced stream fails every push, so only the first push to see it opens a new one.
+        const reopen = (fenced: EngineIngestor.Ingestor) =>
+          reopening.withPermit(
+            ScopedRef.get(current).pipe(
+              Effect.flatMap((ingestor) =>
+                ingestor === fenced ? ScopedRef.set(current, open) : Effect.void,
+              ),
             ),
           );
 
         entries.set(resource, {
           encode,
           push: (batch) =>
-            ingestor
-              .push(batch)
-              .pipe(
-                Effect.mapError((cause) =>
-                  connectorError(`Failed to ingest rows for ${resource}`, cause),
-                ),
+            ScopedRef.get(current).pipe(
+              Effect.flatMap((ingestor) =>
+                ingestor
+                  .push(batch)
+                  .pipe(
+                    Effect.tapError((error) => (error.fenced ? reopen(ingestor) : Effect.void)),
+                  ),
               ),
+              Effect.retry({
+                while: (error) => error.fenced ?? false,
+                times: 3,
+                schedule: Schedule.spaced("1 second"),
+              }),
+              Effect.mapError((cause) =>
+                connectorError(`Failed to ingest rows for ${resource}`, cause),
+              ),
+            ),
         });
       }
 

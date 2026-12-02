@@ -32,6 +32,8 @@ export const make = Effect.fnUntraced(function* (
     HttpClient.mapRequest(HttpClientRequest.acceptJson),
   );
   const catalogPath = (id: string) => `/catalogs/${encodeURIComponent(id)}`;
+  const tablePath = (catalogId: string, tableUuid: string) =>
+    `${catalogPath(catalogId)}/by-uuid/${encodeURIComponent(tableUuid)}`;
 
   const execute = (request: HttpClientRequest.HttpClientRequest) =>
     client.execute(request).pipe(
@@ -114,9 +116,7 @@ export const make = Effect.fnUntraced(function* (
     getTableStatus: (catalogId: string, tableUuid: string) =>
       decodeJson(
         TableStatus,
-        HttpClientRequest.get(
-          `${catalogPath(catalogId)}/by-uuid/${encodeURIComponent(tableUuid)}/status`,
-        ),
+        HttpClientRequest.get(`${tablePath(catalogId, tableUuid)}/status`),
         "Table status response was not valid JSON",
       ),
 
@@ -133,6 +133,11 @@ export const make = Effect.fnUntraced(function* (
           Effect.flatMap(execute),
           Effect.asVoid,
         ),
+      ),
+
+    deleteTable: (catalogId: string, tableUuid: string) =>
+      Effect.scoped(execute(HttpClientRequest.delete(tablePath(catalogId, tableUuid)))).pipe(
+        Effect.asVoid,
       ),
 
     getIcebergCatalog: (id: string) =>

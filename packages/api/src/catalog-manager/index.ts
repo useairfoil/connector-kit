@@ -42,6 +42,10 @@ export const getTableStatus = (...args: CatalogManagerFnParams<"getTableStatus">
 export const updateTable = (...args: CatalogManagerFnParams<"updateTable">) =>
   CatalogManager.use((service) => service.updateTable(...args));
 
+/** Queues removal of a table's engine data and metadata; the Iceberg table is kept. */
+export const deleteTable = (...args: CatalogManagerFnParams<"deleteTable">) =>
+  CatalogManager.use((service) => service.deleteTable(...args));
+
 /** Connects directly to the registered upstream catalog; the caller needs network access. */
 export const getIcebergCatalog = (
   ...args: CatalogManagerFnParams<"getIcebergCatalog">

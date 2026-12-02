@@ -126,12 +126,25 @@ export const layerKeyValueStore: Layer.Layer<StateStore, never, KeyValueStore.Ke
           .remove(resourceErrorKey(resource, source))
           .pipe(mapStoreError("clear", resource));
 
+      const deleteResourceState = (resource: string) =>
+        Effect.forEach(
+          [
+            resourceComponentKey(resource, "backfill"),
+            resourceComponentKey(resource, "changes"),
+            resourceErrorKey(resource, "backfill"),
+            resourceErrorKey(resource, "changes"),
+          ],
+          keyValueStore.remove,
+          { discard: true },
+        ).pipe(mapStoreError("clear", resource));
+
       return StateStore.of({
         getResourceState,
         setBackfillState,
         setChangesState,
         setResourceError,
         clearResourceError,
+        deleteResourceState,
       });
     }),
   );

@@ -12,6 +12,7 @@ import { Command } from "effect/cli";
 import * as PolarApiClient from "./api";
 import { PolarConnector } from "./index";
 import { PolarConnectionConfigDef, PolarWebhookConfigDef } from "./manifest";
+import { tableSchemas } from "./tables";
 
 const ConnectorLayer = PolarConnector.layerConfig(PolarConnector.PolarConfigDef.config);
 const TelemetryLayer = Telemetry.layerOtlp();
@@ -53,4 +54,9 @@ export const webhookCommand = ConnectorApp.makeWebhookCommand(
 
 export const checkCommand = ConnectorApp.makeCheckCommand(
   PolarConnector.resources.pipe(Effect.provide(ConnectionLayer)),
+);
+
+export const deleteTablesCommand = ConnectorApp.makeDeleteTablesCommand(tableSchemas).pipe(
+  Command.provide(StateStoreLayer),
+  Command.provide(RuntimeConfig.layerHosted()),
 );

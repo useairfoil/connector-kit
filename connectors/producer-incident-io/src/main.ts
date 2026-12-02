@@ -9,13 +9,14 @@ import packageJson from "../package.json";
 import { createTableCommand, setupCommand } from "./create-table";
 import { demoCommand } from "./demo";
 import { sandboxCommand } from "./sandbox";
-import { startCommand, webhookCommand, checkCommand } from "./start";
+import { startCommand, webhookCommand, checkCommand, deleteTablesCommand } from "./start";
 
 const BootstrapLayer = Layer.mergeAll(FetchHttpClient.layer, NodeServices.layer);
 
 const program = Command.make("producer-incident-io", {}, () => Effect.void).pipe(
   Command.withSubcommands([
     setupCommand,
+    deleteTablesCommand,
     startCommand,
     webhookCommand,
     checkCommand,
