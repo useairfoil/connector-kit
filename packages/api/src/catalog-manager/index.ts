@@ -38,6 +38,10 @@ export const deleteCatalog = (...args: CatalogManagerFnParams<"deleteCatalog">) 
 export const getTableStatus = (...args: CatalogManagerFnParams<"getTableStatus">) =>
   CatalogManager.use((service) => service.getTableStatus(...args));
 
+/** Updates a tracked table's Airfoil metadata binding without changing Iceberg. */
+export const updateTable = (...args: CatalogManagerFnParams<"updateTable">) =>
+  CatalogManager.use((service) => service.updateTable(...args));
+
 /** Connects directly to the registered upstream catalog; the caller needs network access. */
 export const getIcebergCatalog = (
   ...args: CatalogManagerFnParams<"getIcebergCatalog">

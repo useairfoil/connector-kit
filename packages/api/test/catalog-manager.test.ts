@@ -133,6 +133,37 @@ describe("CatalogManager", () => {
           },
         });
 
+        expect(
+          yield* manager.updateTable(ingestionCatalog, createdTable["table-uuid"], {
+            table_ident: { namespace: ["default"], name: "events" },
+          }),
+        ).toBeUndefined();
+
+        const missingTableError = yield* Effect.flip(
+          manager.updateTable(ingestionCatalog, createdTable["table-uuid"], {
+            table_ident: { namespace: ["default"], name: "does_not_exist" },
+          }),
+        );
+        expect(missingTableError.status).toBe(404);
+
+        yield* iceberg.createTable(
+          { namespace: ["default"] },
+          {
+            name: "other_events",
+            schema: {
+              type: "struct",
+              fields: [{ id: 1, name: "id", type: "double", required: false }],
+            },
+            properties: { "format-version": "3" },
+          },
+        );
+        const mismatchError = yield* Effect.flip(
+          manager.updateTable(ingestionCatalog, createdTable["table-uuid"], {
+            table_ident: { namespace: ["default"], name: "other_events" },
+          }),
+        );
+        expect(mismatchError.status).toBe(409);
+
         yield* manager.deleteCatalog(ingestionCatalog);
         yield* manager.deleteCatalog(request.id);
 
