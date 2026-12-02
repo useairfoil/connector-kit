@@ -4,6 +4,20 @@
 
 <!-- Start content -->
 
+## 0.13.0
+
+### Minor Changes
+
+- a5df9e3: Add a `delete-tables` command so the platform can reset removed resources. It deletes each table in `AIRFOIL_TABLE_BINDINGS` from the storage engine and the Iceberg catalog (data files are kept), and clears its connector state. Also add `CatalogManager.deleteTable` (`DELETE /catalogs/{id}/by-uuid/{table_uuid}`) and `StateStore.deleteResourceState`.
+
+### Patch Changes
+
+- 40b1fb1: Reopen the ingestion stream and retry when the engine stops accepting writes on it (`FAILED_PRECONDITION`), for example after a table is deleted and created again. `IngestorError` now has a `fenced` flag for this case.
+- Updated dependencies [a5df9e3]
+- Updated dependencies [40b1fb1]
+- Updated dependencies [2d7d18b]
+  - @useairfoil/api@0.7.0
+
 ## 0.12.1
 
 ### Patch Changes

@@ -4,6 +4,15 @@
 
 <!-- Start content -->
 
+## 0.1.8
+
+### Patch Changes
+
+- a5df9e3: Add a `delete-tables` command so the platform can reset removed resources. It deletes each table in `AIRFOIL_TABLE_BINDINGS` from the storage engine and the Iceberg catalog (data files are kept), and clears its connector state. Also add `CatalogManager.deleteTable` (`DELETE /catalogs/{id}/by-uuid/{table_uuid}`) and `StateStore.deleteResourceState`.
+- Updated dependencies [a5df9e3]
+- Updated dependencies [40b1fb1]
+  - @useairfoil/connector-kit@0.13.0
+
 ## 0.1.7
 
 ### Patch Changes

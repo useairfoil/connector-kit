@@ -4,6 +4,15 @@
 
 <!-- Start content -->
 
+## 0.4.9
+
+### Patch Changes
+
+- Updated dependencies [a5df9e3]
+- Updated dependencies [40b1fb1]
+- Updated dependencies [2d7d18b]
+  - @useairfoil/api@0.7.0
+
 ## 0.4.8
 
 ### Patch Changes

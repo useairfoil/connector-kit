@@ -4,6 +4,17 @@
 
 <!-- Start content -->
 
+## 0.7.0
+
+### Minor Changes
+
+- a5df9e3: Add a `delete-tables` command so the platform can reset removed resources. It deletes each table in `AIRFOIL_TABLE_BINDINGS` from the storage engine and the Iceberg catalog (data files are kept), and clears its connector state. Also add `CatalogManager.deleteTable` (`DELETE /catalogs/{id}/by-uuid/{table_uuid}`) and `StateStore.deleteResourceState`.
+- 2d7d18b: Support Storage Engine v0.3.0: add `halted` to `TableLifecycle` and `TableTaskState`, add `CatalogManager.updateTable` (`PATCH /catalogs/{id}/by-uuid/{table_uuid}`), and update `TestEngine.container` to use `docker.useairfoil.com/airfoil/storage-engine:0.3.0`.
+
+### Patch Changes
+
+- 40b1fb1: Reopen the ingestion stream and retry when the engine stops accepting writes on it (`FAILED_PRECONDITION`), for example after a table is deleted and created again. `IngestorError` now has a `fenced` flag for this case.
+
 ## 0.6.0
 
 ### Minor Changes
