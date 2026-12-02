@@ -6,6 +6,26 @@ import { retryCatalogRequest } from "../catalog/retry";
 import { ensureTable } from "../catalog/table";
 import * as RuntimeConfig from "../runtime-config";
 
+export const catalogRetryFlags = {
+  retryInterval: Flag.String("retry-interval").pipe(
+    Flag.withDefault("5 seconds"),
+    Flag.withSchema(Schema.DurationFromString),
+    Flag.filter(
+      (duration) => Duration.isPositive(duration) && Duration.isFinite(duration),
+      () => "a positive duration, such as 5 seconds",
+    ),
+    Flag.withDescription("Delay between transient catalog retries"),
+  ),
+  retries: Flag.Int("retries").pipe(
+    Flag.withDefault(10),
+    Flag.filter(
+      (value) => value >= 0,
+      () => "a non-negative number of retries",
+    ),
+    Flag.withDescription("Maximum retries per catalog request after the initial attempt"),
+  ),
+};
+
 /** Creates or verifies all bound tables without loading provider credentials. */
 export const makeSetupCommand = (schemas: Readonly<Record<string, Schema.Top>>) =>
   Command.make(
@@ -18,23 +38,7 @@ export const makeSetupCommand = (schemas: Readonly<Record<string, Schema.Top>>) 
         ),
         Flag.optional,
       ),
-      retryInterval: Flag.String("retry-interval").pipe(
-        Flag.withDefault("5 seconds"),
-        Flag.withSchema(Schema.DurationFromString),
-        Flag.filter(
-          (duration) => Duration.isPositive(duration) && Duration.isFinite(duration),
-          () => "a positive duration, such as 5 seconds",
-        ),
-        Flag.withDescription("Delay between transient catalog retries"),
-      ),
-      retries: Flag.Int("retries").pipe(
-        Flag.withDefault(10),
-        Flag.filter(
-          (value) => value >= 0,
-          () => "a non-negative number of retries",
-        ),
-        Flag.withDescription("Maximum retries per catalog request after the initial attempt"),
-      ),
+      ...catalogRetryFlags,
     },
     ({ retryInterval, retries, checkpointIntervalSec }) =>
       Effect.gen(function* () {

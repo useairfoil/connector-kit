@@ -32,6 +32,7 @@ export interface StateStoreService {
     resource: string,
     source: StateSource,
   ) => Effect.Effect<void, ConnectorError>;
+  readonly deleteResourceState: (resource: string) => Effect.Effect<void, ConnectorError>;
 }
 
 /**

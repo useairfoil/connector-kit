@@ -253,6 +253,7 @@ describe("webhook server", () => {
           setChangesState: () => Effect.void,
           setResourceError: () => Effect.void,
           clearResourceError: () => Effect.void,
+          deleteResourceState: () => Effect.void,
         });
 
         yield* Effect.gen(function* () {
