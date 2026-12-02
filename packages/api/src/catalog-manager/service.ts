@@ -4,7 +4,13 @@ import { Context, type Effect, type Scope } from "effect";
 
 import type { Ingestor, IngestorError, IngestorOptions } from "../ingestor";
 import type { CatalogManagerError } from "./error";
-import type { Catalog, CreateCatalogRequest, TableStatus, UpdateCatalogRequest } from "./schema";
+import type {
+  Catalog,
+  CreateCatalogRequest,
+  TableStatus,
+  UpdateCatalogRequest,
+  UpdateTableRequest,
+} from "./schema";
 
 /** Effect service for managing catalog registrations and ingestion. */
 export interface CatalogManagerService {
@@ -35,6 +41,13 @@ export interface CatalogManagerService {
     catalogId: string,
     tableUuid: string,
   ) => Effect.Effect<TableStatus, CatalogManagerError>;
+
+  /** Updates a tracked table's Airfoil metadata binding without changing Iceberg. */
+  readonly updateTable: (
+    catalogId: string,
+    tableUuid: string,
+    request: UpdateTableRequest,
+  ) => Effect.Effect<void, CatalogManagerError>;
 
   /**
    * Connects directly to the registered catalog. The caller needs network access.

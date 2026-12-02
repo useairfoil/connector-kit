@@ -12,6 +12,7 @@ import {
   type CreateCatalogRequest,
   TableStatus,
   type UpdateCatalogRequest,
+  type UpdateTableRequest,
 } from "./schema";
 import { CatalogManager, type CatalogManagerService } from "./service";
 
@@ -117,6 +118,21 @@ export const make = Effect.fnUntraced(function* (
           `${catalogPath(catalogId)}/by-uuid/${encodeURIComponent(tableUuid)}/status`,
         ),
         "Table status response was not valid JSON",
+      ),
+
+    updateTable: (catalogId: string, tableUuid: string, request: UpdateTableRequest) =>
+      Effect.scoped(
+        HttpClientRequest.patch(
+          `${catalogPath(catalogId)}/by-uuid/${encodeURIComponent(tableUuid)}`,
+        ).pipe(
+          HttpClientRequest.bodyJson(request),
+          Effect.mapError(
+            (cause) =>
+              new CatalogManagerError({ message: "Failed to encode table request", cause }),
+          ),
+          Effect.flatMap(execute),
+          Effect.asVoid,
+        ),
       ),
 
     getIcebergCatalog: (id: string) =>

@@ -41,6 +41,7 @@ const makeManagerLayer = (options: {
     updateCatalog: () => Effect.die("Unexpected updateCatalog"),
     deleteCatalog: () => Effect.die("Unexpected deleteCatalog"),
     getTableStatus: () => Effect.die("Unexpected getTableStatus"),
+    updateTable: () => Effect.die("Unexpected updateTable"),
     getIcebergCatalog: () => Effect.die("Ingestion must not access the catalog"),
 
     ingestor: (ingestorOptions) =>

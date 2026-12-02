@@ -41,8 +41,14 @@ export const TableIdent = Schema.Struct({
 });
 export type TableIdent = typeof TableIdent.Type;
 
+/** Request body accepted by `PATCH /catalogs/{id}/by-uuid/{table_uuid}`. */
+export const UpdateTableRequest = Schema.Struct({
+  table_ident: TableIdent,
+});
+export type UpdateTableRequest = typeof UpdateTableRequest.Type;
+
 /** Lifecycle state of a table tracked by the storage engine. */
-export const TableLifecycle = Schema.Literals(["active", "deleting"]);
+export const TableLifecycle = Schema.Literals(["active", "halted", "deleting"]);
 export type TableLifecycle = typeof TableLifecycle.Type;
 
 /** Health summary derived from a table's background tasks. */
@@ -56,6 +62,7 @@ export const TableTaskState = Schema.Literals([
   "queued",
   "running",
   "retrying",
+  "halted",
 ]);
 export type TableTaskState = typeof TableTaskState.Type;
 
