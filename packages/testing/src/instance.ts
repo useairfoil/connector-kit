@@ -123,7 +123,7 @@ export const container = Layer.effect(Instance)(
         ? "seaweedfs.localhost"
         : seaweedfsHost;
     const upstreamUri = `http://${icebergHost}:${icebergPort}`;
-    const image = "docker.useairfoil.com/airfoil/storage-engine:0.2.0";
+    const image = "docker.useairfoil.com/airfoil/storage-engine:0.3.0";
     const environment = {
       RUST_LOG: "info",
       SE_S3_BUCKET: "default-bucket",
