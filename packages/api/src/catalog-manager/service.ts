@@ -50,6 +50,15 @@ export interface CatalogManagerService {
   ) => Effect.Effect<void, CatalogManagerError>;
 
   /**
+   * Queues removal of a table's engine data and metadata by its resolved UUID.
+   * The Iceberg table is kept; drop it through the catalog.
+   */
+  readonly deleteTable: (
+    catalogId: string,
+    tableUuid: string,
+  ) => Effect.Effect<void, CatalogManagerError>;
+
+  /**
    * Connects directly to the registered catalog. The caller needs network access.
    */
   readonly getIcebergCatalog: (
