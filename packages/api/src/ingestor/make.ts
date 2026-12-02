@@ -8,6 +8,7 @@ import {
   type RecordBatch,
 } from "@useairfoil/flight";
 import { Deferred, Effect, Queue, Ref, Schema, Scope, Semaphore, Stream } from "effect";
+import { ClientError, Status } from "nice-grpc-common";
 
 import type { Ingestor, IngestorOptions } from "./service";
 
@@ -93,7 +94,12 @@ export const make = Effect.fnUntraced(function* (
 
   const consumeResponses = Stream.fromAsyncIterable(
     responseIterable,
-    (cause) => new IngestorError({ message: "Ingestion response stream failed", cause }),
+    (cause) =>
+      new IngestorError({
+        message: "Ingestion response stream failed",
+        cause,
+        fenced: cause instanceof ClientError && cause.code === Status.FAILED_PRECONDITION,
+      }),
   ).pipe(Stream.runForEach(acknowledge));
 
   yield* Effect.forkScoped(

@@ -26,7 +26,8 @@
   "dependencies": {
     "@useairfoil/effect-iceberg": "workspace:*",
     "@useairfoil/flight": "workspace:*",
-    "iceberg-js": "catalog:"
+    "iceberg-js": "catalog:",
+    "nice-grpc-common": "catalog:"
   },
   "devDependencies": {
     "@effect/vitest": "catalog:",
