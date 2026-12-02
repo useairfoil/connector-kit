@@ -12,6 +12,7 @@ import { Command } from "effect/cli";
 import * as LinearClient from "./client/client";
 import { LinearConnector } from "./index";
 import { LinearConnectionConfigDef, LinearWebhookConfigDef } from "./manifest";
+import { tableSchemas } from "./tables";
 
 const ConnectorLayer = LinearConnector.layerConfig(LinearConnector.LinearConfigDef.config);
 const TelemetryLayer = Telemetry.layerOtlp();
@@ -53,4 +54,9 @@ export const webhookCommand = ConnectorApp.makeWebhookCommand(
 
 export const checkCommand = ConnectorApp.makeCheckCommand(
   LinearConnector.resources.pipe(Effect.provide(ConnectionLayer)),
+);
+
+export const deleteTablesCommand = ConnectorApp.makeDeleteTablesCommand(tableSchemas).pipe(
+  Command.provide(StateStoreLayer),
+  Command.provide(RuntimeConfig.layerHosted()),
 );

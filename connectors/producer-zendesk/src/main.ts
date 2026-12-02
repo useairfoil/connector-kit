@@ -9,13 +9,14 @@ import packageJson from "../package.json";
 import { createTableCommand, setupCommand } from "./create-table";
 import { demoCommand } from "./demo";
 import { sandboxCommand } from "./sandbox";
-import { startCommand, checkCommand } from "./start";
+import { startCommand, checkCommand, deleteTablesCommand } from "./start";
 
 const BootstrapLayer = Layer.mergeAll(FetchHttpClient.layer, NodeServices.layer);
 
 const program = Command.make("producer-zendesk", {}, () => Effect.void).pipe(
   Command.withSubcommands([
     setupCommand,
+    deleteTablesCommand,
     startCommand,
     checkCommand,
     sandboxCommand,

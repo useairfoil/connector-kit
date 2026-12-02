@@ -12,6 +12,7 @@ import { Command } from "effect/cli";
 import * as HubSpotClient from "./client/client";
 import { HubSpotConnector } from "./index";
 import { HubSpotConnectionConfigDef, HubSpotWebhookConfigDef } from "./manifest";
+import { tableSchemas } from "./tables";
 
 const ConnectorLayer = HubSpotConnector.layerConfig(HubSpotConnector.HubSpotConfigDef.config);
 const TelemetryLayer = Telemetry.layerOtlp();
@@ -53,4 +54,9 @@ export const webhookCommand = ConnectorApp.makeWebhookCommand(
 
 export const checkCommand = ConnectorApp.makeCheckCommand(
   HubSpotConnector.resources.pipe(Effect.provide(ConnectionLayer)),
+);
+
+export const deleteTablesCommand = ConnectorApp.makeDeleteTablesCommand(tableSchemas).pipe(
+  Command.provide(StateStoreLayer),
+  Command.provide(RuntimeConfig.layerHosted()),
 );
