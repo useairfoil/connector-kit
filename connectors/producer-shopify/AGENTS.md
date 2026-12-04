@@ -1,5 +1,7 @@
 # Shopify producer
 
+- Auth: client credentials grant for one shop. The token goes in
+  `X-Shopify-Access-Token`.
 - Webhooks: `POST /webhooks/shopify`, for products, customers, orders, refunds
   and carts (webhook only). The rest is polled.
 - API version: in the GraphQL URL, `SHOPIFY_API_VERSION` in

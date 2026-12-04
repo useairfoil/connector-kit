@@ -9,7 +9,9 @@ import {
 import { Config, Effect, Layer, Logger, Schema } from "effect";
 import { Command } from "effect/cli";
 
-import { TemplateConnector } from "./index";
+import { TemplateApiClient, TemplateConnector } from "./index";
+import { TemplateConnectionConfigDef, TemplateWebhookConfigDef } from "./manifest";
+import { tableSchemas } from "./tables";
 
 const ConnectorLayer = TemplateConnector.layerConfig(TemplateConnector.TemplateConfigDef.config);
 
@@ -41,9 +43,20 @@ export const startCommand = Command.make("start", {}, () =>
   ),
 ).pipe(Command.withDescription("Run the connector"));
 
-export const checkCommand = ConnectorApp.makeCheckCommand(
-  TemplateConnector.TemplateConnector.pipe(
-    Effect.map((connector) => connector.resources),
-    Effect.provide(ConnectorLayer),
+const ConnectionLayer = TemplateApiClient.layerConfig(TemplateConnectionConfigDef.config);
+
+export const webhookCommand = ConnectorApp.makeWebhookCommand(
+  TemplateWebhookConfigDef.config.pipe(
+    Effect.flatMap(TemplateConnector.webhooks),
+    Effect.provide(ConnectionLayer),
   ),
+);
+
+export const checkCommand = ConnectorApp.makeCheckCommand(
+  TemplateConnector.resources.pipe(Effect.provide(ConnectionLayer)),
+);
+
+export const deleteTablesCommand = ConnectorApp.makeDeleteTablesCommand(tableSchemas).pipe(
+  Command.provide(StateStoreLayer),
+  Command.provide(RuntimeConfig.layerHosted()),
 );

@@ -1,145 +1,111 @@
 ---
 name: build-airfoil-connector
 description: >-
-  Plan and build a new Airfoil producer connector, such as Stripe, GitHub, or
-  HubSpot etc. Use for new connectors only, not changes to existing connectors or
-  Connector Kit.
+  Plan and build a new Airfoil producer connector, such as Stripe, GitHub or
+  HubSpot. Use for new connectors only, not for changes to existing connectors
+  or Connector Kit.
 ---
 
 # New connector
 
-Use `plan` unless there is already an approved brief.
+Plan first, unless the brief is already approved.
 
 ## Plan
 
-Before making the plan, check:
+Read `packages/connector-kit` and `templates/producer-template`. Then research
+the provider in its official docs: API, auth, webhooks, rate limits and recent
+changes. Find resources in the official spec or object list, not just the
+guides. See
+[where to look](../review-airfoil-connector/references/providers.md). Link
+your sources in the brief.
 
-- the root `AGENTS.md`
-- `packages/connector-kit`
-- `templates/producer-template`
+Write the brief in `rfc/<provider>-connector-brief.md` from
+[references/design.md](references/design.md), and show it in the chat. It says:
 
-Also check the official provider docs for the API, auth, webhooks, rate limits,
-and recent changes. Add the useful links to the brief.
+- what we sync now, and what comes later
+- the auth and scopes
+- where we poll, use webhooks, or both
+- if one connector can read many accounts
+- what personal data we keep
+- any API limit that can leave data out
+- anything Connector Kit is missing
 
-Write the brief in `rfc/<provider>-connector-brief.md` using
-[references/design.md](references/design.md), and show it in the chat too.
-
-The brief should tell us:
-
-- what we sync now and what can come later
-- which auth and scopes we use
-- where we use polling, webhooks, or both
-- whether one connector can read multiple accounts
-- which personal data we keep
-- any API limit that can leave data missing
-- whether Connector Kit is missing something
-
-Give your recommendation for anything that is not clear. Wait for approval
-before writing the connector.
+For each open question, give your recommendation and why. Wait for approval
+of the scope, the auth and the `Later` list before you write code.
 
 ## Build
 
-Build from the approved brief in `rfc/`. If there is no approved brief, go
-back to plan.
+Build only what the brief says. Check the API version, scopes and webhook
+events again first, since they may have changed. Start from the template. It is
+small, so before each part, see how all the connectors in `connectors/` do it
+and follow the common way. If they differ, follow the newest and tell the user.
+See [references/code.md](references/code.md).
 
-Check the API version, scopes, and webhook events again before coding.
+Get one resource fully working before the rest. Then add the demo, and a short
+`README.md` and `AGENTS.md` like the other connectors have.
 
-Start from `templates/producer-template`. Keep the sandbox and hosted setup
-unless the brief needs something else.
+Check each fact you write, in the brief, code, comments or docs, against the
+code, the docs or real behavior. Don't write it from memory.
 
-For folder structure and code style, see [references/code.md](references/code.md).
+Things you can't see in the code:
 
-Get one resource working fully before doing the rest. Only build what is in the
-brief.
+- Rows must match the Iceberg types: `Date` for `timestamptz`, `bigint` for
+  `long`, `ReadonlyMap` for `map`. Extra fields fail. See
+  `packages/connector-kit/src/ingestor/arrow.ts` for the rest.
+- One bad row stops its resource until restart.
+- Call APIs with Effect `HttpClient`, so VCR can record them. Use a provider
+  SDK only when it does signing or a protocol we shouldn't maintain.
+- If reading everything is slow or expensive, and the API can't give only
+  changed records, read once a day, not on every poll.
+- Add a signature test if there are webhooks.
+- If Connector Kit needs a change, explain it and ask first.
+- Don't name other data platforms in code or docs.
 
-Provider code stays in the connector. If Connector Kit needs a change, explain
-the change and ask first.
+Never ask for secrets in chat. If you need access, ask right away with the
+steps, env var names and cost. Do the rest while you wait. Without credentials,
+keep the API tests and give the command to record them later.
 
-Add a short `README.md` and `AGENTS.md` in the same style as the other
-connectors.
+## Effect and libraries
 
-Once the resources work, add the demo and the `demo` command. See
-[references/code.md](references/code.md#demo).
+We judge code mostly by how well it uses Effect. Other agents copy our code,
+so hand-written code that Effect or a library already has spreads to every
+connector.
 
-Do not add a Beachball change file. We add it ourselves later.
+Know your tools before you write code, but don't read all of them:
 
-## Resource rules
+1. Look at Effect first: its list of modules and the guides that come with it.
+   Learn where things are, not every API.
+2. Then look at each library you plan to use: what it exports and its types.
+   Use a library only for what Effect doesn't do.
+3. While you write each piece, ask: does Effect do this? Does the library? Do
+   we need it at all? Look up only that piece. Write it by hand only when you
+   can say why.
 
-Every resource needs a key and version. Both are required and cannot be null.
-End the row schema with `.pipe(Iceberg.identifier("id"))` to name the key.
+If subagents do the work, do this once and give them a short summary.
 
-Use one key field. Join multiple provider IDs into one string if needed.
+Follow the service, layer and error style of the other connectors. No
+`async`/`await` or `throw`. Decode outside data with `Schema`, then trust your
+own typed code.
 
-Keep the version type and format the same in backfill, changes, and webhooks.
-The version must order updates for the same row.
+## Keep it lean
 
-Rows must match the Iceberg table:
+Write code a careful person would be happy to maintain.
 
-- `Date` for `timestamptz`
-- `bigint` for `long`
-- `ReadonlyMap` for `map`
+- Keep code, a type, a comment or a test only if removing it loses something.
+- Copy something from another connector only when its reason fits here.
+- Handle what the provider really does. Don't guard against cases that can't
+  happen or don't matter.
+- Keep a comment only if a reader would get the code wrong without it.
+- Keep a test only if it catches a real bug no other test catches.
 
-Extra fields fail. Check `packages/connector-kit/src/ingestor/arrow.ts` for
-other types.
+## Finish
 
-One bad backfill or change row stops that resource until restart.
+Run the checks from the root `AGENTS.md`. If you have access, also run it for
+real: a backfill, then changes, then changes again with nothing new. Some bugs
+only show up on a real account.
 
-Wings replaces the whole row, so `changes` and webhooks send full rows. When a
-webhook leaves fields out, read the record again.
+Then read all of it as a reviewer would, and remove what isn't needed. If
+subagents built or reviewed it, you still do this yourself.
 
-For a delete, send the key, version, and `_deleted: true`. Only do this when
-the table has `_deleted`. If the provider can restore records, every other row
-sends `_deleted: false`, so a restore comes back. If it can't, leave the field
-out.
-
-Try not to depend only on webhooks. If the provider has events or an
-updated-since API, use it in `changes` to recover missed webhooks.
-
-Put user config in the manifest. Do not expose internal settings unless there
-is a reason for the customer to change them.
-
-Use Effect `HttpClient` for API calls. Use a provider SDK when it handles
-signing or some provider-specific protocol we should not maintain ourselves.
-
-Verify webhook signatures from the raw body.
-
-## Credentials
-
-Do not ask the user to paste secrets in chat.
-
-Give the setup steps and env var names. If credentials are not available, do
-the rest and tell the user what still needs a live check.
-
-## Checks
-
-Run these from the connector package:
-
-```bash
-pnpm typecheck
-pnpm test:ci
-pnpm build
-```
-
-Run formatting and lint from the repo root:
-
-```bash
-pnpm format
-pnpm lint
-```
-
-Tests should cover pagination, cutoff, webhook signatures, deletes, the check
-for each resource, and the demo links, where they apply.
-
-Use VCR for API tests. Do not edit cassettes by hand. If credentials are
-missing, keep the tests and give the command to record them later.
-
-Report what passed and what still needs credentials.
-
-## Effect
-
-We use Effect 4. The v4 docs are still in progress, so check the repo too:
-
-- https://effect.website/docs/v4
-- https://github.com/Effect-TS/effect
-- https://github.com/Effect-TS/effect/blob/main/LLMS.md
-- https://github.com/Effect-TS/effect/tree/main/ai-docs
+Report what passed, what still needs credentials, and what you removed in this
+last read, or why nothing could go.

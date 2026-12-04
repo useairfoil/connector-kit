@@ -2,7 +2,6 @@ import type { Demo } from "@useairfoil/connector-kit";
 
 import { type Rows, userCount } from "./shared";
 
-/** One group is one post by one of the users. */
 export const postRows = (index: number, { faker, now }: Demo.DemoContext): Rows => ({
   posts: [
     {
