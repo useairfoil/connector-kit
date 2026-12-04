@@ -136,6 +136,27 @@ describe("Arrow Flight ingestor adapter", () => {
     }),
   );
 
+  it.effect("pushes large batches in parts of 500 rows", () =>
+    Effect.gen(function* () {
+      const refs = yield* makeTest;
+      const rows = Array.from({ length: 1201 }, (_, index) => ({
+        id: `p${index}`,
+        version: 1n,
+      }));
+      const result = yield* useIngestor(refs, (ingestor) =>
+        ingestor.ingest({ resource: "products", source: "changes", batch: { rows } }),
+      );
+
+      const batches = yield* Ref.get(refs.pushed);
+      expect(batches.map((batch) => batch.numRows)).toEqual([500, 500, 201]);
+      expect(batches[2]?.getChild("id")?.get(200)).toBe("p1200");
+      expect(result).toEqual({
+        rows: 1201,
+        bytes: batches.reduce((total, batch) => total + batch.data.byteLength, 0),
+      });
+    }),
+  );
+
   it.effect("opens tables only for bound resources", () =>
     Effect.gen(function* () {
       const refs = yield* makeTest;
