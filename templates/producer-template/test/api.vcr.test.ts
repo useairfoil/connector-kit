@@ -4,7 +4,8 @@ import { FileSystemCassetteStore, VcrHttpClient } from "@useairfoil/effect-vcr";
 import { ConfigProvider, Effect, Layer } from "effect";
 import { FetchHttpClient } from "effect/http";
 
-import { PostSchema, TemplateApiClient, TemplateConnector } from "../src/index";
+import { PostSchema, TemplateApiClient } from "../src/index";
+import { TemplateConnectionConfigDef } from "../src/manifest";
 
 describe("producer-template api (vcr)", () => {
   it.effect("replays posts list page with VCR", () =>
@@ -20,7 +21,7 @@ describe("producer-template api (vcr)", () => {
       expect(result.hasMore).toBe(true);
     }).pipe(
       Effect.provide(
-        TemplateApiClient.layerConfig(TemplateConnector.TemplateConfigDef.config).pipe(
+        TemplateApiClient.layerConfig(TemplateConnectionConfigDef.config).pipe(
           Layer.provide(
             VcrHttpClient.layer({ vcrName: "producer-template", mode: "replay" }).pipe(
               Layer.provide(FileSystemCassetteStore.layer()),
