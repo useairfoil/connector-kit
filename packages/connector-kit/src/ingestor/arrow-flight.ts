@@ -2,7 +2,16 @@ import type { RecordBatch, TypeMap } from "apache-arrow";
 import type { TableIdentifier } from "iceberg-js";
 
 import { CatalogManager, type Ingestor as EngineIngestor } from "@useairfoil/api";
-import { Config, Effect, Layer, Schedule, ScopedRef, Semaphore } from "effect";
+import {
+  Array as Arr,
+  Config,
+  Effect,
+  Layer,
+  Number as Num,
+  Schedule,
+  ScopedRef,
+  Semaphore,
+} from "effect";
 import { FetchHttpClient } from "effect/http";
 
 import type { TableSource } from "../core/types";
@@ -19,6 +28,8 @@ export type ArrowFlightIngestorConfig<Source extends TableSource = TableSource> 
   readonly catalog: string;
   readonly tables: RuntimeConfig.ResolvedTableBindings<Source>;
 };
+
+const maxRowsPerPush = 500;
 
 type IngestorEntry = {
   readonly encode: RowEncoder;
@@ -114,15 +125,16 @@ export const layerArrowFlight = <const Source extends TableSource>(
           if (!entry) return Effect.fail(connectorError(`Unknown resource ${resource}`));
           if (batch.rows.length === 0) return Effect.succeed({ rows: 0, bytes: 0 });
 
-          return entry
-            .encode(batch.rows)
-            .pipe(
-              Effect.flatMap((encoded) =>
-                entry
-                  .push(encoded)
-                  .pipe(Effect.as({ rows: batch.rows.length, bytes: encoded.data.byteLength })),
+          // Wings rejects Flight messages over 4 MiB, so large batches go in parts, in order.
+          return Effect.forEach(Arr.chunksOf(batch.rows, maxRowsPerPush), (rows) =>
+            entry
+              .encode(rows)
+              .pipe(
+                Effect.flatMap((encoded) =>
+                  entry.push(encoded).pipe(Effect.as(encoded.data.byteLength)),
+                ),
               ),
-            );
+          ).pipe(Effect.map((bytes) => ({ rows: batch.rows.length, bytes: Num.sumAll(bytes) })));
         },
       };
 
