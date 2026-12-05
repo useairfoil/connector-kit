@@ -12,6 +12,7 @@ template's own `AGENTS.md` before you change it.
   and protects us from regressions. Skip tests that add little or no value.
 - Short sentences, simple words. Only comment what is easy to miss.
 - Don't edit README.md or AGENTS.md files. Ask the human, and explain why.
+  A new connector's own README.md and AGENTS.md are the exception.
 - Check review claims against the code, docs or real behavior before acting.
 - Give a recommendation. Say when an idea is overkill, even the user's.
 - Ask before changing scope, stored data or shared contracts.
@@ -19,10 +20,16 @@ template's own `AGENTS.md` before you change it.
 ## Effect
 
 Use Effect for effects and runtime work. Keep simple pure functions plain.
+Agents copy our Effect code, so keep it clean. A hand-written loop, retry or
+helper that Effect already has is a bug.
 
 - Use the installed version (see `pnpm-workspace.yaml` and the lockfile), not
-  upstream main. [v4 docs](https://effect.website/docs/v4/onboarding),
-  [source](https://github.com/Effect-TS/effect).
+  upstream main. The package has its own source and guides. In a package
+  folder, read `node_modules/effect/src`, `node_modules/effect/ai-docs` and
+  the `*.md` guides there (`SCHEMA.md`, `CONFIG.md`, `HTTPAPI.md`). If they are
+  missing, use the tag for that version, such as `effect@4.1.0` in
+  [Effect-TS/effect](https://github.com/Effect-TS/effect).
+  [v4 docs](https://effect.website/docs/v4/onboarding).
 - Look for an existing API before writing your own. Read its signature and
   examples.
 - Use built-in Schema, Config, Schedule, Stream and HTTP tools where they fit.
@@ -45,12 +52,11 @@ Provider code stays in its connector. Shared runtime code goes in Connector Kit.
   `Ingestor.layerArrowFlightConfig(...)`. Memory state is only for the sandbox
   and tests.
 - Every row schema ends with `Iceberg.identifier(...)` on a required key, and
-  has a required version field.
-- Give stored fields explicit Iceberg IDs, unique in the table, nested fields
-  included. Never reuse them.
-- Use Connector Kit's table helpers (`commitTable` keeps the IDs), not the
-  catalog's `createTable`. Keep the table read-back and schema check, startup
-  doesn't migrate schemas.
+  has a required version field in the schema.
+- Describe every field and the table with `description`.
+- Create tables through Connector Kit (`ConnectorApp.makeCreateTableCommand`
+  and hosted startup), not the catalog directly. Keep the table read-back and
+  schema check, startup doesn't migrate schemas.
 - Changes and webhooks send full rows. If a webhook leaves fields out, read
   the record again.
 - With `_deleted`: send `true` for deletes. If the provider can restore
@@ -64,6 +70,10 @@ Provider code stays in its connector. Shared runtime code goes in Connector Kit.
 - Verify signed webhooks against the raw body.
 - Record API tests with VCR against test accounts. Don't edit cassettes by
   hand. `ACK_DISABLE_VCR=*` makes live requests, not for normal tests.
+- Cassettes keep no personal data. After recording, and before you finish,
+  replace names, emails and org details of our own accounts with dummy values.
+  Use VCR `redact` options or a throwaway script, not hand edits. Then replay
+  without credentials to check it still works.
 - Never log or commit secrets.
 
 New resource: check the provider docs for the scope, list filters and paging,
@@ -88,4 +98,6 @@ and `pnpm lint` from the root (`pnpm format:fix` to fix).
 
 ## Releases
 
-Published package changes need a changeset. No major changes.
+Published package changes need a changeset. No major changes. A new connector
+gets a `patch` changeset and no `.github/workflows/release.yaml` change. The
+maintainers add that line.

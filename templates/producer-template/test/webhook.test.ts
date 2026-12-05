@@ -1,8 +1,9 @@
 import { NodeHttpServer } from "@effect/platform-node";
 import { describe, expect, it } from "@effect/vitest";
-import { ConnectorError, Ingestion, StateStore } from "@useairfoil/connector-kit";
+import { Ingestion, StateStore } from "@useairfoil/connector-kit";
 import { ConfigProvider, DateTime, Deferred, Effect, Layer, Ref } from "effect";
 import { HttpClient, HttpClientRequest } from "effect/http";
+import { createHmac } from "node:crypto";
 
 import type { TemplateApiClientService } from "../src/api";
 
@@ -20,10 +21,11 @@ const postWebhookPayload = {
   },
 } as const;
 
-// API stub — the webhook test does not exercise any backfill, so fetchList
-// returns an empty page and fetchJson is never expected to be called.
+const secret = "secret";
+
+const sign = (body: string) => createHmac("sha256", secret).update(body).digest("hex");
+
 const makeApiStub = (): TemplateApiClientService => ({
-  fetchJson: (_schema) => Effect.fail(new ConnectorError({ message: "Unexpected fetchJson" })),
   fetchList: (_schema) => Effect.succeed({ items: [], hasMore: false }),
 });
 
@@ -55,10 +57,21 @@ describe("producer-template webhook", () => {
         );
 
         const client = yield* HttpClient.HttpClient;
-        const request = HttpClientRequest.post("/webhook").pipe(
-          HttpClientRequest.bodyJsonUnsafe(postWebhookPayload),
+        const body = JSON.stringify(postWebhookPayload);
+        const unsigned = yield* client.execute(
+          HttpClientRequest.post("/webhooks/template").pipe(
+            HttpClientRequest.bodyText(body, "application/json"),
+          ),
         );
-        const response = yield* client.execute(request);
+
+        expect(unsigned.status).toBe(401);
+
+        const response = yield* client.execute(
+          HttpClientRequest.post("/webhooks/template").pipe(
+            HttpClientRequest.setHeader("x-template-signature", sign(body)),
+            HttpClientRequest.bodyText(body, "application/json"),
+          ),
+        );
 
         expect(response.status).toBe(200);
 
@@ -90,6 +103,7 @@ describe("producer-template webhook", () => {
               ConfigProvider.fromUnknown({
                 TEMPLATE_API_BASE_URL: "https://jsonplaceholder.typicode.com",
                 TEMPLATE_API_TOKEN: "test",
+                TEMPLATE_WEBHOOK_SECRET: secret,
               }),
             ),
           ),

@@ -1,29 +1,20 @@
-import {
-  Connector,
-  ConnectorError,
-  Cursor,
-  Fetch,
-  Resource,
-  Webhook,
-} from "@useairfoil/connector-kit";
-import { Config, Context, Effect, Layer, Option, Redacted } from "effect";
-import { HttpServerResponse } from "effect/http";
+import { Connector, Cursor, Fetch, Resource, Webhook } from "@useairfoil/connector-kit";
+import { Config, Context, DateTime, Duration, Effect, Layer, Redacted, Result } from "effect";
+import { type HttpServerRequest, HttpServerResponse } from "effect/http";
 
-import type { TemplateConfig } from "./manifest";
+import type { TemplateConfig, TemplateWebhookConfig } from "./manifest";
 
 import * as TemplateApiClient from "./api";
-export type { TemplateConfig } from "./manifest";
-export { manifest, TemplateConfigDef } from "./manifest";
+import { manifest } from "./manifest";
 import { PostSchema, WebhookPayloadSchema } from "./schemas";
+import { verifySignature } from "./signature";
 
-// Verify signatures against `rawBody`, not parsed JSON.
-const verifyWebhookSignature = (_options: {
-  readonly rawBody: Uint8Array;
-  readonly signature: string | null;
-  readonly secret: string;
-}): Effect.Effect<void, ConnectorError> => Effect.void;
+export type { TemplateConfig, TemplateWebhookConfig } from "./manifest";
+export { manifest, TemplateConfigDef } from "./manifest";
 
-export const make = Effect.fnUntraced(function* (config: TemplateConfig) {
+const changesInterval = Duration.minutes(5);
+
+const build = Effect.gen(function* () {
   const api = yield* TemplateApiClient.TemplateApiClient;
 
   const Posts = Resource.entity({
@@ -37,8 +28,7 @@ export const make = Effect.fnUntraced(function* (config: TemplateConfig) {
       cutoff: Cursor.isoDateTime(),
       fetch: ({ pageCursor }) => {
         const page = typeof pageCursor === "number" ? pageCursor : 1;
-        const limit = 10;
-        return api.fetchList(PostSchema, "/posts", { page, limit }).pipe(
+        return api.fetchList(PostSchema, "/posts", { page, limit: 10 }).pipe(
           Effect.map((response) => ({
             rows: response.items,
             nextPageCursor: response.hasMore ? page + 1 : page,
@@ -46,6 +36,22 @@ export const make = Effect.fnUntraced(function* (config: TemplateConfig) {
           })),
         );
       },
+    }),
+    // This API can't filter by update time, so each run reads the newest page.
+    // A real provider gets the cursor as its "updated since" filter.
+    changes: Fetch.changes({
+      cursor: Cursor.string(),
+      interval: changesInterval,
+      fetch: () =>
+        Effect.all([
+          api.fetchList(PostSchema, "/posts", { page: 1, limit: 10 }),
+          DateTime.now,
+        ]).pipe(
+          Effect.map(([response, now]) => ({
+            rows: response.items,
+            cursor: DateTime.formatIso(now),
+          })),
+        ),
     }),
     webhook: {
       schema: WebhookPayloadSchema,
@@ -58,52 +64,60 @@ export const make = Effect.fnUntraced(function* (config: TemplateConfig) {
     },
   });
 
-  const webhookRoute = Webhook.route({
-    path: "/webhook",
-    ackMode: "after-ingest",
-    schema: WebhookPayloadSchema,
-    handler: ({ request, rawBody, payload, to }) =>
-      Effect.gen(function* () {
-        if (Option.isSome(config.webhookSecret)) {
-          const verificationError = yield* verifyWebhookSignature({
-            rawBody,
-            signature: request.headers["x-template-signature"] ?? null,
-            secret: Redacted.value(config.webhookSecret.value),
-          }).pipe(Effect.match({ onFailure: (error) => error, onSuccess: () => undefined }));
-          if (verificationError) {
+  const makeWebhookRoute = (config: TemplateWebhookConfig) => {
+    const secret = Redacted.value(config.webhookSecret);
+    const authenticate = (context: {
+      readonly request: HttpServerRequest.HttpServerRequest;
+      readonly rawBody: Uint8Array;
+    }) =>
+      verifySignature({
+        rawBody: context.rawBody,
+        header: context.request.headers["x-template-signature"],
+        secret,
+      });
+
+    return Webhook.route({
+      path: manifest.webhook.path,
+      ackMode: "after-enqueue",
+      schema: WebhookPayloadSchema,
+      // Only used while the platform confirms the webhook setup.
+      verify: (context) => authenticate(context).pipe(Effect.as(true)),
+      handler: ({ request, rawBody, payload, to }) =>
+        Effect.gen(function* () {
+          const verified = yield* authenticate({ request, rawBody }).pipe(Effect.result);
+          if (Result.isFailure(verified)) {
             return HttpServerResponse.jsonUnsafe(
-              { ok: false, error: verificationError.message },
+              { ok: false, error: verified.failure.message },
               { status: 401 },
             );
           }
-        }
 
-        switch (payload.type) {
-          case "post.created":
-          case "post.updated":
-            yield* to(Posts, payload);
-            break;
-          case "post.deleted":
-            yield* to(Posts, payload);
-            break;
-        }
+          yield* to(Posts, payload);
+          return HttpServerResponse.jsonUnsafe({ ok: true });
+        }),
+    });
+  };
 
-        return HttpServerResponse.jsonUnsafe({ ok: true });
-      }),
-  });
+  return {
+    connector: Connector.define({
+      name: manifest.name,
+      title: manifest.title,
+      resources: [Posts],
+    }),
+    webhooks: (config: TemplateWebhookConfig) => Effect.succeed([makeWebhookRoute(config)]),
+  };
+});
 
-  if (Option.isNone(config.webhookSecret)) {
-    yield* Effect.logWarning(
-      "TEMPLATE_WEBHOOK_SECRET is not set. Incoming webhooks will not be signature-verified.",
-    );
-  }
+export const resources = build.pipe(Effect.map(({ connector }) => connector.resources));
 
-  return Connector.define({
-    name: "producer-template",
-    title: "Producer Template",
-    resources: [Posts],
-    webhooks: [webhookRoute],
-  });
+export const webhooks = (config: TemplateWebhookConfig) =>
+  build.pipe(Effect.flatMap((built) => built.webhooks(config)));
+
+export const make = Effect.fnUntraced(function* (config: TemplateConfig) {
+  const built = yield* build;
+  const webhooks = yield* built.webhooks(config);
+
+  return Connector.define({ ...built.connector, webhooks });
 });
 
 export type TemplateConnectorRuntime = Effect.Success<ReturnType<typeof make>>;
@@ -115,7 +129,7 @@ export class TemplateConnector extends Context.Service<
 
 export const layer = (config: TemplateConfig) =>
   Layer.effect(TemplateConnector)(
-    make(config).pipe(Effect.annotateLogs({ component: "producer-template" })),
+    make(config).pipe(Effect.annotateLogs({ component: "template" })),
   ).pipe(Layer.provide(TemplateApiClient.layer(config)));
 
 export const layerConfig = (config: Config.Wrap<TemplateConfig>) =>
