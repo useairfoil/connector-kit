@@ -1,0 +1,1546 @@
+{
+  "exports": {
+    "default": {
+      "meta": {
+        "createdAt": "2026-12-08T11:17:00.000Z",
+        "version": "1"
+      },
+      "entries": {}
+    },
+    "Mailchimp API (vcr) > checks every table, then backfills and reads changes": {
+      "meta": {
+        "createdAt": "2026-12-08T11:17:00.000Z",
+        "version": "1"
+      },
+      "entries": {
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://us7.api.mailchimp.com/3.0/lists?count=1000&exclude_fields=_links%2Clists._links&offset=0\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://us7.api.mailchimp.com/3.0/lists?count=1000&exclude_fields=_links%2Clists._links&offset=0",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"constraints\":{\"current_total_instances\":1,\"max_instances\":1,\"may_create\":false},\"lists\":[{\"beamer_address\":\"us7-0000000000-0000000000@inbound.mailchimp.com\",\"campaign_defaults\":{\"from_email\":\"test.user@example.com\",\"from_name\":\"Personal\",\"language\":\"en\",\"subject\":\"\"},\"contact\":{\"address1\":\"1 Example Road\",\"address2\":\"\",\"city\":\"Springfield\",\"company\":\"Personal\",\"country\":\"IN\",\"phone\":\"\",\"state\":\"State\",\"zip\":\"00000\"},\"date_created\":\"2026-12-08T10:56:29+00:00\",\"double_optin\":false,\"email_type_option\":false,\"has_welcome\":false,\"id\":\"7bfaf5f173\",\"list_rating\":0,\"marketing_permissions\":false,\"modules\":[],\"name\":\"Personal\",\"notify_on_subscribe\":\"test.user@example.com\",\"notify_on_unsubscribe\":\"\",\"permission_reminder\":\"You are receiving this email because you opted in via our website.\",\"stats\":{\"avg_sub_rate\":90,\"avg_unsub_rate\":0,\"campaign_count\":1,\"campaign_last_sent\":\"\",\"cleaned_count\":0,\"cleaned_count_since_send\":0,\"click_rate\":0,\"last_sub_date\":\"2026-12-08T10:58:17+00:00\",\"last_unsub_date\":\"\",\"member_count\":4,\"member_count_since_send\":0,\"merge_field_count\":6,\"open_rate\":0,\"target_sub_rate\":0,\"unsubscribe_count\":0,\"unsubscribe_count_since_send\":0},\"subscribe_url_long\":\"https://gmail.us7.list-manage.com/subscribe?u=c14e54e1c7098327c9c32397c&id=7bfaf5f173\",\"subscribe_url_short\":\"http://eepurl.com/ZrmpM2-vk9\",\"use_archive_bar\":true,\"visibility\":\"prv\",\"web_id\":530863}],\"total_items\":1}",
+            "headers": {
+              "akamai-grn": "0.c6f5d217.1796728676.6a3e65d8",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-length": "730",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 08 Dec 2026 11:17:56 GMT",
+              "intuit_tid": "1-6b17e764-2ca059fa0252ed7900dde05c",
+              "link": "<https://us7.api.mailchimp.com/schema/3.0/Lists/Collection.json>; rel=\"describedBy\"",
+              "server": "istio-envoy",
+              "set-cookie": "ak_bmsc=A37478E9A3E7053B60185246635777B0~000000000000000000000000000000~YAAQxvXSF15QvSiiAQAAYuJfVQL0RMXf0Nni194bEsEZeiiUic+4SEE+kkhloVvI7ekIuNf5SQ3+rrhH6j4wAjDAwi8QC1w1PiqNJ5J7gLo2epoUy+ytd0m3HejTrw8FQLZI2wgkrJHAyS3qCFZKYljAZlKCeX/MSOQeT13FFp1oHE8joubU3y+OkuKBsNJs2yIgnsf3y6wam9NBM/jVKS273SZ3b85oTUR73ij47/IUXUNlO3IrRstNtRVuv+iYii/8IIiTp1gbohPFzBlY+0xE8uFIuYAQgoovaQ5/DqZIUFopxV0P8g2x3IyGtIZucL0k7gnGV/UjJ/lEjP2cVA4lfI4gFI9KUUg+1J4QYgflSrbvzmkCL2oIpQTuMOexBOw=; Domain=.api.mailchimp.com; Path=/; Expires=Tue, 08 Dec 2026 13:17:56 GMT; Max-Age=7200; HttpOnly",
+              "strict-transport-security": "max-age=15552000",
+              "vary": "Accept-Encoding",
+              "x-amzn-trace-id": "Root=1-6b17e764-2ca059fa0252ed7900dde05c",
+              "x-blade": "272957615;43974655",
+              "x-envoy-decorator-operation": "http-interposer-desired-service.mailchimp-cloud-httpinterposer-use2-prd-m2.svc.cluster.local:8090/*",
+              "x-envoy-upstream-service-time": "271",
+              "x-intuit-upstream-locality-region": "us-east-2",
+              "x-request-id": "1-6b17e764-2ca059fa0252ed7900dde05c",
+              "x-spanid": "a89b6d67-88d0-8fc3-cb48-7c26d3c7569f"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://us7.api.mailchimp.com/3.0/lists?count=1000&fields=lists.id&sort_field=date_created&sort_dir=ASC&offset=0\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://us7.api.mailchimp.com/3.0/lists?count=1000&fields=lists.id&sort_field=date_created&sort_dir=ASC&offset=0",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"lists\":[{\"id\":\"7bfaf5f173\"}]}",
+            "headers": {
+              "akamai-grn": "0.c6f5d217.1796728677.6a3e68ba",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-length": "51",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 08 Dec 2026 11:17:57 GMT",
+              "intuit_tid": "1-6b17e765-14fd66922ffb104f6944e51e",
+              "link": "<https://us7.api.mailchimp.com/schema/3.0/Lists/Collection.json>; rel=\"describedBy\"",
+              "server": "istio-envoy",
+              "set-cookie": "ak_bmsc=985848EF257B3DFD6F7DE3E4C576DB12~000000000000000000000000000000~YAAQxvXSF5hQvSiiAQAAHuRfVQIGQv5/MvXgGdf+WrzK3vky1Vh30ofPHSPn6nHTlmcAxHxk5DzPsMjQTBJUeRsQy55UVYfItBak8KXrQH50C/5uQvMLwpct/NbafX7dvcY/i/AD5B2+ZBC/C7ML8VBnqgc8C1TVGGIdSbhVKZ9aEvPO3Ld6NSIl9L0XPxF1Kw8l18GjvKi+YJZJAFe1DiUUZNwgnlF0rp3KuaJFla7ug7FUHMkR0cUPLPnfb23pD03FeCYGaU7nrvEiR69W5CFe3GBwSZR8u2Tn8qziFT2p+uzhOQviW6WXwDhcjaWZCiZmi13Z+L619wg/tbhPV6VnSbyUjArlnOeBlaWzEzhATi92NPD0XGhlqlLeeHV2yTI=; Domain=.api.mailchimp.com; Path=/; Expires=Tue, 08 Dec 2026 13:17:57 GMT; Max-Age=7200; HttpOnly",
+              "strict-transport-security": "max-age=15552000",
+              "vary": "Accept-Encoding",
+              "x-amzn-trace-id": "Root=1-6b17e765-14fd66922ffb104f6944e51e",
+              "x-blade": "272957615;43974655",
+              "x-envoy-decorator-operation": "http-interposer-desired-service.mailchimp-cloud-httpinterposer-use2-prd-m2.svc.cluster.local:8090/*",
+              "x-envoy-upstream-service-time": "146",
+              "x-intuit-upstream-locality-region": "us-east-2",
+              "x-request-id": "1-6b17e765-14fd66922ffb104f6944e51e",
+              "x-spanid": "0bc751ca-72ba-d13c-5616-6669efedcbea"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://us7.api.mailchimp.com/3.0/lists/7bfaf5f173/members?count=1&exclude_fields=_links%2Cmembers._links&offset=0\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://us7.api.mailchimp.com/3.0/lists/7bfaf5f173/members?count=1&exclude_fields=_links%2Cmembers._links&offset=0",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"list_id\":\"7bfaf5f173\",\"members\":[{\"consents_to_one_to_one_messaging\":true,\"contact_id\":\"5d2331fc786603382440e3c93c06e2c8\",\"email_address\":\"test.user@example.com\",\"email_client\":\"\",\"email_type\":\"html\",\"full_name\":\"Test User\",\"id\":\"a775546e5a4e4ac660cd78a61cd90bb3\",\"interests\":{\"d105274010\":false,\"e0c8141be1\":false},\"ip_opt\":\"203.0.113.10\",\"ip_signup\":\"\",\"language\":\"\",\"last_changed\":\"2026-12-08T10:56:31+00:00\",\"list_id\":\"7bfaf5f173\",\"location\":{\"country_code\":\"\",\"dstoff\":0,\"gmtoff\":0,\"latitude\":0,\"longitude\":0,\"region\":\"\",\"timezone\":\"\"},\"member_rating\":2,\"merge_fields\":{\"ADDRESS\":{\"addr1\":\"Personal\\n1 Example Road\\nSpringfield, State 00000\\nIndia\",\"addr2\":\"\",\"city\":\"\",\"country\":\"US\",\"state\":\"\",\"zip\":\"\"},\"BIRTHDAY\":\"\",\"COMPANY\":\"\",\"FNAME\":\"Test\",\"LNAME\":\"User\",\"PHONE\":\"\"},\"sms_phone_number\":\"\",\"sms_subscription_last_updated\":\"\",\"sms_subscription_status\":\"\",\"source\":\"Admin Add\",\"stats\":{\"avg_click_rate\":0,\"avg_open_rate\":0,\"ecommerce_data\":{\"currency_code\":\"USD\",\"number_of_orders\":0,\"total_revenue\":0}},\"status\":\"subscribed\",\"tags\":[],\"tags_count\":0,\"timestamp_opt\":\"2026-12-08T10:56:31+00:00\",\"timestamp_signup\":\"\",\"unique_email_id\":\"6cdcf34d84\",\"vip\":false,\"web_id\":527989448}],\"total_items\":4}",
+            "headers": {
+              "akamai-grn": "0.c6f5d217.1796728677.6a3e6b05",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-length": "697",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 08 Dec 2026 11:17:57 GMT",
+              "intuit_tid": "1-6b17e765-0b92d4785855afe1095a87a6",
+              "link": "<https://us7.api.mailchimp.com/schema/3.0/Lists/Members/Collection.json>; rel=\"describedBy\"",
+              "server": "istio-envoy",
+              "set-cookie": "ak_bmsc=BBF744982E7A0168F764DDAA74C30E7B~000000000000000000000000000000~YAAQxvXSF1NRvSiiAQAAMOZfVQKP18+3NNSDBKiejt4JLk3x5QAh5XAJGgwZmEKJ9AQL7AWBiemaf6342X6t2s7W4x0IvBtAgIuW2Sb6BGqvOBTAoN22HsmDxQlAPXL77xnE9OabRsL9SQZjTgckf0eL9NvqlUl/6CWEaKnR/C4HlG5ULBhDO6JhBQVJ+3h3yglhcN8aDyf9hSjVvkhpuEF8ydql8MMhYX4Tx28dzwmmJR0jVRrt2wNZWDH45VuI7stFgJRXD1DbqVPjlq6ClukeBQ6BwJJwW0N6W73CQJvl7ZzTpzohTCYCXoQJhtL8Tw7iv0HJj9hIxeaHzD8qSx/ED3MarhIvUbzju1HsDxyYVx5HUf1KNf7xoCASvBY4WfE=; Domain=.api.mailchimp.com; Path=/; Expires=Tue, 08 Dec 2026 13:17:57 GMT; Max-Age=7200; HttpOnly",
+              "strict-transport-security": "max-age=15552000",
+              "vary": "Accept-Encoding",
+              "x-amzn-trace-id": "Root=1-6b17e765-0b92d4785855afe1095a87a6",
+              "x-blade": "272957615;43974655",
+              "x-envoy-decorator-operation": "http-interposer-desired-service.mailchimp-cloud-httpinterposer-use2-prd-m2.svc.cluster.local:8090/*",
+              "x-envoy-upstream-service-time": "272",
+              "x-intuit-upstream-locality-region": "us-east-2",
+              "x-request-id": "1-6b17e765-0b92d4785855afe1095a87a6",
+              "x-spanid": "3f576a99-055f-be1d-d51d-57c64432af79"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://us7.api.mailchimp.com/3.0/lists/7bfaf5f173/merge-fields?count=1000&exclude_fields=_links%2Cmerge_fields._links&offset=0\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://us7.api.mailchimp.com/3.0/lists/7bfaf5f173/merge-fields?count=1000&exclude_fields=_links%2Cmerge_fields._links&offset=0",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"list_id\":\"7bfaf5f173\",\"merge_field_limit\":30,\"merge_fields\":[{\"default_value\":\"\",\"display_order\":4,\"help_text\":\"\",\"list_id\":\"7bfaf5f173\",\"merge_id\":3,\"name\":\"Address\",\"options\":{\"default_country\":164},\"public\":false,\"required\":false,\"tag\":\"ADDRESS\",\"type\":\"address\"},{\"default_value\":\"\",\"display_order\":6,\"help_text\":\"\",\"list_id\":\"7bfaf5f173\",\"merge_id\":5,\"name\":\"Birthday\",\"options\":{\"date_format\":\"MM/DD\"},\"public\":true,\"required\":false,\"tag\":\"BIRTHDAY\",\"type\":\"birthday\"},{\"default_value\":\"\",\"display_order\":7,\"help_text\":\"\",\"list_id\":\"7bfaf5f173\",\"merge_id\":6,\"name\":\"Company\",\"options\":{\"size\":25},\"public\":false,\"required\":false,\"tag\":\"COMPANY\",\"type\":\"text\"},{\"default_value\":\"\",\"display_order\":2,\"help_text\":\"\",\"list_id\":\"7bfaf5f173\",\"merge_id\":1,\"name\":\"First Name\",\"options\":{\"size\":25},\"public\":true,\"required\":false,\"tag\":\"FNAME\",\"type\":\"text\"},{\"default_value\":\"\",\"display_order\":3,\"help_text\":\"\",\"list_id\":\"7bfaf5f173\",\"merge_id\":2,\"name\":\"Last Name\",\"options\":{\"size\":25},\"public\":true,\"required\":false,\"tag\":\"LNAME\",\"type\":\"text\"},{\"default_value\":\"\",\"display_order\":5,\"help_text\":\"\",\"list_id\":\"7bfaf5f173\",\"merge_id\":4,\"name\":\"Phone Number\",\"options\":{},\"public\":false,\"required\":false,\"tag\":\"PHONE\",\"type\":\"phone\"}],\"total_items\":6}",
+            "headers": {
+              "akamai-grn": "0.c6f5d217.1796728677.6a3e6e21",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-length": "368",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 08 Dec 2026 11:17:58 GMT",
+              "intuit_tid": "1-6b17e766-450482c16a69db8537de4948",
+              "link": "<https://us7.api.mailchimp.com/schema/3.0/Lists/MergeFields/Collection.json>; rel=\"describedBy\"",
+              "server": "istio-envoy",
+              "set-cookie": "ak_bmsc=41FC925D1C2EBB0B31531E4BD145092B~000000000000000000000000000000~YAAQxvXSF+ZRvSiiAQAALuhfVQLQ9YWvZfWPPLquPzV5JGzLJesq8q0xhp/LipzigKK3VwQ26hXsKIGhW6pqJP0BAPk/ma5QYWxgRY72vjUA7u1OIy6lm4WDNH6btnddMmFvrBlzQ7oOyMNv6yUdYlEW6ko4ClnBsT+fJA6BAGCN/+zqSToy6edPw0anMlZeo1wM3RaPRnex5oiQdYECUgo/TwYGSScnX1/ufLgJQVHfErW0HiuWPyTL0UKShx2KzswFTPSgwleym6q1CvXNpOorcp7Ruz2qvyCicmb5tKVzlmxSqLxz1tCnxolexv1Yuci/a9/3yqmJgVD9K/V37XlAeiQOzU3VZ+6W2XiXOmly//IvblzGlpD3z0Q/HfyKdck=; Domain=.api.mailchimp.com; Path=/; Expires=Tue, 08 Dec 2026 13:17:57 GMT; Max-Age=7199; HttpOnly",
+              "strict-transport-security": "max-age=15552000",
+              "vary": "Accept-Encoding",
+              "x-amzn-trace-id": "Root=1-6b17e766-450482c16a69db8537de4948",
+              "x-blade": "272957615;43974655",
+              "x-envoy-decorator-operation": "http-interposer-desired-service.mailchimp-cloud-httpinterposer-use2-prd-m2.svc.cluster.local:8090/*",
+              "x-envoy-upstream-service-time": "187",
+              "x-intuit-upstream-locality-region": "us-east-2",
+              "x-request-id": "1-6b17e766-450482c16a69db8537de4948",
+              "x-spanid": "dd13be5a-fbbb-50b9-102b-3d82f2f403e0"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://us7.api.mailchimp.com/3.0/lists/7bfaf5f173/interest-categories?count=1000&exclude_fields=_links%2Ccategories._links&offset=0\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://us7.api.mailchimp.com/3.0/lists/7bfaf5f173/interest-categories?count=1000&exclude_fields=_links%2Ccategories._links&offset=0",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"categories\":[{\"display_order\":0,\"id\":\"d4283d9025\",\"list_id\":\"7bfaf5f173\",\"title\":\"What do you like?\",\"type\":\"checkboxes\"}],\"list_id\":\"7bfaf5f173\",\"total_items\":1}",
+            "headers": {
+              "akamai-grn": "0.c6f5d217.1796728678.6a3e712a",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-length": "144",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 08 Dec 2026 11:17:58 GMT",
+              "intuit_tid": "1-6b17e766-1d772d37189fce7157a49af3",
+              "link": "<https://us7.api.mailchimp.com/schema/3.0/Lists/InterestCategories/Collection.json>; rel=\"describedBy\"",
+              "server": "istio-envoy",
+              "set-cookie": "ak_bmsc=0F7516522BE88B00436302BA2DF8DA07~000000000000000000000000000000~YAAQxvXSF4RSvSiiAQAA7OlfVQLUxNq4HnRfpfe/AdAr9fMV9w3ieDzTtn3EyblJN9MSzSqrglafVrfZ86LjbGI4+c5x6jy66htYzQXxXlt4M6a8DxUxXVzCRENOJgx+seBL3a5+bQ+J5Xy2d8M+NE3TL8e/XOWUIg70JIHdMzZPVSP9wh/peQww/Z8BnyjYKqp+cg93EFsoCxp59jiRYDEUoNPpC0Fkklo61pgDAcE2y6Ge8HIjYdfLAgo6Oc1JXWp2GQDFRvxmOIvvoRxrnc22ZlSKqs2i689UfK/iSgsyJXPc5XKzV8cgHQlA54ref5+rP+gq5z6GSvA504gWi39V9FQSnkhYg34GliEkax6QMGNVXxTFVLGV3gnqA6RIXz4=; Domain=.api.mailchimp.com; Path=/; Expires=Tue, 08 Dec 2026 13:17:58 GMT; Max-Age=7200; HttpOnly",
+              "strict-transport-security": "max-age=15552000",
+              "vary": "Accept-Encoding",
+              "x-amzn-trace-id": "Root=1-6b17e766-1d772d37189fce7157a49af3",
+              "x-blade": "272957615;43974655",
+              "x-envoy-decorator-operation": "http-interposer-desired-service.mailchimp-cloud-httpinterposer-use2-prd-m2.svc.cluster.local:8090/*",
+              "x-envoy-upstream-service-time": "198",
+              "x-intuit-upstream-locality-region": "us-east-2",
+              "x-request-id": "1-6b17e766-1d772d37189fce7157a49af3",
+              "x-spanid": "1859007a-3f54-51cb-c957-e50af6dbb884"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://us7.api.mailchimp.com/3.0/lists/7bfaf5f173/interest-categories/d4283d9025/interests?count=1000&exclude_fields=_links%2Cinterests._links&offset=0\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://us7.api.mailchimp.com/3.0/lists/7bfaf5f173/interest-categories/d4283d9025/interests?count=1000&exclude_fields=_links%2Cinterests._links&offset=0",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"category_id\":\"d4283d9025\",\"interests\":[{\"category_id\":\"d4283d9025\",\"display_order\":1,\"id\":\"d105274010\",\"list_id\":\"7bfaf5f173\",\"name\":\"Product news\",\"subscriber_count\":\"2\"},{\"category_id\":\"d4283d9025\",\"display_order\":2,\"id\":\"e0c8141be1\",\"list_id\":\"7bfaf5f173\",\"name\":\"Events\",\"subscriber_count\":\"1\"}],\"list_id\":\"7bfaf5f173\",\"total_items\":2}",
+            "headers": {
+              "akamai-grn": "0.c6f5d217.1796728678.6a3e73f4",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-length": "181",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 08 Dec 2026 11:17:59 GMT",
+              "intuit_tid": "1-6b17e767-46598360523018650c1c416d",
+              "link": "<https://us7.api.mailchimp.com/schema/3.0/Lists/Interests/Collection.json>; rel=\"describedBy\"",
+              "server": "istio-envoy",
+              "set-cookie": "ak_bmsc=933F5432237CEF79B1A07E0872753746~000000000000000000000000000000~YAAQxvXSFw9TvSiiAQAAtutfVQIxkoar3Q/2qmKH8AUSYJWZ/WhkPTsxyjbYX+6KX7KKXmYSPuWWdR33nx1EVexpQ6Q3n4jlO95COopacd0HIcHRcgxsDda4BiqyJN0nR2RhWLz73tWe/Ukbguq7YN1v6an0QyaooNl1ZWe0ylktDauo6DRZC+5mt+deeGMMqwrw6DJFZM67rL1zNIvK9qDya8F8kgblTrt+M96TwInu6e4ABUYtkH94D3J5Ldn72ZvczfWbdCP/7EwB0mbX7hHLBFlOcs195AkT/f4SQF+FM/JMX8huLCwgwSM0cGw6CjtKZW5LCLGOLr5s/1N0Zcyt9v+2bY5UE7g719X+J6DJ5g74syif4UU7jeDj/LrQTwY=; Domain=.api.mailchimp.com; Path=/; Expires=Tue, 08 Dec 2026 13:17:58 GMT; Max-Age=7199; HttpOnly",
+              "strict-transport-security": "max-age=15552000",
+              "vary": "Accept-Encoding",
+              "x-amzn-trace-id": "Root=1-6b17e767-46598360523018650c1c416d",
+              "x-blade": "272957615;43974655",
+              "x-envoy-decorator-operation": "http-interposer-desired-service.mailchimp-cloud-httpinterposer-use2-prd-m2.svc.cluster.local:8090/*",
+              "x-envoy-upstream-service-time": "210",
+              "x-intuit-upstream-locality-region": "us-east-2",
+              "x-request-id": "1-6b17e767-46598360523018650c1c416d",
+              "x-spanid": "e480984f-1923-c90b-4a5a-de4d1d7cdccf"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://us7.api.mailchimp.com/3.0/lists/7bfaf5f173/segments?count=1000&exclude_fields=_links%2Csegments._links&offset=0\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://us7.api.mailchimp.com/3.0/lists/7bfaf5f173/segments?count=1000&exclude_fields=_links%2Csegments._links&offset=0",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"list_id\":\"7bfaf5f173\",\"segments\":[{\"created_at\":\"2026-12-08T10:56:30+00:00\",\"id\":6728360,\"list_id\":\"7bfaf5f173\",\"member_count\":4,\"name\":\"New subscribers\",\"options\":{\"conditions\":[{\"condition_type\":\"Date\",\"field\":\"timestamp_opt\",\"op\":\"date_within\",\"value\":\"7\"}],\"match\":\"all\"},\"type\":\"saved\",\"updated_at\":\"2026-12-08T10:56:30+00:00\"},{\"created_at\":\"2026-12-08T10:58:14+00:00\",\"id\":6728361,\"list_id\":\"7bfaf5f173\",\"member_count\":2,\"name\":\"beta\",\"type\":\"static\",\"updated_at\":\"2026-12-08T10:58:14+00:00\"}],\"total_items\":2}",
+            "headers": {
+              "akamai-grn": "0.c6f5d217.1796728679.6a3e76d1",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-length": "269",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 08 Dec 2026 11:18:01 GMT",
+              "intuit_tid": "1-6b17e767-298faeae45ace63102309f9e",
+              "link": "<https://us7.api.mailchimp.com/schema/3.0/Lists/Segments/Collection.json>; rel=\"describedBy\"",
+              "server": "istio-envoy",
+              "set-cookie": "ak_bmsc=E864932BBBBC3C06446410DB11A740AD~000000000000000000000000000000~YAAQxvXSF7xUvSiiAQAAu/NfVQKCKDxR+g7LdvzY45r09PCaDRPKD5juVvvMU91deGDcGCAhv1N9LXo8K0FiuGhJDJPTnMQDUh3ZIJZMN6+W4iRAZ0ouZGECCpVzBoaZXu0SxAZzQlaAReOJsxttrgPmwUQ7jbr6X6FMhMTFNOrkKaOPl2wciO/vlAliVMTxiHOPvDJpZ2RxPfBdkSc6Fo2W8CGR4eDC70nGEi9lvO1k0MzPYHfWUPlYi2Vi956FzOG+WdB6EaoSZpVIpjzAZHi1eO7fA9bpDzO60RwxLH4SD9u2Umjg3Fa8LSoPWeLZtN+ncz50+C/o2gqCT/2DNY8i9f7VjTSU+qT93Uq7wNL30xbZSpCnbMm+aVDPSVayx6w=; Domain=.api.mailchimp.com; Path=/; Expires=Tue, 08 Dec 2026 13:17:59 GMT; Max-Age=7198; HttpOnly",
+              "strict-transport-security": "max-age=15552000",
+              "vary": "Accept-Encoding",
+              "x-amzn-trace-id": "Root=1-6b17e767-298faeae45ace63102309f9e",
+              "x-blade": "272957615;43974655",
+              "x-envoy-decorator-operation": "http-interposer-desired-service.mailchimp-cloud-httpinterposer-use2-prd-m2.svc.cluster.local:8090/*",
+              "x-envoy-upstream-service-time": "1776",
+              "x-intuit-upstream-locality-region": "us-east-2",
+              "x-request-id": "1-6b17e767-298faeae45ace63102309f9e",
+              "x-spanid": "913f8c32-c5ad-62fe-9188-563a707b291b"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://us7.api.mailchimp.com/3.0/lists/7bfaf5f173/segments/6728360/members?count=1000&fields=members.id%2Cmembers.email_address%2Cmembers.status%2Cmembers.list_id&offset=0\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://us7.api.mailchimp.com/3.0/lists/7bfaf5f173/segments/6728360/members?count=1000&fields=members.id%2Cmembers.email_address%2Cmembers.status%2Cmembers.list_id&offset=0",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"members\":[{\"email_address\":\"test.user@example.com\",\"id\":\"a775546e5a4e4ac660cd78a61cd90bb3\",\"list_id\":\"7bfaf5f173\",\"status\":\"subscribed\"},{\"email_address\":\"test.user+ada@example.com\",\"id\":\"113495a4af9e09e3a9f513c2d1c3ae90\",\"list_id\":\"7bfaf5f173\",\"status\":\"subscribed\"},{\"email_address\":\"test.user+alan@example.com\",\"id\":\"2de5412a2d6cd4c4325d125862fa20ef\",\"list_id\":\"7bfaf5f173\",\"status\":\"subscribed\"},{\"email_address\":\"test.user+grace@example.com\",\"id\":\"da1b28eaf5fcba914c4a6e76b3f2509c\",\"list_id\":\"7bfaf5f173\",\"status\":\"subscribed\"}]}",
+            "headers": {
+              "akamai-grn": "0.c6f5d217.1796728681.6a3e82d3",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-length": "231",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 08 Dec 2026 11:18:01 GMT",
+              "intuit_tid": "1-6b17e769-2cd817ea76c87d5b69ec6504",
+              "link": "<https://us7.api.mailchimp.com/schema/3.0/Lists/Segments/Members/Collection.json>; rel=\"describedBy\"",
+              "server": "istio-envoy",
+              "set-cookie": "ak_bmsc=B97668E3185FB6705F4051DB9B2A3475~000000000000000000000000000000~YAAQxvXSFyFVvSiiAQAAsvVfVQIAh1zlHp9hUTJc0KhrwsRH/NQOMZsOeRaeUiKi02c5FmYwNVjMTbUFgF44/8K+N4O1h2hZJNGBwAMaDoquNRdLGwXbXfJ556ys1c+FkRAL0aZiLQ8SYspJKIcgRi03gXD/jRLBHxiJ3gW+fgMHubxROiGU9rzX4a5STgK1t+F/NZv9gcPLvQDpygbikjO1fv0T8R/re65mS6SaDyS3nNY71dsfxsXTkNoGh1OXk13Eu/CukhOm9gZq/64wrB2fJDsN5n8iCSCxFUUcpc1RT5hbaaZimNFU+qChpvniRK0CFw/UGlLZqJ7FE8FDzukorU2EAYOqK1G+0lKmj3OLqIKLP9dqluljldQShXDwJ3w=; Domain=.api.mailchimp.com; Path=/; Expires=Tue, 08 Dec 2026 13:18:01 GMT; Max-Age=7200; HttpOnly",
+              "strict-transport-security": "max-age=15552000",
+              "vary": "Accept-Encoding",
+              "x-amzn-trace-id": "Root=1-6b17e769-2cd817ea76c87d5b69ec6504",
+              "x-blade": "272957615;43974655",
+              "x-envoy-decorator-operation": "http-interposer-desired-service.mailchimp-cloud-httpinterposer-use2-prd-m2.svc.cluster.local:8090/*",
+              "x-envoy-upstream-service-time": "228",
+              "x-intuit-upstream-locality-region": "us-east-2",
+              "x-request-id": "1-6b17e769-2cd817ea76c87d5b69ec6504",
+              "x-spanid": "d78f6012-a54c-43e2-1a27-70ec9e036407"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://us7.api.mailchimp.com/3.0/lists/7bfaf5f173/segments/6728361/members?count=1000&fields=members.id%2Cmembers.email_address%2Cmembers.status%2Cmembers.list_id&offset=0\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://us7.api.mailchimp.com/3.0/lists/7bfaf5f173/segments/6728361/members?count=1000&fields=members.id%2Cmembers.email_address%2Cmembers.status%2Cmembers.list_id&offset=0",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"members\":[{\"email_address\":\"test.user+ada@example.com\",\"id\":\"113495a4af9e09e3a9f513c2d1c3ae90\",\"list_id\":\"7bfaf5f173\",\"status\":\"subscribed\"},{\"email_address\":\"test.user+alan@example.com\",\"id\":\"2de5412a2d6cd4c4325d125862fa20ef\",\"list_id\":\"7bfaf5f173\",\"status\":\"subscribed\"}]}",
+            "headers": {
+              "akamai-grn": "0.c6f5d217.1796728681.6a3e85ac",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-length": "178",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 08 Dec 2026 11:18:02 GMT",
+              "intuit_tid": "1-6b17e76a-5e9a436755f9bd70496f3069",
+              "link": "<https://us7.api.mailchimp.com/schema/3.0/Lists/Segments/Members/Collection.json>; rel=\"describedBy\"",
+              "server": "istio-envoy",
+              "set-cookie": "ak_bmsc=D6631CE71BCC14CC360DED149D8DD3E8~000000000000000000000000000000~YAAQxvXSF4pVvSiiAQAAYPdfVQIsYNiAGn+2QP2geThlHOAA56ww7VcPlGmI4SngvlCcpEGlD1VGDgB6ynC1sGJAxgXjG4ONSisorCPn+ugPi0pyi4JdFrUGBaKSgCW/e9uZVYrDGbbqTTvjiQ7wwilzoPKaakrRykOlQGrbkwLemT8YLmd7eEWoTjNpoWr3bjor3h3haC7W6Lvl66+Q6YBj7vd0s94WEZzbS1xsw1OopoliThNlir7V1a+I8bSouXbNrceXoOvGbena7dlcXHf/RpHlEtsTbOoLHAXbsNiBpKWPLUMIKmkAeRNFFfo7hGq4aZPeIyvh2KHthq4qcDIJYJr0couSm74ZS/kfKxb8Hg8Er+MOWJzZgwtSiqAa8bA=; Domain=.api.mailchimp.com; Path=/; Expires=Tue, 08 Dec 2026 13:18:01 GMT; Max-Age=7199; HttpOnly",
+              "strict-transport-security": "max-age=15552000",
+              "vary": "Accept-Encoding",
+              "x-amzn-trace-id": "Root=1-6b17e76a-5e9a436755f9bd70496f3069",
+              "x-blade": "272957615;43974655",
+              "x-envoy-decorator-operation": "http-interposer-desired-service.mailchimp-cloud-httpinterposer-use2-prd-m2.svc.cluster.local:8090/*",
+              "x-envoy-upstream-service-time": "159",
+              "x-intuit-upstream-locality-region": "us-east-2",
+              "x-request-id": "1-6b17e76a-5e9a436755f9bd70496f3069",
+              "x-spanid": "fe24863f-452d-9bf3-3c0c-db59ef7d391d"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://us7.api.mailchimp.com/3.0/lists/7bfaf5f173/signup-forms?count=1000&exclude_fields=_links%2Csignup_forms._links&offset=0\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://us7.api.mailchimp.com/3.0/lists/7bfaf5f173/signup-forms?count=1000&exclude_fields=_links%2Csignup_forms._links&offset=0",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"list_id\":\"7bfaf5f173\",\"signup_forms\":[{\"contents\":[],\"header\":{\"image_align\":\"\",\"image_alt\":\"\",\"image_border_color\":\"\",\"image_border_style\":\"\",\"image_border_width\":\"\",\"image_height\":\"\",\"image_link\":\"\",\"image_target\":\"\",\"image_url\":\"\",\"image_width\":\"\",\"text\":\"Personal\"},\"list_id\":\"7bfaf5f173\",\"signup_form_url\":\"http://eepurl.com/ZrmpM2-vk9\",\"styles\":[]}],\"total_items\":1}",
+            "headers": {
+              "akamai-grn": "0.c6f5d217.1796728682.6a3e886f",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-length": "213",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 08 Dec 2026 11:18:02 GMT",
+              "intuit_tid": "1-6b17e76a-138bb94364d0eb1c5351e368",
+              "link": "<https://us7.api.mailchimp.com/schema/3.0/Lists/SignupForms/Collection.json>; rel=\"describedBy\"",
+              "server": "istio-envoy",
+              "set-cookie": "ak_bmsc=688FAB8F414A51D0EA023C58A6EAD514~000000000000000000000000000000~YAAQxvXSF+hVvSiiAQAArvlfVQJXnm6o3tPCjs2hSpPpZnqs5CrY20vpoEL4+hckHw8RTa4uuIejWj+DmAHIb3vIMx/DZOh88iup1ewkkx5N6WAR7DG49VDSluS3Hc/R5DNGWf2T46CtjNwFMFvERtjuoYOUXjFPv10pn9cG7QeUq6jn+iXz4x9ZR4ygfK+nTdbWOk3sFPwWf8pcEcmxW1gj6iNKBLnHNiKMK52FMuwYstyh8rk3GTGtQVpnw2pGjDAjwEFKpSUB45WGivQP5Sb5ILH/Q7NQYP+d/0oqsANE6tC0k4VbConm6s8fdYoZ2BE0zXE0rz0KiSJzdzrXxp5jK4Q6lskhfrYCxEQ0TAWjgzFNKjGHte7KquGGLfVx5HQ=; Domain=.api.mailchimp.com; Path=/; Expires=Tue, 08 Dec 2026 13:18:02 GMT; Max-Age=7200; HttpOnly",
+              "strict-transport-security": "max-age=15552000",
+              "vary": "Accept-Encoding",
+              "x-amzn-trace-id": "Root=1-6b17e76a-138bb94364d0eb1c5351e368",
+              "x-blade": "272957615;43974655",
+              "x-envoy-decorator-operation": "http-interposer-desired-service.mailchimp-cloud-httpinterposer-use2-prd-m2.svc.cluster.local:8090/*",
+              "x-envoy-upstream-service-time": "308",
+              "x-intuit-upstream-locality-region": "us-east-2",
+              "x-request-id": "1-6b17e76a-138bb94364d0eb1c5351e368",
+              "x-spanid": "a9c7138f-8c55-00de-9024-af48fbf316cd"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://us7.api.mailchimp.com/3.0/lists/7bfaf5f173/webhooks?count=1000&exclude_fields=_links%2Cwebhooks._links&offset=0\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://us7.api.mailchimp.com/3.0/lists/7bfaf5f173/webhooks?count=1000&exclude_fields=_links%2Cwebhooks._links&offset=0",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"list_id\":\"7bfaf5f173\",\"total_items\":0,\"webhooks\":[]}",
+            "headers": {
+              "akamai-grn": "0.c6f5d217.1796728682.6a3e8c5b",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-length": "73",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 08 Dec 2026 11:18:03 GMT",
+              "intuit_tid": "1-6b17e76b-73efffa03ec76bc666453c2c",
+              "link": "<https://us7.api.mailchimp.com/schema/3.0/Lists/Webhooks/Collection.json>; rel=\"describedBy\"",
+              "server": "istio-envoy",
+              "set-cookie": "ak_bmsc=21C8F09FD488D97093DBF534266587EE~000000000000000000000000000000~YAAQxvXSF1hWvSiiAQAAf/tfVQI6/dUvd/ida0MbF/r+CtI+H1znARdgorFt4M/bISrQYjNtVeRMqd6xhm+TeYFQ3tG+lt9elOOGrhi5G9dhbopoSthJK0M1TnEx+WuZhbRMsa/scKS23oY4ht0Fpws9tQD+vsxaf6zSmwHaqJXtO9biesGSuoykekypyki4R9UmeenVegm3dMojaSFUaaMoC1n3dByb88CltDID3+cWeXDWN0OQk3YqnDFVtu1Ivi5XpI5at07qYF/W8WLcwlp9vuznCzaVbJY3hYvSGY6tS2/2Fo2OeZulBhW0lH/uFS0jjcNv796SSlniOLZByp31vIv5gN0MfST7YAwObrXUL/2np+L7tXBC2eG/XUBRCS4=; Domain=.api.mailchimp.com; Path=/; Expires=Tue, 08 Dec 2026 13:18:02 GMT; Max-Age=7199; HttpOnly",
+              "strict-transport-security": "max-age=15552000",
+              "vary": "Accept-Encoding",
+              "x-amzn-trace-id": "Root=1-6b17e76b-73efffa03ec76bc666453c2c",
+              "x-blade": "272957615;43974655",
+              "x-envoy-decorator-operation": "http-interposer-desired-service.mailchimp-cloud-httpinterposer-use2-prd-m2.svc.cluster.local:8090/*",
+              "x-envoy-upstream-service-time": "160",
+              "x-intuit-upstream-locality-region": "us-east-2",
+              "x-request-id": "1-6b17e76b-73efffa03ec76bc666453c2c",
+              "x-spanid": "35be101b-db31-54ef-9e6d-aaba79d95eb6"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://us7.api.mailchimp.com/3.0/lists/7bfaf5f173/growth-history?count=1000&exclude_fields=_links%2Chistory._links&offset=0\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://us7.api.mailchimp.com/3.0/lists/7bfaf5f173/growth-history?count=1000&exclude_fields=_links%2Chistory._links&offset=0",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"history\":[],\"list_id\":\"7bfaf5f173\",\"total_items\":0}",
+            "headers": {
+              "akamai-grn": "0.c6f5d217.1796728683.6a3e8f52",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-length": "71",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 08 Dec 2026 11:18:03 GMT",
+              "intuit_tid": "1-6b17e76b-59fce60038a044610b740ae9",
+              "link": "<https://us7.api.mailchimp.com/schema/3.0/Lists/Growth/Collection.json>; rel=\"describedBy\"",
+              "server": "istio-envoy",
+              "set-cookie": "ak_bmsc=9B40BBF91E8AF6A399F731FDA6B439EF~000000000000000000000000000000~YAAQxvXSF6RWvSiiAQAAVf1fVQKf9xPF1AoMbdyg8xfMBGe26kagb17m1T0BgA4pVd/Ob7cLdNocqLWYCl/GSH018F5Z1pusuSViTUiVK1AC0pOnrVXCrdxBh0o0GRaGKI3weMr/ETRU//gEYmfiPPnIbytslrTZQ8rVcCVuLaI6SK0a0eA7daP310437afSM0xJx8Ha7J82bWpmXqPquKvdvnG8q6mSxGGpKq9ftolfAKkFHiYk/TT5znT1d8ER4GVx/w2G01KU9ZIxF9x5PXoEhMfFolACIXgH6o/ujFMLeLjtpBI4QRLYZwjVjRQ2qnBiM6uRAxzwZPZY0JqHqrxDI0VVPh8scqegjx8ln3RomP3B6qg5eELLLHgdT06OfT8=; Domain=.api.mailchimp.com; Path=/; Expires=Tue, 08 Dec 2026 13:18:03 GMT; Max-Age=7200; HttpOnly",
+              "strict-transport-security": "max-age=15552000",
+              "vary": "Accept-Encoding",
+              "x-amzn-trace-id": "Root=1-6b17e76b-59fce60038a044610b740ae9",
+              "x-blade": "272957615;43974655",
+              "x-envoy-decorator-operation": "http-interposer-desired-service.mailchimp-cloud-httpinterposer-use2-prd-m2.svc.cluster.local:8090/*",
+              "x-envoy-upstream-service-time": "210",
+              "x-intuit-upstream-locality-region": "us-east-2",
+              "x-request-id": "1-6b17e76b-59fce60038a044610b740ae9",
+              "x-spanid": "ccdf2fbb-7d40-f6ce-c29e-29b10100be30"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://us7.api.mailchimp.com/3.0/lists/7bfaf5f173/activity?count=1000&exclude_fields=_links%2Cactivity._links&offset=0\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://us7.api.mailchimp.com/3.0/lists/7bfaf5f173/activity?count=1000&exclude_fields=_links%2Cactivity._links&offset=0",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"activity\":[{\"day\":\"2026-12-08\",\"emails_sent\":0,\"hard_bounce\":0,\"other_adds\":1,\"other_removes\":0,\"recipient_clicks\":0,\"soft_bounce\":0,\"subs\":3,\"unique_opens\":0,\"unsubs\":0}],\"list_id\":\"7bfaf5f173\",\"total_items\":1}",
+            "headers": {
+              "akamai-grn": "0.c6f5d217.1796728683.6a3e928d",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-length": "169",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 08 Dec 2026 11:18:04 GMT",
+              "intuit_tid": "1-6b17e76c-04bc2d98380ad6d1219645f1",
+              "link": "<https://us7.api.mailchimp.com/schema/3.0/Lists/Activity/Collection.json>; rel=\"describedBy\"",
+              "server": "istio-envoy",
+              "set-cookie": "ak_bmsc=A9A7C103B7D7E14D287DDB65DC7C9C1B~000000000000000000000000000000~YAAQxvXSF/RWvSiiAQAA5/5fVQJs4Y2h/YhH99ihdtq0awfsFmx9L+Ykl/D0sOECvF+il3k9qpdCKD+W9jEIu6+ARN+VrCcbwhbSwOt/K+r799kt504EDyphlVuGOdU+PEKogvrUa38hH7rIPq+9OKzfyjYthZTJHAV0tNdvB6UtRFkthEYW79cVQlYeCGOTR2Sl1jEbk+wRFGTHSESfm5i1oAnP07g3GalIhsimvJmrCiS7jpDI74CWJKo9fB3qfYtu20P+R3n621izWhcCWfbPmwtAlGKdziZk/SCsNZZ6sD275tdSh3p3Ro9tSctsHX7BOCTJZvDmlCwylp8CepJp95OrMAnAs+DAKkxQSeJleOcdyUr8ikIfuanV5urEG0E=; Domain=.api.mailchimp.com; Path=/; Expires=Tue, 08 Dec 2026 13:18:03 GMT; Max-Age=7199; HttpOnly",
+              "strict-transport-security": "max-age=15552000",
+              "vary": "Accept-Encoding",
+              "x-amzn-trace-id": "Root=1-6b17e76c-04bc2d98380ad6d1219645f1",
+              "x-blade": "272957615;43974655",
+              "x-envoy-decorator-operation": "http-interposer-desired-service.mailchimp-cloud-httpinterposer-use2-prd-m2.svc.cluster.local:8090/*",
+              "x-envoy-upstream-service-time": "127",
+              "x-intuit-upstream-locality-region": "us-east-2",
+              "x-request-id": "1-6b17e76c-04bc2d98380ad6d1219645f1",
+              "x-spanid": "790706a5-2648-782a-4aab-8382e85c7e30"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://us7.api.mailchimp.com/3.0/lists/7bfaf5f173/locations?count=1000&exclude_fields=_links%2Clocations._links&offset=0\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://us7.api.mailchimp.com/3.0/lists/7bfaf5f173/locations?count=1000&exclude_fields=_links%2Clocations._links&offset=0",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"list_id\":\"7bfaf5f173\",\"locations\":[],\"total_items\":0}",
+            "headers": {
+              "akamai-grn": "0.c6f5d217.1796728684.6a3e94eb",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-length": "74",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 08 Dec 2026 11:18:04 GMT",
+              "intuit_tid": "1-6b17e76c-40d4852152dcf9d45b953a38",
+              "link": "<https://us7.api.mailchimp.com/schema/3.0/Lists/Locations/Collection.json>; rel=\"describedBy\"",
+              "server": "istio-envoy",
+              "set-cookie": "ak_bmsc=B077C5EF624328640EEFEC8BB73A841D~000000000000000000000000000000~YAAQxvXSFzVXvSiiAQAAxQBgVQIrTFbt7ckR32CaRC56vudUAm3Ty4+D+tkZa28gT18r0T7OEout7VzUpx3tWnyaTq9+L71srfNaau7CL3aBYU1PWZWQCpEtKKtj9gUSfZJAqjXWCBeIeS+ldLKnQJmv2Ac/PPYDdJnPpMFSW1X+d2twpAg32cMy23O04aY+QP75Y9gBEdaw8CGQjxHcErfpjWPyfUTWQN0UnCq7cqWJhaR3Xnj/+4AJp8RSIP13pPoyzJLHQbdPx+ipi0hI0Zs2K3YKRMKz6d5QkkZn8DOFbqA1/bSt35BKRsacgPLrD8fPA/VYiXcHocHQrWf6Eg1pky+tG3SRvS8/69kXcsVrdTL7khwLQ97gwk3xA/+uBts=; Domain=.api.mailchimp.com; Path=/; Expires=Tue, 08 Dec 2026 13:18:04 GMT; Max-Age=7200; HttpOnly",
+              "strict-transport-security": "max-age=15552000",
+              "vary": "Accept-Encoding",
+              "x-amzn-trace-id": "Root=1-6b17e76c-40d4852152dcf9d45b953a38",
+              "x-blade": "272957615;43974655",
+              "x-envoy-decorator-operation": "http-interposer-desired-service.mailchimp-cloud-httpinterposer-use2-prd-m2.svc.cluster.local:8090/*",
+              "x-envoy-upstream-service-time": "222",
+              "x-intuit-upstream-locality-region": "us-east-2",
+              "x-request-id": "1-6b17e76c-40d4852152dcf9d45b953a38",
+              "x-spanid": "de4cc037-8b5e-fd2c-05ef-b491a3ec5718"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://us7.api.mailchimp.com/3.0/lists/7bfaf5f173/clients?count=1000&exclude_fields=_links%2Cclients._links&offset=0\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://us7.api.mailchimp.com/3.0/lists/7bfaf5f173/clients?count=1000&exclude_fields=_links%2Cclients._links&offset=0",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"clients\":[],\"list_id\":\"7bfaf5f173\",\"total_items\":0}",
+            "headers": {
+              "akamai-grn": "0.c6f5d217.1796728684.6a3e97b9",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-length": "72",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 08 Dec 2026 11:18:05 GMT",
+              "intuit_tid": "1-6b17e76c-0da1af1a072871c051d1e52c",
+              "link": "<https://us7.api.mailchimp.com/schema/3.0/Lists/Clients/Collection.json>; rel=\"describedBy\"",
+              "server": "istio-envoy",
+              "set-cookie": "ak_bmsc=5840B038362F9472CC76E2EB4C2091F6~000000000000000000000000000000~YAAQxvXSF3lXvSiiAQAAXgJgVQKrPvl3c3BlCpNe3qwGiEdRafMBc7jJCYwQTFWrSG8OmgPleQgQ9aWmTAFMfqdRuapLknSentho+hiUiuD3GusFcAkFdIjsD/D8Fc7W8U/FLSzUl2ENxq8jLMQUhXkxXshNHZ50SqGsOg1y+LT8viqsFQ/fsUjFmbKlZSedD0eRBm0BqvRYjMTaqbsiZO2gu2NRusZySFtxrefw9LHZrJy4CQ/QMPi0enT6Xtwi76cXzZMk5WgHZU93TPU00hSAhZCTgIJYQuKlECNp3PMwI3tSSq8igXn55Y/BWQF1CnX07R1t3Or81/1F5gUG4xBi0Jo8R+sTIdYBkfwL9nXaKqzeUhnP0USFS8yxN+44/28=; Domain=.api.mailchimp.com; Path=/; Expires=Tue, 08 Dec 2026 13:18:04 GMT; Max-Age=7199; HttpOnly",
+              "strict-transport-security": "max-age=15552000",
+              "vary": "Accept-Encoding",
+              "x-amzn-trace-id": "Root=1-6b17e76c-0da1af1a072871c051d1e52c",
+              "x-blade": "272957615;43974655",
+              "x-envoy-decorator-operation": "http-interposer-desired-service.mailchimp-cloud-httpinterposer-use2-prd-m2.svc.cluster.local:8090/*",
+              "x-envoy-upstream-service-time": "126",
+              "x-intuit-upstream-locality-region": "us-east-2",
+              "x-request-id": "1-6b17e76c-0da1af1a072871c051d1e52c",
+              "x-spanid": "c1dbec46-cfdd-d6c1-c4f8-1e385e2cf98a"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://us7.api.mailchimp.com/3.0/lists/7bfaf5f173/abuse-reports?count=1000&exclude_fields=_links%2Cabuse_reports._links&offset=0\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://us7.api.mailchimp.com/3.0/lists/7bfaf5f173/abuse-reports?count=1000&exclude_fields=_links%2Cabuse_reports._links&offset=0",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"abuse_reports\":[],\"list_id\":\"7bfaf5f173\",\"total_items\":0}",
+            "headers": {
+              "akamai-grn": "0.c6f5d217.1796728685.6a3e9a2b",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-length": "78",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 08 Dec 2026 11:18:05 GMT",
+              "intuit_tid": "1-6b17e76d-24e8ebcb6d3172be667d6841",
+              "link": "<https://us7.api.mailchimp.com/schema/3.0/Lists/Abuse/Collection.json>; rel=\"describedBy\"",
+              "server": "istio-envoy",
+              "set-cookie": "ak_bmsc=E0292DFA9595BC982CA89C8C5C85AA00~000000000000000000000000000000~YAAQxvXSF8JXvSiiAQAAFwRgVQJLdWnjEd0PeBsdZfzogVloIQuUWM58wlquRgSwZYsmOmDpHQ5oUWP6IaNQjGr6GvuqkbPXxgYOYfJb4Ch068vHXJytHniuT8rjUhrO3Tz3U8s8FWGemHBlopoNTYSdi33XRyTDAn1u5Qa5oSsmpNYCrvCk8laolKPEeuSFFNgqUhsnOKr4H0TVTcjWcVWe6PXmzjC8myvXvwO36jRd79tDPXjIHO1qrShiRoKdcv8ykvsaL3EUfnOyOR/IanMpX7+TLcvRjsxI6bv3xvbxWbIOlIrQbr+dZnV+FrcoJ8yb406ejmIOZdxTKxblQkpdUwUaXDeCOMWlJX/L8jcmLQPIrj42xyg6Y2e+Ctl2Ckg=; Domain=.api.mailchimp.com; Path=/; Expires=Tue, 08 Dec 2026 13:18:05 GMT; Max-Age=7200; HttpOnly",
+              "strict-transport-security": "max-age=15552000",
+              "vary": "Accept-Encoding",
+              "x-amzn-trace-id": "Root=1-6b17e76d-24e8ebcb6d3172be667d6841",
+              "x-blade": "272957615;43974655",
+              "x-envoy-decorator-operation": "http-interposer-desired-service.mailchimp-cloud-httpinterposer-use2-prd-m2.svc.cluster.local:8090/*",
+              "x-envoy-upstream-service-time": "170",
+              "x-intuit-upstream-locality-region": "us-east-2",
+              "x-request-id": "1-6b17e76d-24e8ebcb6d3172be667d6841",
+              "x-spanid": "b9b94bae-5c50-a3cd-7691-a840a95233c0"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://us7.api.mailchimp.com/3.0/campaigns?count=1000&exclude_fields=_links%2Ccampaigns._links&offset=0\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://us7.api.mailchimp.com/3.0/campaigns?count=1000&exclude_fields=_links%2Ccampaigns._links&offset=0",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"campaigns\":[{\"archive_url\":\"http://eepurl.com/hEmygrgZXe\",\"content_type\":\"html\",\"create_time\":\"2026-12-08T10:58:28+00:00\",\"delivery_status\":{\"enabled\":false},\"emails_sent\":4,\"id\":\"9299ef2835\",\"long_archive_url\":\"https://us7.campaign-archive.com/?u=c14e54e1c7098327c9c32397c&id=9299ef2835\",\"needs_block_refresh\":false,\"recipients\":{\"list_id\":\"7bfaf5f173\",\"list_is_active\":true,\"list_name\":\"Personal\",\"recipient_count\":4,\"segment_text\":\"\",\"segments\":{\"excluded\":[],\"targets\":[]}},\"resendable\":false,\"send_time\":\"2026-12-08T10:58:32+00:00\",\"settings\":{\"authenticate\":true,\"auto_footer\":false,\"auto_tweet\":false,\"drag_and_drop\":false,\"fb_comments\":true,\"folder_id\":\"a09ea0bf86\",\"from_name\":\"Demo\",\"inline_css\":false,\"reply_to\":\"test.user@example.com\",\"subject_line\":\"Hello from Demo\",\"template_id\":0,\"timewarp\":false,\"title\":\"December newsletter\",\"to_name\":\"\",\"use_conversation\":false},\"status\":\"save\",\"tracking\":{\"clicktale\":\"\",\"ecomm360\":true,\"goal_tracking\":false,\"google_analytics\":\"\",\"html_clicks\":true,\"opens\":true,\"text_clicks\":false},\"type\":\"regular\",\"web_id\":13856655}],\"total_items\":1}",
+            "headers": {
+              "akamai-grn": "0.c6f5d217.1796728685.6a3e9caf",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-length": "622",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 08 Dec 2026 11:18:06 GMT",
+              "intuit_tid": "1-6b17e76d-4fad869121db572166f2052a",
+              "link": "<https://us7.api.mailchimp.com/schema/3.0/Campaigns/Collection.json>; rel=\"describedBy\"",
+              "server": "istio-envoy",
+              "set-cookie": "ak_bmsc=FF65AD04991597EBA96F7F487BF9899D~000000000000000000000000000000~YAAQxvXSFyRYvSiiAQAAHwZgVQIZPT9Kkcd7AypxQEAvXcrwDcrF0tlpL18Ntp0fqxDM8E2yCKVs8MBkJ+W5RZj67lkLXuSeORvbtyAk/4K3mFy6eDsbdwYKUnex/Rvx4UPQXZxHd5yDZu1SS69kMxszwEyWEL9CUFdC4t184WU/G7Y8fXANdK0UMhakTYlsIcTMRsx8qZnk4fQ7fWTF+EPa7Za+aGq5xsQMolHvadMBIe6ovwv1lgGFdbTRZV8zMp96gyYGRcDmF5asnCAERUWP6IA0DQHCuVjq0jxlZ1nwRfNnyV5VH8XyP1XmReV8Qmbj4fq3ru1rscR8br2Jf0beQEfGyhOVmETBws+Wlbew9Isl52hsSBQUe/oZnxynluM=; Domain=.api.mailchimp.com; Path=/; Expires=Tue, 08 Dec 2026 13:18:05 GMT; Max-Age=7199; HttpOnly",
+              "strict-transport-security": "max-age=15552000",
+              "vary": "Accept-Encoding",
+              "x-amzn-trace-id": "Root=1-6b17e76d-4fad869121db572166f2052a",
+              "x-blade": "272957615;43974655",
+              "x-envoy-decorator-operation": "http-interposer-desired-service.mailchimp-cloud-httpinterposer-use2-prd-m2.svc.cluster.local:8090/*",
+              "x-envoy-upstream-service-time": "227",
+              "x-intuit-upstream-locality-region": "us-east-2",
+              "x-request-id": "1-6b17e76d-4fad869121db572166f2052a",
+              "x-spanid": "202479fa-e4e2-6e6f-a562-ad4a44ae501b"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://us7.api.mailchimp.com/3.0/campaign-folders?count=1000&exclude_fields=_links%2Cfolders._links&offset=0\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://us7.api.mailchimp.com/3.0/campaign-folders?count=1000&exclude_fields=_links%2Cfolders._links&offset=0",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"folders\":[{\"count\":1,\"id\":\"a09ea0bf86\",\"name\":\"Newsletters\"}],\"total_items\":1}",
+            "headers": {
+              "akamai-grn": "0.c6f5d217.1796728686.6a3e9ff3",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-length": "93",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 08 Dec 2026 11:18:06 GMT",
+              "intuit_tid": "1-6b17e76e-16dccd7c235ba4336d1d0622",
+              "link": "<https://us7.api.mailchimp.com/schema/3.0/CampaignFolders/Collection.json>; rel=\"describedBy\"",
+              "server": "istio-envoy",
+              "set-cookie": "ak_bmsc=FB682387727BB6DCE8ED70CCA18DA18E~000000000000000000000000000000~YAAQxvXSF1pYvSiiAQAA3AdgVQI3gJ8FZQLVBrIqxEwFFxqAuhaEhxUEwvD3n5j5kPQkDuCwTN1nBSu+MYjerCNW4LD6GeIwE7NfiTVirhukMsEUHRJ02yQSABFbEnv7s+59u3c/rWd0cc9gh7eC/rGLLLFtsVm9qKfrU4Aeq0gCrB0LR1u9ypQR7Kxw2gTYZc6B5lJ1aG6RFtsnnEZ3OctJTIL4I1nGlSLaFQVvZQMq4esapsGFy0zVcxpnwTHH6S1gcIshVI8jn7m92anLPodEow4WNFxD5MqNQwk1Yon/IszbFf29S71Vy3Xbyy/bVWV02kSoAUbYcoo8YxzoU86tBN8jWFwEVdTMAWzsV0sh3hCbvvvCgPA3TJotFkNwqUY=; Domain=.api.mailchimp.com; Path=/; Expires=Tue, 08 Dec 2026 13:18:06 GMT; Max-Age=7200; HttpOnly",
+              "strict-transport-security": "max-age=15552000",
+              "vary": "Accept-Encoding",
+              "x-amzn-trace-id": "Root=1-6b17e76e-16dccd7c235ba4336d1d0622",
+              "x-blade": "272957615;43974655",
+              "x-envoy-decorator-operation": "http-interposer-desired-service.mailchimp-cloud-httpinterposer-use2-prd-m2.svc.cluster.local:8090/*",
+              "x-envoy-upstream-service-time": "176",
+              "x-intuit-upstream-locality-region": "us-east-2",
+              "x-request-id": "1-6b17e76e-16dccd7c235ba4336d1d0622",
+              "x-spanid": "af96bfe6-bdc2-ffa7-0e75-f7b909f775eb"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://us7.api.mailchimp.com/3.0/campaigns?count=1000&fields=campaigns.id&offset=0\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://us7.api.mailchimp.com/3.0/campaigns?count=1000&fields=campaigns.id&offset=0",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"campaigns\":[{\"id\":\"9299ef2835\"}]}",
+            "headers": {
+              "akamai-grn": "0.c6f5d217.1796728686.6a3ea2a3",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-length": "55",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 08 Dec 2026 11:18:06 GMT",
+              "intuit_tid": "1-6b17e76e-056e7c236231dc2140375adf",
+              "link": "<https://us7.api.mailchimp.com/schema/3.0/Campaigns/Collection.json>; rel=\"describedBy\"",
+              "server": "istio-envoy",
+              "set-cookie": "ak_bmsc=427EF2F13B77F65C27538BDC5648C1EE~000000000000000000000000000000~YAAQxvXSF5dYvSiiAQAAZQlgVQL9GVz4Uq6aLUhf4nCaC0BY2MchtHFfPe7BKY8qjm06dCQXdrS7rrAVthurtj2NynFJToUfL43F4ME4nku+58fi0uTGM4AsrrX/R7wlhqFv2R1BEP91xbpLEQ7f8NwKv0ybaeQ4FlU0ga5YuHBAdURqL3ERE27IjDW/01vscLGHMl4q/MBoqKLmGU2luTRnavjf62qIVHKThK+NgztdP0m/f3alze+F1362+ccEtcVbqA3nPAHBkm6DDBVIyPwy4HSulY1Rrv/mtgRg3SfcMZuk2K76f/w3mBMIidhDSh2Jtgp1aKuJIkEoq/tbZB0GmESK19neIIiyX0z6/6OIwnv1L3ihm/qpnUaQY1K01FM=; Domain=.api.mailchimp.com; Path=/; Expires=Tue, 08 Dec 2026 13:18:06 GMT; Max-Age=7200; HttpOnly",
+              "strict-transport-security": "max-age=15552000",
+              "vary": "Accept-Encoding",
+              "x-amzn-trace-id": "Root=1-6b17e76e-056e7c236231dc2140375adf",
+              "x-blade": "272957615;43974655",
+              "x-envoy-decorator-operation": "http-interposer-desired-service.mailchimp-cloud-httpinterposer-use2-prd-m2.svc.cluster.local:8090/*",
+              "x-envoy-upstream-service-time": "119",
+              "x-intuit-upstream-locality-region": "us-east-2",
+              "x-request-id": "1-6b17e76e-056e7c236231dc2140375adf",
+              "x-spanid": "5f6d8299-b689-0d7d-7f96-b3975c6fd2c1"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://us7.api.mailchimp.com/3.0/campaigns/9299ef2835/feedback?count=1000&exclude_fields=_links%2Cfeedback._links&offset=0\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://us7.api.mailchimp.com/3.0/campaigns/9299ef2835/feedback?count=1000&exclude_fields=_links%2Cfeedback._links&offset=0",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"campaign_id\":\"9299ef2835\",\"feedback\":[{\"block_id\":0,\"campaign_id\":\"9299ef2835\",\"created_at\":\"2026-12-08T10:58:30+00:00\",\"created_by\":\"Test User\",\"feedback_id\":64693,\"is_complete\":false,\"message\":\"Looks good, ship it.\",\"parent_id\":0,\"source\":\"api\",\"updated_at\":\"2026-12-08T10:58:30+00:00\"}],\"total_items\":1}",
+            "headers": {
+              "akamai-grn": "0.c6f5d217.1796728686.6a3ea4e9",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-length": "208",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 08 Dec 2026 11:18:07 GMT",
+              "intuit_tid": "1-6b17e76f-62b67f405599144b6972cdde",
+              "link": "<https://us7.api.mailchimp.com/schema/3.0/Campaigns/Feedback/Collection.json>; rel=\"describedBy\"",
+              "server": "istio-envoy",
+              "set-cookie": "ak_bmsc=71D4CCF405DEE3956939B4747FC2E472~000000000000000000000000000000~YAAQxvXSFyBZvSiiAQAAyAxgVQImH0X8kGGG6AuiU7AJMWTr5vi7wR8DiSscsyzlJyPQ2EgKjwXn7346al9armflTdYF/b7KyUa9CzAoblDRBPK/20PaunwOE7PHR04uUOMnJYD8txvDrz8/jMsUiWeUtoTtdPpa0jC1JSyj7wEw98t2tYRz1yxX0/ORc07D2CbI2ivV7a3BVLgY/B4BzKWOR/7aEAHn4Yc8SM0vBiXAxpxS8rrhpIpFyp2oxR4hfXZVXuEkXXC2hlcoyxndCwQ821XU2Zrg4RivuKYZVdDam9OjkT++zrflg7vUOYSyd8d888M8Op3mloJOQUXrfDghQZcqaT3aRqfCUAiEmTEmA8Xabevu8oe4E9NEEHqUasA=; Domain=.api.mailchimp.com; Path=/; Expires=Tue, 08 Dec 2026 13:18:06 GMT; Max-Age=7199; HttpOnly",
+              "strict-transport-security": "max-age=15552000",
+              "vary": "Accept-Encoding",
+              "x-amzn-trace-id": "Root=1-6b17e76f-62b67f405599144b6972cdde",
+              "x-blade": "272957615;43974655",
+              "x-envoy-decorator-operation": "http-interposer-desired-service.mailchimp-cloud-httpinterposer-use2-prd-m2.svc.cluster.local:8090/*",
+              "x-envoy-upstream-service-time": "177",
+              "x-intuit-upstream-locality-region": "us-east-2",
+              "x-request-id": "1-6b17e76f-62b67f405599144b6972cdde",
+              "x-spanid": "9392c1ce-9d99-9020-cefe-f3bd310992a5"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://us7.api.mailchimp.com/3.0/reports?count=1000&exclude_fields=_links%2Creports._links&offset=0\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://us7.api.mailchimp.com/3.0/reports?count=1000&exclude_fields=_links%2Creports._links&offset=0",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"reports\":[],\"total_items\":0}",
+            "headers": {
+              "akamai-grn": "0.c6f5d217.1796728687.6a3eaa27",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-length": "49",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 08 Dec 2026 11:18:08 GMT",
+              "intuit_tid": "1-6b17e770-67c7ef48277e22b448ddcb8c",
+              "link": "<https://us7.api.mailchimp.com/schema/3.0/Reports/Collection.json>; rel=\"describedBy\"",
+              "server": "istio-envoy",
+              "set-cookie": "ak_bmsc=9B60B0C89A619823440F508C8145712D~000000000000000000000000000000~YAAQxvXSF3lZvSiiAQAAnw5gVQJ7fBPQOhBFUTy95Nmlawj/IsosHi2q33KwvJv5zFt93Kj9HKuZcE64BiuALF6fpFDsK6V9A5i1ccqZc+DcM252zFmx1FeNTxNnxEK7BMfRqnDI+WRrl8Jfaafa0S2QeXFxOhNT+48OtHDA9+tEj+gn3w71sc4pPeGSYgOxp7QWvzFeAEIj16liB47Fzq99MU2kJduLmAwvfOAEbed1FZ+OFYE7ZbjcG0uLk/sOKSnr3Skr/RcwyL5Ac+yu9DHO+yHo/U1ulkVqaj3nFN0UZArWAZSqaw6gFmPPwB/2IWkemeC0qNoQAuYQGNacP0HVfLICXHLHqMfuy4S46/6e8fVJHzAiIoouT6F3lwE9TgU=; Domain=.api.mailchimp.com; Path=/; Expires=Tue, 08 Dec 2026 13:18:07 GMT; Max-Age=7199; HttpOnly",
+              "strict-transport-security": "max-age=15552000",
+              "vary": "Accept-Encoding",
+              "x-amzn-trace-id": "Root=1-6b17e770-67c7ef48277e22b448ddcb8c",
+              "x-blade": "272957615;43974655",
+              "x-envoy-decorator-operation": "http-interposer-desired-service.mailchimp-cloud-httpinterposer-use2-prd-m2.svc.cluster.local:8090/*",
+              "x-envoy-upstream-service-time": "117",
+              "x-intuit-upstream-locality-region": "us-east-2",
+              "x-request-id": "1-6b17e770-67c7ef48277e22b448ddcb8c",
+              "x-spanid": "bc30bc72-306b-423b-ad2c-d69c7c86d5be"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://us7.api.mailchimp.com/3.0/campaigns?count=1&status=sent&fields=campaigns.id&sort_field=send_time&sort_dir=DESC&offset=0\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://us7.api.mailchimp.com/3.0/campaigns?count=1&status=sent&fields=campaigns.id&sort_field=send_time&sort_dir=DESC&offset=0",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"campaigns\":[]}",
+            "headers": {
+              "akamai-grn": "0.c6f5d217.1796728688.6a3eacc9",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-length": "36",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 08 Dec 2026 11:18:08 GMT",
+              "intuit_tid": "1-6b17e770-7cca764c4b9c06d315730663",
+              "link": "<https://us7.api.mailchimp.com/schema/3.0/Campaigns/Collection.json>; rel=\"describedBy\"",
+              "server": "istio-envoy",
+              "set-cookie": "ak_bmsc=15E5FF2CB1049974680FC54C0881C50A~000000000000000000000000000000~YAAQxvXSF8RZvSiiAQAARxBgVQIm3BRBsLiobyVgLVAZM2Y8lUT+4Q9T17dLvjIJEvuqIbXjgA5E3P9xx1rV7+g1nnSTivBWg1u90jgNRrEn48qAXJonyauJm8SmXPhPAVN7jyxxPDk04AS2OUxkvYA/jtGkoky9HBiIgEgu0VZpvpqK59+HoulHYJEczoSpsG5v6pAnZV1+qAAKmXDZ4m1cr94hzsuwu4TV8kGY+o6ZCnSb8PFJD2/i75ikTEgnGUY5uFzkC+oesA/GnU6hzHWbqAdBoMN+uAbvkfFAmCeTdyVj+JdZG/zRkoBxaz1iny1x80OVs1i7+QnUZnsfzO/in4kIKZLc9EtKTnqpazv9GiMBNVK+MG1AiyPz+jg95OM=; Domain=.api.mailchimp.com; Path=/; Expires=Tue, 08 Dec 2026 13:18:08 GMT; Max-Age=7200; HttpOnly",
+              "strict-transport-security": "max-age=15552000",
+              "vary": "Accept-Encoding",
+              "x-amzn-trace-id": "Root=1-6b17e770-7cca764c4b9c06d315730663",
+              "x-blade": "272957615;43974655",
+              "x-envoy-decorator-operation": "http-interposer-desired-service.mailchimp-cloud-httpinterposer-use2-prd-m2.svc.cluster.local:8090/*",
+              "x-envoy-upstream-service-time": "172",
+              "x-intuit-upstream-locality-region": "us-east-2",
+              "x-request-id": "1-6b17e770-7cca764c4b9c06d315730663",
+              "x-spanid": "8511223d-6d98-5eb1-46bc-ce32612ef033"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://us7.api.mailchimp.com/3.0/automations?count=1000&exclude_fields=_links%2Cautomations._links&offset=0\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://us7.api.mailchimp.com/3.0/automations?count=1000&exclude_fields=_links%2Cautomations._links&offset=0",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"automations\":[],\"total_items\":0}",
+            "headers": {
+              "akamai-grn": "0.c6f5d217.1796728688.6a3eaf7f",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-length": "53",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 08 Dec 2026 11:18:09 GMT",
+              "intuit_tid": "1-6b17e771-0cbf3fdf79397284738bd535",
+              "link": "<https://us7.api.mailchimp.com/schema/3.0/Automations/Collection.json>; rel=\"describedBy\"",
+              "server": "istio-envoy",
+              "set-cookie": "ak_bmsc=BFF2EB2264E6D727E9649E3A41C92CE6~000000000000000000000000000000~YAAQxvXSF0xavSiiAQAAwRNgVQLQJ30PcsQ+bLc4e4wjE34qNBkom/OeNduNaTRr6tOLOgAIfp/eRCJ/pBul+VRUFTs2y2bQddZkzI4VwsV/1d47lU3FcZBJRia7yUDG+zVI9vTL4GJhGvQyBMa/Egvb/uWaMwOFjekqGM04L5f2Fua/6S0oeLsi8SCgSohLsdj2zCnMGk3Mm1lGFrfbOkdsNHmDXI2m7i+UEwVhPv0XQpORBz2vpm0zO6ZY06gAw1VHtgSdTKcwz1INcBrR9aJlKBjvAALmu14rUt7VS9j42Y5MkJjNbt5d5y1GhcGmMTKRoJ8o4nkS1OlUP5AHZMP9+6fjNhLwkotT2l9mtyD76g3dQNnGKVDcMIsQclLAbhE=; Domain=.api.mailchimp.com; Path=/; Expires=Tue, 08 Dec 2026 13:18:08 GMT; Max-Age=7199; HttpOnly",
+              "strict-transport-security": "max-age=15552000",
+              "vary": "Accept-Encoding",
+              "x-amzn-trace-id": "Root=1-6b17e771-0cbf3fdf79397284738bd535",
+              "x-blade": "272957615;43974655",
+              "x-envoy-decorator-operation": "http-interposer-desired-service.mailchimp-cloud-httpinterposer-use2-prd-m2.svc.cluster.local:8090/*",
+              "x-envoy-upstream-service-time": "186",
+              "x-intuit-upstream-locality-region": "us-east-2",
+              "x-request-id": "1-6b17e771-0cbf3fdf79397284738bd535",
+              "x-spanid": "fcae70c2-e57f-757e-fc17-a12c29db4e97"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://us7.api.mailchimp.com/3.0/templates?count=1000&exclude_fields=_links%2Ctemplates._links&offset=0\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://us7.api.mailchimp.com/3.0/templates?count=1000&exclude_fields=_links%2Ctemplates._links&offset=0",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"templates\":[{\"active\":true,\"category\":\"\",\"content_type\":\"html\",\"created_by\":\"Test User\",\"date_created\":\"2026-12-08T10:58:19+00:00\",\"date_edited\":\"2026-12-08T10:58:19+00:00\",\"drag_and_drop\":false,\"edited_by\":\"Test User\",\"folder_id\":\"5a4c471dd0\",\"id\":13611285,\"name\":\"Simple newsletter\",\"responsive\":false,\"share_url\":\"\",\"thumbnail\":\"https://mcusercontent.com/c14e54e1c7098327c9c32397c/template-screens/035c003fdf31ccf3b0d869e5e2400eb8_13611285_screen.png\",\"type\":\"user\"},{\"active\":true,\"category\":\"\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2024-08-13T15:49:03+00:00\",\"date_edited\":\"\",\"drag_and_drop\":false,\"edited_by\":\"\",\"id\":607,\"name\":\"Low Stock\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://digitalasset.intuit.com/render/content/dam/intuit/mc-fe/en_us/images/low-stock-template.png\",\"type\":\"base\"},{\"active\":true,\"category\":\"\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2024-08-13T15:49:03+00:00\",\"date_edited\":\"\",\"drag_and_drop\":false,\"edited_by\":\"\",\"id\":608,\"name\":\"Back In Stock\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://digitalasset.intuit.com/render/content/dam/intuit/mc-fe/en_us/images/low-stock-template.png\",\"type\":\"base\"},{\"active\":true,\"category\":\"\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2024-08-13T15:49:03+00:00\",\"date_edited\":\"\",\"drag_and_drop\":false,\"edited_by\":\"\",\"id\":609,\"name\":\"Price Drop\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://digitalasset.intuit.com/render/content/dam/intuit/mc-fe/en_us/images/low-stock-template.png\",\"type\":\"base\"},{\"active\":true,\"category\":\"\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2024-04-15T17:09:02+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":606,\"name\":\"Order Delivered\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://digitalasset.intuit.com/render/content/dam/intuit/mc-fe/en_us/images/tx-order-delivered.png\",\"type\":\"base\"},{\"active\":true,\"category\":\"Integrations\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2019-07-23T20:09:03+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000118,\"name\":\"Eventbrite Ticket Launch\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/Eventbrite_Template_1+Ticket+Launch.png\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Integrations\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2019-07-23T20:09:03+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000119,\"name\":\"Eventbrite Pre Event Announcement\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/Eventbrite_Template_2+Pre-event+Announcement.png\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Integrations\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2019-07-23T20:09:03+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000120,\"name\":\"Eventbrite Urgency Driven Email\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/Eventbrite_Template_3+Urgency+Driven+Email.png\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Integrations\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2019-07-23T20:09:03+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000121,\"name\":\"Eventbrite Targeted Email to Drive VIP Sales\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/Eventbrite_Template_4+Targeted+Email+to+Drive+VIP+Sales.png\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Integrations\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2019-07-23T20:09:03+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000122,\"name\":\"Eventbrite Event Reminder to Attendees\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/Eventbrite_Template_5+Event+Reminder+to+Attendees.png\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"pages\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2018-11-08T21:39:04+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":1008,\"name\":\"Promote Products\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://digitalasset.intuit.com/render/content/dam/intuit/mc-fe/en_us/images/forms-landing-pages/landing-page-template-images/1008/1008.jpg\",\"type\":\"base\"},{\"active\":true,\"category\":\"pages\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2018-11-02T14:39:03+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":1007,\"name\":\"Promote Products\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://digitalasset.intuit.com/render/content/dam/intuit/mc-fe/en_us/images/forms-landing-pages/landing-page-template-images/1007/1007.jpg\",\"type\":\"base\"},{\"active\":true,\"category\":\"pages\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2018-10-25T19:19:05+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":1006,\"name\":\"Promote Products\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://digitalasset.intuit.com/render/content/dam/intuit/mc-fe/en_us/images/forms-landing-pages/landing-page-template-images/1006/1006-promote_2.png\",\"type\":\"base\"},{\"active\":true,\"category\":\"pages\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2018-10-08T17:29:04+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":1005,\"name\":\"Lead Generation\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://digitalasset.intuit.com/render/content/dam/intuit/mc-fe/en_us/images/forms-landing-pages/landing-page-template-images/1005/1005_2.png\",\"type\":\"base\"},{\"active\":true,\"category\":\"pages\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2018-10-01T15:29:02+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":1004,\"name\":\"Lead Generation\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://digitalasset.intuit.com/render/content/dam/intuit/mc-fe/en_us/images/forms-landing-pages/landing-page-template-images/1004/thumbnail_1004.jpg\",\"type\":\"base\"},{\"active\":true,\"category\":\"Subscriber Alerts\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2018-04-12T13:50:04+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000117,\"name\":\"GDPR Subscriber Alert\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"http://cdn-images.mailchimp.com/template_screenshots/2000117_2.png\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2017-11-16T15:50:05+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":156,\"name\":\"Welcome Email\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"\",\"type\":\"base\"},{\"active\":true,\"category\":\"pages\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2017-09-19T18:10:05+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":1001,\"name\":\"Promote Products\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://digitalasset.intuit.com/render/content/dam/intuit/mc-fe/en_us/images/forms-landing-pages/landing-page-template-images/1001/1001.jpg\",\"type\":\"base\"},{\"active\":true,\"category\":\"pages\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2017-09-06T17:50:05+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":1000,\"name\":\"Grow Your List\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://digitalasset.intuit.com/render/content/dam/intuit/mc-fe/en_us/images/forms-landing-pages/landing-page-template-images/1000/1000.jpg\",\"type\":\"base\"},{\"active\":true,\"category\":\"Holiday\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2017-08-30T18:50:05+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000115,\"name\":\"Spooky Night\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/2000115.png\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Holiday\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2017-08-30T18:50:05+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000116,\"name\":\"Floating Skulls\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/2000116.png\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2017-05-02T13:50:03+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":150,\"name\":\"Branded 1 Column\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/Branded_1-Column.png\",\"type\":\"base\"},{\"active\":true,\"category\":\"\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2017-05-02T13:50:03+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":151,\"name\":\"Branded 1:2 Column\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/Branded_1-2-Column.png\",\"type\":\"base\"},{\"active\":true,\"category\":\"\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2017-05-02T13:50:03+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":152,\"name\":\"Branded 1:3:1 Column\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/1-3-1-column.png\",\"type\":\"base\"},{\"active\":true,\"category\":\"\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2017-05-02T13:50:03+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":153,\"name\":\"Branded 1:2:1 Column\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/Branded_1-2-1-Column.png\",\"type\":\"base\"},{\"active\":true,\"category\":\"\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2017-05-02T13:50:03+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":154,\"name\":\"Branded Simple Text\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/Branded_Simple-Text.png\",\"type\":\"base\"},{\"active\":true,\"category\":\"\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2017-02-02T14:30:06+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":605,\"name\":\"Product Retargeting\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/product-retargeting.png\",\"type\":\"base\"},{\"active\":true,\"category\":\"featured\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2017-01-10T20:20:03+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":145,\"name\":\"Make an Announcement\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"http://cdn-images.mailchimp.com/template_screenshots/int-announce.png\",\"type\":\"base\"},{\"active\":true,\"category\":\"featured\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2017-01-10T20:20:03+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":146,\"name\":\"Sell Products\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/int-sell-products.png\",\"type\":\"base\"},{\"active\":true,\"category\":\"featured\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2017-01-10T20:20:03+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":147,\"name\":\"Educate\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/int-educate.png\",\"type\":\"base\"},{\"active\":true,\"category\":\"featured\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2017-01-10T20:20:03+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":148,\"name\":\"Tell A Story\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/int-tell-a-story.png\",\"type\":\"base\"},{\"active\":true,\"category\":\"featured\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2017-01-03T20:00:07+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":144,\"name\":\"Follow Up\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"http://cdn-images.mailchimp.com/template_screenshots/int-follow-up.png\",\"type\":\"base\"},{\"active\":true,\"category\":\"\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2016-12-12T16:00:52+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":601,\"name\":\"Order Invoice\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/tx-order-invoice.png\",\"type\":\"base\"},{\"active\":true,\"category\":\"\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2016-12-12T16:00:52+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":602,\"name\":\"Shipping Confirmation\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/tx-shipping-confirm.png\",\"type\":\"base\"},{\"active\":true,\"category\":\"\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2016-12-12T16:00:52+00:00\",\"date_edited\":\"\",\"drag_and_drop\":false,\"edited_by\":\"\",\"id\":603,\"name\":\"Refund Confirmation\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/tx-refund.png\",\"type\":\"base\"},{\"active\":true,\"category\":\"\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2016-12-12T16:00:52+00:00\",\"date_edited\":\"\",\"drag_and_drop\":false,\"edited_by\":\"\",\"id\":604,\"name\":\"Cancellation Confirmation\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/tx-cancellation.png\",\"type\":\"base\"},{\"active\":true,\"category\":\"\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2016-12-01T19:20:04+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":600,\"name\":\"Order Confirmation\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/tx-order-confirm.png\",\"type\":\"base\"},{\"active\":true,\"category\":\"E-commerce\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2016-10-14T19:30:06+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000104,\"name\":\"Subtle\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/2000038.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"E-commerce\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2016-10-14T19:30:06+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000105,\"name\":\"Monthly Contest\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/20000105.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Holiday\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2016-07-20T13:14:25+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000099,\"name\":\"Birthday Gift 2\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_images/gallery/bdaygift2.png\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Newsletters\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2016-07-20T13:14:25+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000100,\"name\":\"Simple Newsletter\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/2000100_updated.png\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Newsletters\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2016-07-20T13:14:25+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000101,\"name\":\"Color Tab\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/1000578.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Events\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2016-07-20T13:14:25+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000102,\"name\":\"Competition Invitation\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/1000465.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Newsletters\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2016-07-20T13:14:25+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000103,\"name\":\"Newsletter by Terris Kremer\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/1000365.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Events\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2016-06-01T15:11:27+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000096,\"name\":\"Event by Jon Hicks\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_images/gallery/event_jon_hicks_nb.png\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2016-06-01T15:11:27+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":139,\"name\":\"Abandoned Cart\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/abandoned_cart.png\",\"type\":\"base\"},{\"active\":true,\"category\":\"\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2016-06-01T15:11:27+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":140,\"name\":\"Abandoned Cart with Product Recommendations\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/abandon_cart_prex.png\",\"type\":\"base\"},{\"active\":true,\"category\":\"\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2016-06-01T15:11:27+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":141,\"name\":\"Basic Abandoned Cart\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/simple.png\",\"type\":\"base\"},{\"active\":true,\"category\":\"Events\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2015-09-15T13:09:22+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000094,\"name\":\"Event by Veerle Pieters\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_images/gallery/event_veerle_pieters_nb.png\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2015-08-11T13:12:25+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":116,\"name\":\"1 Column\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/1_column_updated.svg\",\"type\":\"base\"},{\"active\":true,\"category\":\"\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2015-08-11T13:12:25+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":117,\"name\":\"1 Column - Full Width\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/1_column-f_updated.svg\",\"type\":\"base\"},{\"active\":true,\"category\":\"\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2015-08-11T13:12:25+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":118,\"name\":\"1:2 Column\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/1-2_column_updated.svg\",\"type\":\"base\"},{\"active\":true,\"category\":\"\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2015-08-11T13:12:25+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":119,\"name\":\"1:2 Column - Full Width\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/1-2_column-f_updated.svg\",\"type\":\"base\"},{\"active\":true,\"category\":\"\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2015-08-11T13:12:25+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":120,\"name\":\"1:2:1 Column\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/1-2-1_column_updated.svg\",\"type\":\"base\"},{\"active\":true,\"category\":\"\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2015-08-11T13:12:25+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":121,\"name\":\"1:2:1 Column - Full Width\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/1-2-1_column-f_updated.svg\",\"type\":\"base\"},{\"active\":true,\"category\":\"\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2015-08-11T13:12:25+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":122,\"name\":\"1:3 Column\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/1-3_column_updated.svg\",\"type\":\"base\"},{\"active\":true,\"category\":\"\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2015-08-11T13:12:25+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":123,\"name\":\"1:3 Column - Full Width\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/1-3_column-f_updated.svg\",\"type\":\"base\"},{\"active\":true,\"category\":\"\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2015-08-11T13:12:25+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":138,\"name\":\"Simple Text\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/simple_text_updated.svg\",\"type\":\"base\"},{\"active\":true,\"category\":\"Holiday\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2015-01-22T19:10:03+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000092,\"name\":\"Heart Of Flowers\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/2000092.jpeg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Holiday\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2015-01-07T14:42:55+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000090,\"name\":\"Roses\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/2000090.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Holiday\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2015-01-07T14:42:54+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000084,\"name\":\"Caribou Christmas\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/2000084.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Holiday\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2015-01-07T14:42:54+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000085,\"name\":\"Gift Giving Snowmen\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/2000085.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Holiday\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2015-01-07T14:42:54+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000087,\"name\":\"Let It Snow\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/2000087.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Subscriber Alerts\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-07-15T14:20:02+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000083,\"name\":\"CASL Subscriber Alert\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/2000083.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Holiday\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000004,\"name\":\"Golden Fields\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/1000323.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Holiday\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000006,\"name\":\"Snowy Fields\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/1000325.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Newsletters\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000010,\"name\":\"Postcard\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/1000414.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Events\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000011,\"name\":\"Invitation by Jon Hicks\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/2000011.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"E-commerce\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000012,\"name\":\"Flyer\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/2000012.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Newsletters\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000013,\"name\":\"Rest & Relaxation\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/2000013.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Events\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000014,\"name\":\"Invitation by Terris Kremer\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/1000364.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Stationery\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000015,\"name\":\"Ribbon\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_images/gallery/1000219b.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"E-commerce\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000016,\"name\":\"Color Box\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/1000581.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"E-commerce\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000017,\"name\":\"Hero Image\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/1000425.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Photography\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000018,\"name\":\"Postcard\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/1000318.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Newsletters\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000019,\"name\":\"Elegant\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/1000289.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"E-commerce\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000020,\"name\":\"Contrast\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/1000285.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Newsletters\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000021,\"name\":\"Colorfield\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_images/gallery/1000213.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Newsletters\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000022,\"name\":\"Stripe\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/2000022.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"E-commerce\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000023,\"name\":\"Hero Card\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/1000331.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Photography\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000024,\"name\":\"Mosaic\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/1000317.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Holiday\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000025,\"name\":\"Giftgiving\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/1000082.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Notifications\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000028,\"name\":\"Horizontal Note\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/1000385.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Newsletters\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000029,\"name\":\"Triple Lead\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/1000284.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Notifications\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000030,\"name\":\"Vertical Note\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/1000384.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Newsletters\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000031,\"name\":\"Modernist\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/2000031.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Newsletters\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000032,\"name\":\"Easy Reader\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/1000575.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Newsletters\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000033,\"name\":\"Mechanical\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/2000033_updated.png\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"E-commerce\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000034,\"name\":\"Cutout\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_images/gallery/1000229.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"E-commerce\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000035,\"name\":\"Boutique\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/2000035.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Newsletters\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000036,\"name\":\"Vignelli\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/2000036.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Events\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000037,\"name\":\"Ticket\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/2000037.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Events\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000039,\"name\":\"Multiple Event\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/2000039.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Photography\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000041,\"name\":\"3-Up Grid\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/1000310.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Photography\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000042,\"name\":\"2-Up Grid\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/1000309.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"E-commerce\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000043,\"name\":\"Monochromic\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/2000043.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Newsletters\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000044,\"name\":\"Multi Postcard\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/1000413.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Newsletters\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000046,\"name\":\"Outdoor Sports\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/1000441.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Newsletters\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000047,\"name\":\"Indoor Sports\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/1000438.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Stationery\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000048,\"name\":\"Wide\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_images/gallery/1000216.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Stationery\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000049,\"name\":\"Sidebar\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_images/gallery/1000217.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Holiday\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000050,\"name\":\"St. Paddy's Day Banners\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/1000427.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Holiday\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000052,\"name\":\"Whale You Be Mine?\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/1000422.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Newsletters\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000053,\"name\":\"Minimal\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/2000053.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"E-commerce\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000054,\"name\":\"Sophisticated\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/2000054.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Newsletters\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000055,\"name\":\"Title Bar\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/1000569.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"E-commerce\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000056,\"name\":\"Soft\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/2000056.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Newsletters\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000058,\"name\":\"Nature by 45Royale\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/1000533.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Newsletters\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000060,\"name\":\"Neapolitan\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/2000060.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Newsletters\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000061,\"name\":\"Oceanic\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/2000061.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Newsletters\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000063,\"name\":\"Celebration\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/1000329.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Newsletters\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000064,\"name\":\"Bold\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/2000064.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Holiday\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000065,\"name\":\"Independence Rocket\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/2000065_updated.png\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Holiday\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000066,\"name\":\"Tricolor Banners\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/1000570.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Newsletters\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000068,\"name\":\"Recipe by 45Royale\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/1000536.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Newsletters\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000069,\"name\":\"Pop-up\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/2000069.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Newsletters\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2014-03-10T13:28:29+00:00\",\"date_edited\":\"\",\"drag_and_drop\":true,\"edited_by\":\"\",\"id\":2000070,\"name\":\"Line Art\",\"responsive\":true,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/2000070.jpg\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Integrations\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2012-09-12T18:20:04+00:00\",\"date_edited\":\"\",\"drag_and_drop\":false,\"edited_by\":\"\",\"id\":1000222,\"name\":\"SurveyMonkey Basic\",\"responsive\":false,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/1000222_3.png\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Integrations\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2012-09-12T18:20:04+00:00\",\"date_edited\":\"\",\"drag_and_drop\":false,\"edited_by\":\"\",\"id\":1000223,\"name\":\"SurveyMonkey 2 Column\",\"responsive\":false,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/1000223_3.png\",\"type\":\"gallery\"},{\"active\":true,\"category\":\"Integrations\",\"content_type\":\"template\",\"created_by\":\"\",\"date_created\":\"2012-09-12T18:20:04+00:00\",\"date_edited\":\"\",\"drag_and_drop\":false,\"edited_by\":\"\",\"id\":1000224,\"name\":\"SurveyMonkey Newsletter\",\"responsive\":false,\"share_url\":\"\",\"thumbnail\":\"https://cdn-images.mailchimp.com/template_screenshots/1000224_3.png\",\"type\":\"gallery\"}],\"total_items\":120}",
+            "headers": {
+              "akamai-grn": "0.c6f5d217.1796728689.6a3eb4b6",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-length": "3300",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 08 Dec 2026 11:18:10 GMT",
+              "intuit_tid": "1-6b17e771-2297e78a0579e415790b0491",
+              "link": "<https://us7.api.mailchimp.com/schema/3.0/Templates/Collection.json>; rel=\"describedBy\"",
+              "server": "istio-envoy",
+              "set-cookie": "ak_bmsc=613744B63C8341C25D987D9AAF1497CF~000000000000000000000000000000~YAAQxvXSF/9avSiiAQAA2BhgVQLyxXaopj+YE3uSvW5dQU3+nZivRcpsWfl1AqmnLylZpFKD6+DKl1Xw8wncCWPA8uicBOL6OHU2LyIdVbXaACqsSvzw+j6eZHkNzhpLiomiNiO8uFJg4pW3q6DHjLZxy10q78u29xRf7a/Y1GLKVK7YhkqkeaJiCDHvbGMAGoSr2F3jDIuwyi3peh9w3tAA9icUJXxFWoHV9Iz2yxMNS5WqSuC+GdzKwyWWkZbc+Urr1WTXG3rJ3ebgexDSGm1dNNAskS8syd2pKWPVP8itzcKLswsaZYRC/vyJyygVOBiJ7P5zAqZuJxOg7W/jgnuxY3S2RH83S0U78gMpEHH4xzxYO2KBfQIdZm/ggWoOJDc=; Domain=.api.mailchimp.com; Path=/; Expires=Tue, 08 Dec 2026 13:18:09 GMT; Max-Age=7199; HttpOnly",
+              "strict-transport-security": "max-age=15552000",
+              "vary": "Accept-Encoding",
+              "x-amzn-trace-id": "Root=1-6b17e771-2297e78a0579e415790b0491",
+              "x-blade": "272957615;43974655",
+              "x-envoy-decorator-operation": "http-interposer-desired-service.mailchimp-cloud-httpinterposer-use2-prd-m2.svc.cluster.local:8090/*",
+              "x-envoy-upstream-service-time": "1039",
+              "x-intuit-upstream-locality-region": "us-east-2",
+              "x-request-id": "1-6b17e771-2297e78a0579e415790b0491",
+              "x-spanid": "833a7350-4731-cd35-88d3-9e3b156f02a5"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://us7.api.mailchimp.com/3.0/template-folders?count=1000&exclude_fields=_links%2Cfolders._links&offset=0\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://us7.api.mailchimp.com/3.0/template-folders?count=1000&exclude_fields=_links%2Cfolders._links&offset=0",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"folders\":[{\"count\":1,\"id\":\"5a4c471dd0\",\"name\":\"House styles\"}],\"total_items\":1}",
+            "headers": {
+              "akamai-grn": "0.c6f5d217.1796728690.6a3ebc44",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-length": "96",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 08 Dec 2026 11:18:11 GMT",
+              "intuit_tid": "1-6b17e773-4195e2f824729ba8089956bb",
+              "link": "<https://us7.api.mailchimp.com/schema/3.0/TemplateFolders/Collection.json>; rel=\"describedBy\"",
+              "server": "istio-envoy",
+              "set-cookie": "ak_bmsc=849C7F893C6EADB5F4A760ECA87E94AB~000000000000000000000000000000~YAAQxvXSFzxbvSiiAQAAnhpgVQIT3XVepLuZoyD4t14c9kcpQZvd2Jbti+nLAK0mFhDeyK8jjg7y5dgpXdthzPhiMxhu8KCsut2rIZDy3zvzcaGTfUOmA+dRFQKPTb0EvQed52zFEaWPximbjUSYFSrY34XPoFKWg4Prlx5q9iaWgpgnFBq88thQaJLz/oQtfwuKrl0dpoiowDPX+24P59EwevMk4T91aBaxOktRbCh64KaaNscS7NmjTVY/PDaZaAwYnnE+QznzhqkPWbJjd/XHlF/FlCH7r6zj+vqutj/Hgm5tNmWdSjTj8YJ/rejOh+vHsqP3orsRcDsuZCxYJRfqXWGnSkZND7JPfrZp8Ztmn8OOvS4/OHJF6mozyVRaZ2Q=; Domain=.api.mailchimp.com; Path=/; Expires=Tue, 08 Dec 2026 13:18:10 GMT; Max-Age=7199; HttpOnly",
+              "strict-transport-security": "max-age=15552000",
+              "vary": "Accept-Encoding",
+              "x-amzn-trace-id": "Root=1-6b17e773-4195e2f824729ba8089956bb",
+              "x-blade": "272957615;43974655",
+              "x-envoy-decorator-operation": "http-interposer-desired-service.mailchimp-cloud-httpinterposer-use2-prd-m2.svc.cluster.local:8090/*",
+              "x-envoy-upstream-service-time": "174",
+              "x-intuit-upstream-locality-region": "us-east-2",
+              "x-request-id": "1-6b17e773-4195e2f824729ba8089956bb",
+              "x-spanid": "2e3c86e0-9246-8614-7c06-5f2c76293638"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://us7.api.mailchimp.com/3.0/file-manager/files?count=1000&exclude_fields=_links%2Cfiles._links&offset=0\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://us7.api.mailchimp.com/3.0/file-manager/files?count=1000&exclude_fields=_links%2Cfiles._links&offset=0",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"files\":[{\"created_at\":\"2026-12-08T10:58:22+00:00\",\"created_by\":\"Test User\",\"folder_id\":3137,\"full_size_url\":\"https://mcusercontent.com/c14e54e1c7098327c9c32397c/images/eb4590b6-fc8e-c075-6008-ab5701f67c58.png\",\"height\":8,\"id\":6196928,\"name\":\"pixel.png\",\"size\":75,\"thumbnail_url\":\"https://mcusercontent.com/c14e54e1c7098327c9c32397c/_thumbs/eb4590b6-fc8e-c075-6008-ab5701f67c58.png\",\"type\":\"image\",\"width\":8}],\"total_file_size\":75,\"total_items\":1}",
+            "headers": {
+              "akamai-grn": "0.c6f5d217.1796728691.6a3ebf18",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-length": "279",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 08 Dec 2026 11:18:11 GMT",
+              "intuit_tid": "1-6b17e773-6954e60e583c7c4e488818ce",
+              "link": "<https://us7.api.mailchimp.com/schema/3.0/FileManager/Files/Collection.json>; rel=\"describedBy\"",
+              "server": "istio-envoy",
+              "set-cookie": "ak_bmsc=F9E048B70EBD10419E5F4989A2422B42~000000000000000000000000000000~YAAQxvXSF39bvSiiAQAATRxgVQJoQi5/F2oAOPwC3I8ROip5T6v7MHi7X+c08SUofBNs57BIEmG714emm5Xe3DlW0BVtr5zBo6zgV3JRsbsfhSZIIj6u5aU5tPXdbNnCCFAEf9e0NgjWM+DlnfslAdBUqaWLfThwHegLrXU1Smy1RQCSSlxcgvzFBF05Vzaony+fvmGr8ya98VzDTjjT2dY3d4zWDuxu6ox6eLlLg8inK+J0E7bPEF19GpFOsVY8bAAbtnwmkmS1NruPeSFtpkT+f6RN4vCYgMssJr6SE54i2DkWSVM4/yRBuLBRlnUL5ojE333RKGi6TswsrtfhexkrJ1ThL2rf16XfMAegiVE3vOXtpsLbKsVFS73vC5IdAuY=; Domain=.api.mailchimp.com; Path=/; Expires=Tue, 08 Dec 2026 13:18:11 GMT; Max-Age=7200; HttpOnly",
+              "strict-transport-security": "max-age=15552000",
+              "vary": "Accept-Encoding",
+              "x-amzn-trace-id": "Root=1-6b17e773-6954e60e583c7c4e488818ce",
+              "x-blade": "272957615;43974655",
+              "x-envoy-decorator-operation": "http-interposer-desired-service.mailchimp-cloud-httpinterposer-use2-prd-m2.svc.cluster.local:8090/*",
+              "x-envoy-upstream-service-time": "177",
+              "x-intuit-upstream-locality-region": "us-east-2",
+              "x-request-id": "1-6b17e773-6954e60e583c7c4e488818ce",
+              "x-spanid": "8be41fe2-86bd-b2c8-f233-def88395252a"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://us7.api.mailchimp.com/3.0/file-manager/folders?count=1000&exclude_fields=_links%2Cfolders._links&offset=0\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://us7.api.mailchimp.com/3.0/file-manager/folders?count=1000&exclude_fields=_links%2Cfolders._links&offset=0",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"folders\":[{\"created_at\":\"2026-12-08T10:58:20+00:00\",\"created_by\":\"Test User\",\"file_count\":1,\"id\":3137,\"name\":\"Images\"}],\"total_items\":1}",
+            "headers": {
+              "akamai-grn": "0.c6f5d217.1796728691.6a3ec1d0",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-length": "141",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 08 Dec 2026 11:18:12 GMT",
+              "intuit_tid": "1-6b17e773-7d4afdf94692de450c77e1df",
+              "link": "<https://us7.api.mailchimp.com/schema/3.0/FileManager/Folders/Collection.json>; rel=\"describedBy\"",
+              "server": "istio-envoy",
+              "set-cookie": "ak_bmsc=7E9097D62C700AE6ECD0889023CA2FF2~000000000000000000000000000000~YAAQxvXSF79bvSiiAQAADB5gVQIx36N5V0fE/WJPRMGc5k++XdYxG/lWYhgWywi5rCHTUOdeiJVntLSLKCGQSMS1c4SBgeyxZJxSa0HpP6zraBbJIZGz+4Fat5ouRFNwndcnMjcinUjDyGp3A/orcN/g022wIDb7iFkUrcgv6CPAIzHHpaZ+XPSUO23iLLGx3BL94CKVMrW7GDZl+y5lBxJg9x+IM4DHFIoIXp0O9N7vR7SATjUM1P/lMTBQ0zae7N6Tn+gmbc0A6P/FcgP1+OyWuBSq0DqAranpv9DYqyRwIgqNU9aiGhwFUK1P/JZEr7GNVXOMVGV5ZJ9+DJ6JfSdao83i8Lel0ViduWSuATAVbJReMhx9zVgSCCPYiifeWsc=; Domain=.api.mailchimp.com; Path=/; Expires=Tue, 08 Dec 2026 13:18:11 GMT; Max-Age=7199; HttpOnly",
+              "strict-transport-security": "max-age=15552000",
+              "vary": "Accept-Encoding",
+              "x-amzn-trace-id": "Root=1-6b17e773-7d4afdf94692de450c77e1df",
+              "x-blade": "272957615;43974655",
+              "x-envoy-decorator-operation": "http-interposer-desired-service.mailchimp-cloud-httpinterposer-use2-prd-m2.svc.cluster.local:8090/*",
+              "x-envoy-upstream-service-time": "158",
+              "x-intuit-upstream-locality-region": "us-east-2",
+              "x-request-id": "1-6b17e773-7d4afdf94692de450c77e1df",
+              "x-spanid": "6991e72e-27aa-8e12-6fc9-e33e256fabfd"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://us7.api.mailchimp.com/3.0/landing-pages?count=1000&exclude_fields=_links%2Clanding_pages._links&offset=0\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://us7.api.mailchimp.com/3.0/landing-pages?count=1000&exclude_fields=_links%2Clanding_pages._links&offset=0",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"landing_pages\":[{\"content_type\":\"template\",\"created_at\":\"2026-12-08T10:58:22+00:00\",\"created_by_source\":\"web\",\"description\":\"\",\"id\":\"0300a7c6e1f0\",\"list_id\":\"7bfaf5f173\",\"name\":\"Beta signup\",\"published_at\":\"\",\"status\":\"draft\",\"template_id\":1000,\"title\":\"Join the beta\",\"tracking\":{\"enable_restricted_data_processing\":false,\"track_with_mailchimp\":false},\"unpublished_at\":\"\",\"updated_at\":\"2026-12-08T10:58:23+00:00\",\"web_id\":1140}],\"total_items\":1}",
+            "headers": {
+              "akamai-grn": "0.c6f5d217.1796728692.6a3ec492",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-length": "289",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 08 Dec 2026 11:18:12 GMT",
+              "intuit_tid": "1-6b17e774-553554e34db38cc977238424",
+              "link": "<https://us7.api.mailchimp.com/schema/3.0/LandingPages/Collection.json>; rel=\"describedBy\"",
+              "server": "istio-envoy",
+              "set-cookie": "ak_bmsc=C5D0FF475B06F1DFCBEB1762338526CB~000000000000000000000000000000~YAAQxvXSFxxcvSiiAQAAwx9gVQLr2X80UPCpjD0BlovbOyEEEJcTHEbY598j8l8XZdhDXDnkEGB3Q5m9jyJIbATIZCrvS8iSuCh/4lTmmMgCT7JwrhpWbg3+cn4JTFTD7zIHpSZb/Rk+AQs9MgUiZ3qBfKoffLH/1zJdG7d+ogi0MQJu0N4NOkFFZR9uDK/wEH2uvYmxM5vz8CO8cYtGhjglg3yXdoKuUH7R2DgNoBNQSiI4n+rbr66JlgzLbYKjsyHgsqhjtw/t0nmIEz3UyO4BcQj3XOulORfDYKunGD01tvy5cuc8OGWMWayzDuuFu0A3J/yxNDezNm0fgPi+cpLYdg4/fT28Miid9s9hZo2MK3l28EB1+7ML0HtsjdEzy5Q=; Domain=.api.mailchimp.com; Path=/; Expires=Tue, 08 Dec 2026 13:18:12 GMT; Max-Age=7200; HttpOnly",
+              "strict-transport-security": "max-age=15552000",
+              "vary": "Accept-Encoding",
+              "x-amzn-trace-id": "Root=1-6b17e774-553554e34db38cc977238424",
+              "x-blade": "272957615;43974655",
+              "x-envoy-decorator-operation": "http-interposer-desired-service.mailchimp-cloud-httpinterposer-use2-prd-m2.svc.cluster.local:8090/*",
+              "x-envoy-upstream-service-time": "180",
+              "x-intuit-upstream-locality-region": "us-east-2",
+              "x-request-id": "1-6b17e774-553554e34db38cc977238424",
+              "x-spanid": "bf0e36d8-a26b-dc7d-152a-6cbf4c6844ad"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://us7.api.mailchimp.com/3.0/reporting/landing-pages?count=1000&exclude_fields=_links%2Clanding_pages._links&offset=0\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://us7.api.mailchimp.com/3.0/reporting/landing-pages?count=1000&exclude_fields=_links%2Clanding_pages._links&offset=0",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"landing_pages\":[],\"total_items\":0}",
+            "headers": {
+              "akamai-grn": "0.c6f5d217.1796728692.6a3ec740",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-length": "55",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 08 Dec 2026 11:18:13 GMT",
+              "intuit_tid": "1-6b17e774-2bc136e92cd92d9a74191053",
+              "link": "<https://us7.api.mailchimp.com/schema/3.0/Reporting/LandingPages/Collection.json>; rel=\"describedBy\"",
+              "server": "istio-envoy",
+              "set-cookie": "ak_bmsc=68653D6DEB7DFDCE5ED1DD38BE08E0F1~000000000000000000000000000000~YAAQxvXSF2ZcvSiiAQAA0iFgVQLJ/FEn2KPIAh3tvWaQ8/hFU/CtHxJESqGjypkfaY5yQB1eNQijeYF1ZrPnujsw6FVIeNcQmcuAB+OTDBUyDR3eV2kajQodJ6Vh1zGzyOgnGnJyZCwxtsu7xc8FEwwjwr9QRlzULV38+Rn7tQj0OkBMeyWxEPWbFlNdVWFNsItxq8GYOuetFFxjWS3lvhtgDiJakqctk3YMhAPFPWc6+OCZMtC3zac2Ipo4fD1Vt42xN2XVx9p78jalp1LmVkxk6DK2j2kGD4IWcUHjydcAD7muDRNAkJiUXl/0V7wwJTyEkXdeLOKgCWsXVT0P9VUshSA398JQ0mGYJ/CJJXqlmDF7uq2k+9KQLIKL+Lt7/7o=; Domain=.api.mailchimp.com; Path=/; Expires=Tue, 08 Dec 2026 13:18:12 GMT; Max-Age=7199; HttpOnly",
+              "strict-transport-security": "max-age=15552000",
+              "vary": "Accept-Encoding",
+              "x-amzn-trace-id": "Root=1-6b17e774-2bc136e92cd92d9a74191053",
+              "x-blade": "272957615;43974655",
+              "x-envoy-decorator-operation": "http-interposer-desired-service.mailchimp-cloud-httpinterposer-use2-prd-m2.svc.cluster.local:8090/*",
+              "x-envoy-upstream-service-time": "203",
+              "x-intuit-upstream-locality-region": "us-east-2",
+              "x-request-id": "1-6b17e774-2bc136e92cd92d9a74191053",
+              "x-spanid": "65eac763-556d-40ef-db3a-8a306eb743f2"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://us7.api.mailchimp.com/3.0/reporting/surveys?count=1000&exclude_fields=_links%2Csurveys._links&offset=0\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://us7.api.mailchimp.com/3.0/reporting/surveys?count=1000&exclude_fields=_links%2Csurveys._links&offset=0",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"surveys\":[],\"total_items\":0}",
+            "headers": {
+              "akamai-grn": "0.c6f5d217.1796728693.6a3eca17",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-length": "49",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 08 Dec 2026 11:18:13 GMT",
+              "intuit_tid": "1-6b17e775-6436a7ae2a9f20e7595c8d51",
+              "server": "istio-envoy",
+              "set-cookie": "ak_bmsc=9F2904F0BACA3A213A0072B3FD4C9DFF~000000000000000000000000000000~YAAQxvXSF6RcvSiiAQAAZiNgVQLOwX0k4B3zHLPJ7iJoWyd99pPwR0nMugAYuojHdSC7zOR2DyRR6auwBFq1prhWhD0QfZ27FJUJYIPJ2iA+EaIDyjXoDL/B31CouYifTTqqGCHlgRsuBpQNfo8Lv0ipfaZZODoXrH+iDl6Thnc8GIz99V1r17CuEN1kUDJ6TZ4siSMVWIfkzna+NWLeRYw0pAq/ywhj5djX1mO1RKiqQ0VR8CGRI6Un2TW8cTfcfU0T3B/C0un6mGNRSSM3NyxPzk9xiYFOOh2EhqZrE16IkMCGzlXUj4r03N7wZOEpSTjQWuOFTKkDxKz3Ztc+Iuc2vzXYKWpvgJHB9XVlxElOs7pDRpU6Ych+GwPzzhmtNIY=; Domain=.api.mailchimp.com; Path=/; Expires=Tue, 08 Dec 2026 13:18:13 GMT; Max-Age=7200; HttpOnly",
+              "strict-transport-security": "max-age=15552000",
+              "vary": "Accept-Encoding",
+              "x-amzn-trace-id": "Root=1-6b17e775-6436a7ae2a9f20e7595c8d51",
+              "x-blade": "272957615;43974655",
+              "x-envoy-decorator-operation": "http-interposer-desired-service.mailchimp-cloud-httpinterposer-use2-prd-m2.svc.cluster.local:8090/*",
+              "x-envoy-upstream-service-time": "124",
+              "x-intuit-upstream-locality-region": "us-east-2",
+              "x-request-id": "1-6b17e775-6436a7ae2a9f20e7595c8d51",
+              "x-spanid": "22d53dde-0bda-8c56-cdc6-c477ce229eb4"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://us7.api.mailchimp.com/3.0/sms-campaigns?count=1000&exclude_fields=_links%2Csms_campaigns._links&offset=0\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://us7.api.mailchimp.com/3.0/sms-campaigns?count=1000&exclude_fields=_links%2Csms_campaigns._links&offset=0",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"sms_campaigns\":[],\"total_items\":0}",
+            "headers": {
+              "akamai-grn": "0.c6f5d217.1796728693.6a3eccf0",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-length": "55",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 08 Dec 2026 11:18:14 GMT",
+              "intuit_tid": "1-6b17e775-624175ec323b537331de59ba",
+              "server": "istio-envoy",
+              "set-cookie": "ak_bmsc=F201BF977F4484E45B9F247174A08769~000000000000000000000000000000~YAAQxvXSF0tdvSiiAQAAnCZgVQL6RkZsPJMl6peLau00P1Bch8fk9GbedQTHk4vixJLL/B+k0q/EriZYY0gTLtl6kFBZ2AgYNCOJN64MJOIycgE4iHgtYbXekL0AWfu+Q9YAezly6+oNA56bq+HvqhbibWOjibCFPa2DkX4Lj4zyRjGMRsCBn4JCd9HcsxfzBQ8U5tIQ6AUGxj/CQ8Nv4zZuW1dQfGHSkJ1Zo9mgRA02UxWs9KZ4K9duLJo4p7PNDZHuugnNMDExH67vIMWgoSF/FG4uuY2iNe0/3CUKlcJa3KHjLgGwKxP//cQtU0Sj7mC2gNGXkIosMD71ygoYYl7qhb1SuCEZ3sfpebCcvX6i3G0Mhc3kCp4RC3sc40NBa3Q=; Domain=.api.mailchimp.com; Path=/; Expires=Tue, 08 Dec 2026 13:18:13 GMT; Max-Age=7199; HttpOnly",
+              "strict-transport-security": "max-age=15552000",
+              "vary": "Accept-Encoding",
+              "x-amzn-trace-id": "Root=1-6b17e775-624175ec323b537331de59ba",
+              "x-blade": "272957615;43974655",
+              "x-envoy-decorator-operation": "http-interposer-desired-service.mailchimp-cloud-httpinterposer-use2-prd-m2.svc.cluster.local:8090/*",
+              "x-envoy-upstream-service-time": "568",
+              "x-intuit-upstream-locality-region": "us-east-2",
+              "x-request-id": "1-6b17e775-624175ec323b537331de59ba",
+              "x-spanid": "6a0379dc-d1e2-ca2b-d868-fca65209988c"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://us7.api.mailchimp.com/3.0/verified-domains?count=1000&exclude_fields=_links%2Cdomains._links&offset=0\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://us7.api.mailchimp.com/3.0/verified-domains?count=1000&exclude_fields=_links%2Cdomains._links&offset=0",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"domains\":[{\"authenticated\":false,\"domain\":\"gmail.com\",\"is_free_email_provider\":true,\"status\":\"VERIFIED\",\"verification_email\":\"test.user@example.com\",\"verification_sent\":\"\",\"verified\":true}],\"total_items\":1}",
+            "headers": {
+              "akamai-grn": "0.c6f5d217.1796728694.6a3ed1c4",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-length": "164",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 08 Dec 2026 11:18:15 GMT",
+              "intuit_tid": "1-6b17e776-148143d76b3a690e397ea28c",
+              "server": "istio-envoy",
+              "set-cookie": "ak_bmsc=2F8FCA9CF8C9E53171AC3CAE4E841B9E~000000000000000000000000000000~YAAQxvXSF85dvSiiAQAAPilgVQLMSrTlpmqN9QGq8JAEfmt5mkeyPtqwR1KT6yt7pgTKExYDo3CcGk+0PhEzoCH751WLFzr2u1lrSDeenEVe6oh60qhMFbXXcYKiYnnlSoYJ5SuOwMmMSb00dtP5zQQ2M9lre3DWRPgHep6pbJGgUQsLmfs6iwGBEPkSqmw+pB+/zS3ecfzOMBj9lBnNY8ob6kXacbmLvl57Wh6GLIWuoJCk6hJ8s36fI6l6AxagpxY6VHYFvBuVphmuCHmwZ7sWSG0ovhQ0+3niyc6Hrp2MhSWo4AYhu4VH8E0E2HvwBCU1aDsqeigp+RazPqtBBocEPc4m+Z/OOBYTN3aYPhrVR1aiGR4fFzL8CWDtGkrWSKo=; Domain=.api.mailchimp.com; Path=/; Expires=Tue, 08 Dec 2026 13:18:14 GMT; Max-Age=7199; HttpOnly",
+              "strict-transport-security": "max-age=15552000",
+              "vary": "Accept-Encoding",
+              "x-amzn-trace-id": "Root=1-6b17e776-148143d76b3a690e397ea28c",
+              "x-blade": "272957615;43974655",
+              "x-envoy-decorator-operation": "http-interposer-desired-service.mailchimp-cloud-httpinterposer-use2-prd-m2.svc.cluster.local:8090/*",
+              "x-envoy-upstream-service-time": "182",
+              "x-intuit-upstream-locality-region": "us-east-2",
+              "x-request-id": "1-6b17e776-148143d76b3a690e397ea28c",
+              "x-spanid": "b9f29992-aa4a-d14e-1c87-eb5dd330c511"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://us7.api.mailchimp.com/3.0/ecommerce/stores?count=1000&exclude_fields=_links%2Cstores._links&offset=0\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://us7.api.mailchimp.com/3.0/ecommerce/stores?count=1000&exclude_fields=_links%2Cstores._links&offset=0",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"stores\":[{\"address\":{\"address1\":\"\",\"address2\":\"\",\"city\":\"\",\"country\":\"\",\"country_code\":\"\",\"latitude\":0,\"longitude\":0,\"postal_code\":\"\",\"province\":\"\",\"province_code\":\"\"},\"automations\":{\"abandoned_browse\":{\"is_supported\":false},\"abandoned_cart\":{\"is_supported\":true}},\"connected_site\":{\"site_foreign_id\":\"demo-store\",\"site_script\":{\"fragment\":\"<script id=\\\"mcjs\\\">!function(c,h,i,m,p){m=c.createElement(h),p=c.getElementsByTagName(h)[0],m.async=1,m.src=i,p.parentNode.insertBefore(m,p)}(document,\\\"script\\\",\\\"https://chimpstatic.com/mcjs-connected/js/users/c14e54e1c7098327c9c32397c/b72652d7a994ac1319287bbe0.js\\\");</script>\",\"url\":\"https://chimpstatic.com/mcjs-connected/js/users/c14e54e1c7098327c9c32397c/b72652d7a994ac1319287bbe0.js\"}},\"created_at\":\"2026-12-08T10:58:23+00:00\",\"currency_code\":\"USD\",\"domain\":\"shop.example.com\",\"email_address\":\"test.user@example.com\",\"id\":\"demo-store\",\"is_syncing\":false,\"list_id\":\"7bfaf5f173\",\"list_is_active\":true,\"money_format\":\"\",\"name\":\"Demo Store\",\"phone\":\"\",\"platform\":\"\",\"primary_locale\":\"\",\"timezone\":\"\",\"updated_at\":\"2026-12-08T10:58:23+00:00\"}],\"total_items\":1}",
+            "headers": {
+              "akamai-grn": "0.c6f5d217.1796728695.6a3ed5e8",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-length": "595",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 08 Dec 2026 11:18:15 GMT",
+              "intuit_tid": "1-6b17e777-406bf1e54c331edf3cfa56aa",
+              "link": "<https://us7.api.mailchimp.com/schema/3.0/Ecommerce/Stores/Collection.json>; rel=\"describedBy\"",
+              "server": "istio-envoy",
+              "set-cookie": "ak_bmsc=6DBE93BF0635E152B2762A2B29601DAB~000000000000000000000000000000~YAAQxvXSFyVevSiiAQAA3ypgVQIhd03VuiHS57eE/fvQYXNBrcRDiwUq7iSle5TuS8jHYVHADLqSLD8F5yUWjV2sa14CIa9VUmYjdLFLfnvg2y5dcFcAvkdloWXbdy+I1vYoMv6vjk5hG8oNA9LbOoCxyLaJK+vMUDXxc8u5CzNSqXNtRmNWdQsDEdLoDchkZ47Z7XaVRjI+q+Ya04ux/8q54y7yrI+sdr6LP0NlHNKX44QeWwqSC5E3u5x58lgsK7xY6FLcnl4RoszZ/MtUnb5SUqw8Dl4WpUPzM95EFvCHCLCWsT/CL2hRtFgp80Y8EgueH7ZODPd4nkPIjT+WQxcVZCDg/n8CuIRXTJcM7ZufK6aJ5+X1DADPMd0CCMZsCEI=; Domain=.api.mailchimp.com; Path=/; Expires=Tue, 08 Dec 2026 13:18:15 GMT; Max-Age=7200; HttpOnly",
+              "strict-transport-security": "max-age=15552000",
+              "vary": "Accept-Encoding",
+              "x-amzn-trace-id": "Root=1-6b17e777-406bf1e54c331edf3cfa56aa",
+              "x-blade": "272957615;43974655",
+              "x-envoy-decorator-operation": "http-interposer-desired-service.mailchimp-cloud-httpinterposer-use2-prd-m2.svc.cluster.local:8090/*",
+              "x-envoy-upstream-service-time": "161",
+              "x-intuit-upstream-locality-region": "us-east-2",
+              "x-request-id": "1-6b17e777-406bf1e54c331edf3cfa56aa",
+              "x-spanid": "a3c6b8d9-3ee9-b769-3c60-f13c02c34776"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://us7.api.mailchimp.com/3.0/connected-sites?count=1000&exclude_fields=_links%2Csites._links&offset=0\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://us7.api.mailchimp.com/3.0/connected-sites?count=1000&exclude_fields=_links%2Csites._links&offset=0",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"sites\":[{\"created_at\":\"2026-12-08T10:58:23+00:00\",\"domain\":\"shop.example.com\",\"foreign_id\":\"demo-store\",\"is_pixel_enabled\":false,\"list_id\":\"7bfaf5f173\",\"platform\":\"ecommerce-generic\",\"site_script\":{\"fragment\":\"<script id=\\\"mcjs\\\">!function(c,h,i,m,p){m=c.createElement(h),p=c.getElementsByTagName(h)[0],m.async=1,m.src=i,p.parentNode.insertBefore(m,p)}(document,\\\"script\\\",\\\"https://chimpstatic.com/mcjs-connected/js/users/c14e54e1c7098327c9c32397c/b72652d7a994ac1319287bbe0.js\\\");</script>\",\"url\":\"https://chimpstatic.com/mcjs-connected/js/users/c14e54e1c7098327c9c32397c/b72652d7a994ac1319287bbe0.js\"},\"store_id\":\"demo-store\",\"updated_at\":\"2026-12-08T10:58:23+00:00\"}],\"total_items\":1}",
+            "headers": {
+              "akamai-grn": "0.c6f5d217.1796728695.6a3ed87f",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-length": "414",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 08 Dec 2026 11:18:15 GMT",
+              "intuit_tid": "1-6b17e777-2fba060b121f1d4b163b5186",
+              "link": "<https://us7.api.mailchimp.com/schema/3.0/ConnectedSites/Collection.json>; rel=\"describedBy\"",
+              "server": "istio-envoy",
+              "set-cookie": "ak_bmsc=B90FA2C0D5B7492E08FA397ED484A340~000000000000000000000000000000~YAAQxvXSF45evSiiAQAAlCxgVQK5KHORyKMrwkq8FBEW2Ywe4O5rEu8dtdybBsqvPmz+nZMZrzaUNkMufePZmzaAc+At5b9CUD6aMnBMilaESWc9SfqIB1WCUtzfXk4IutErZHMQJwxDZS3Rsu9Y435k3zQ5y7ObZ3iW4/CNOKYvcaDhiinPVmKkkCLPuCHvViZ3Q5V/WRArLqCwBJjYe0LHoYU7oZd9a9fb5jtoesFMiZLr2c3WVbaZwYKhwudcriNHZK6LZZUoZywid0BSMuz3yI5sFqPbT7t6aWzc99lfWWbeJvX7y1yujwds5ZEK23C70nvc+SZFUlT6TFMJJ/Rkh+Jzr7pvT5Tf3bMDPcVEq5NdErncdVIb+SOh8XpIeZQ=; Domain=.api.mailchimp.com; Path=/; Expires=Tue, 08 Dec 2026 13:18:15 GMT; Max-Age=7200; HttpOnly",
+              "strict-transport-security": "max-age=15552000",
+              "vary": "Accept-Encoding",
+              "x-amzn-trace-id": "Root=1-6b17e777-2fba060b121f1d4b163b5186",
+              "x-blade": "272957615;43974655",
+              "x-envoy-decorator-operation": "http-interposer-desired-service.mailchimp-cloud-httpinterposer-use2-prd-m2.svc.cluster.local:8090/*",
+              "x-envoy-upstream-service-time": "172",
+              "x-intuit-upstream-locality-region": "us-east-2",
+              "x-request-id": "1-6b17e777-2fba060b121f1d4b163b5186",
+              "x-spanid": "71c207b5-e131-c88d-5ee8-683da64d9434"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://us7.api.mailchimp.com/3.0/ecommerce/stores?count=1000&fields=stores.id&offset=0\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://us7.api.mailchimp.com/3.0/ecommerce/stores?count=1000&fields=stores.id&offset=0",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"stores\":[{\"id\":\"demo-store\"}]}",
+            "headers": {
+              "akamai-grn": "0.c6f5d217.1796728695.6a3edb2e",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-length": "49",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 08 Dec 2026 11:18:16 GMT",
+              "intuit_tid": "1-6b17e778-6d9da91b6af4a6a86af84208",
+              "link": "<https://us7.api.mailchimp.com/schema/3.0/Ecommerce/Stores/Collection.json>; rel=\"describedBy\"",
+              "server": "istio-envoy",
+              "set-cookie": "ak_bmsc=EDAC49FEB5739ED4FF995163829DAD81~000000000000000000000000000000~YAAQxvXSF/NevSiiAQAAei5gVQIhhxFzX4/hjxtUVfvNTmnUf4pX5V143jZIJGf6xZWdjhcfthUeLusmlWgQB3vS8KT8ONJnyae1rnovgG4IgAGzbtsVfyMevBTD3WpNsmgrAMBO64E6su0kStHO5NgSvVb2/g8JdOnrNmRGx3Ie4zSdihjegGzIFS9fe5GKQeP9OGPSfphNwV+DUdpB6XRmV3KuHIJ77q+pcUaQGEF9tyZs5JQZesxG4q1t+MOSjSotwp1czNDyN/i7YKeGBPQwrOdUT/H5XtPy/15e+J7JwudQfQcwZ3Q1RJh7KIWW/fgGdam/MiNI+/A6e73xNaiYz5zT1Eev/xInzWAneBTPeSz6WiHuBd9uwABlXx2x38k=; Domain=.api.mailchimp.com; Path=/; Expires=Tue, 08 Dec 2026 13:18:16 GMT; Max-Age=7200; HttpOnly",
+              "strict-transport-security": "max-age=15552000",
+              "vary": "Accept-Encoding",
+              "x-amzn-trace-id": "Root=1-6b17e778-6d9da91b6af4a6a86af84208",
+              "x-blade": "272957615;43974655",
+              "x-envoy-decorator-operation": "http-interposer-desired-service.mailchimp-cloud-httpinterposer-use2-prd-m2.svc.cluster.local:8090/*",
+              "x-envoy-upstream-service-time": "213",
+              "x-intuit-upstream-locality-region": "us-east-2",
+              "x-request-id": "1-6b17e778-6d9da91b6af4a6a86af84208",
+              "x-spanid": "3c36ebfc-7383-ea04-13c5-9eec3341a238"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://us7.api.mailchimp.com/3.0/ecommerce/stores/demo-store/customers?count=1000&exclude_fields=_links%2Ccustomers._links&offset=0\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://us7.api.mailchimp.com/3.0/ecommerce/stores/demo-store/customers?count=1000&exclude_fields=_links%2Ccustomers._links&offset=0",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"customers\":[{\"address\":{\"address1\":\"1 Main St\",\"address2\":\"\",\"city\":\"London\",\"country\":\"United Kingdom\",\"country_code\":\"GB\",\"postal_code\":\"N1\",\"province\":\"\",\"province_code\":\"\"},\"company\":\"\",\"created_at\":\"2026-12-08T10:58:25+00:00\",\"email_address\":\"test.user+ada@example.com\",\"first_name\":\"Ada\",\"id\":\"c1\",\"last_name\":\"Lovelace\",\"opt_in_status\":true,\"orders_count\":1,\"sms_phone_number\":\"\",\"total_spent\":32.5,\"updated_at\":\"2026-12-08T10:58:26+00:00\"}],\"store_id\":\"demo-store\",\"total_items\":1}",
+            "headers": {
+              "akamai-grn": "0.c6f5d217.1796728696.6a3ede33",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-length": "309",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 08 Dec 2026 11:18:16 GMT",
+              "intuit_tid": "1-6b17e778-62623dd273acc6e439076413",
+              "link": "<https://us7.api.mailchimp.com/schema/3.0/Ecommerce/Stores/Customers/Collection.json>; rel=\"describedBy\"",
+              "server": "istio-envoy",
+              "set-cookie": "ak_bmsc=71663956085B9B66170945DBDB9A6C47~000000000000000000000000000000~YAAQxvXSF0BfvSiiAQAAUTBgVQJKpMoygcBKnuEBSdQWC4Roi/a3immDYacIh4UcWWLxblvj3JrleTz72SQqZD4o3MBnKxf9lWX/XOKJeUXpoOwJn5NCWrY0WGgkhPCGw0zwnv4eZTZR4bgPyuQMo+QbqSD7yK18xnTRa0pMR8gn9JqaJsd539v2N46xMQ9IlzPoKwVZd8LOYkaZmgJC+2UjrKkuQhsk/i1E9MR2pxKFtJxb4JoSE644bxvjnUvyxelY6KmxHoUyF+QKbVzo2AN33Y2KBud6mZpGTekmQPhgIfyuiijPEfmXQoa7FyEM/V+V8LOn1qzZ4c3lnen59WpSCbCgVRC4mtDIYxV+aWrFkxuIpoBFEuAlIZ63szwiK5U=; Domain=.api.mailchimp.com; Path=/; Expires=Tue, 08 Dec 2026 13:18:16 GMT; Max-Age=7200; HttpOnly",
+              "strict-transport-security": "max-age=15552000",
+              "vary": "Accept-Encoding",
+              "x-amzn-trace-id": "Root=1-6b17e778-62623dd273acc6e439076413",
+              "x-blade": "272957615;43974655",
+              "x-envoy-decorator-operation": "http-interposer-desired-service.mailchimp-cloud-httpinterposer-use2-prd-m2.svc.cluster.local:8090/*",
+              "x-envoy-upstream-service-time": "171",
+              "x-intuit-upstream-locality-region": "us-east-2",
+              "x-request-id": "1-6b17e778-62623dd273acc6e439076413",
+              "x-spanid": "7ed97685-656c-8606-5b50-4848671fbafa"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://us7.api.mailchimp.com/3.0/ecommerce/stores/demo-store/products?count=1000&exclude_fields=_links%2Cproducts._links&offset=0\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://us7.api.mailchimp.com/3.0/ecommerce/stores/demo-store/products?count=1000&exclude_fields=_links%2Cproducts._links&offset=0",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"products\":[{\"currency_code\":\"USD\",\"description\":\"\",\"handle\":\"\",\"id\":\"p1\",\"image_url\":\"\",\"images\":[{\"id\":\"p1-img\",\"url\":\"https://shop.example.com/p1.png\",\"variant_ids\":[\"p1-red\"]}],\"published_at_foreign\":\"\",\"status\":\"\",\"title\":\"Coffee mug\",\"type\":\"\",\"url\":\"https://shop.example.com/p1\",\"variants\":[{\"_links\":[{\"href\":\"https://us7.api.mailchimp.com/3.0/ecommerce/stores/demo-store/products/p1/variants/p1-red\",\"method\":\"GET\",\"rel\":\"self\",\"targetSchema\":\"https://us7.api.mailchimp.com/schema/3.0/Definitions/Ecommerce/Stores/Products/Variants/Response.json\"},{\"href\":\"https://us7.api.mailchimp.com/3.0/ecommerce/stores/demo-store/products/p1\",\"method\":\"GET\",\"rel\":\"parent\",\"targetSchema\":\"https://us7.api.mailchimp.com/schema/3.0/Definitions/Ecommerce/Stores/Products/Variants/CollectionResponse.json\"},{\"href\":\"https://us7.api.mailchimp.com/3.0/ecommerce/stores/demo-store/products/p1/variants/p1-red\",\"method\":\"PATCH\",\"rel\":\"update\",\"schema\":\"https://us7.api.mailchimp.com/schema/3.0/Definitions/Ecommerce/Stores/Products/Variants/PATCH.json\",\"targetSchema\":\"https://us7.api.mailchimp.com/schema/3.0/Definitions/Ecommerce/Stores/Products/Variants/Response.json\"},{\"href\":\"https://us7.api.mailchimp.com/3.0/ecommerce/stores/demo-store/products/p1/variants/p1-red\",\"method\":\"PUT\",\"rel\":\"upsert\",\"schema\":\"https://us7.api.mailchimp.com/schema/3.0/Definitions/Ecommerce/Stores/Products/Variants/PUT.json\",\"targetSchema\":\"https://us7.api.mailchimp.com/schema/3.0/Definitions/Ecommerce/Stores/Products/Variants/Response.json\"},{\"href\":\"https://us7.api.mailchimp.com/3.0/ecommerce/stores/demo-store/products/p1/variants/p1-red\",\"method\":\"DELETE\",\"rel\":\"delete\"}],\"backorders\":\"\",\"created_at\":\"2026-12-08T10:58:24+00:00\",\"id\":\"p1-red\",\"image_url\":\"\",\"inventory_quantity\":10,\"price\":12.5,\"sku\":\"P1-RED\",\"title\":\"Red\",\"updated_at\":\"2026-12-08T10:58:24+00:00\",\"url\":\"\",\"visibility\":\"\"},{\"_links\":[{\"href\":\"https://us7.api.mailchimp.com/3.0/ecommerce/stores/demo-store/products/p1/variants/p1-blue\",\"method\":\"GET\",\"rel\":\"self\",\"targetSchema\":\"https://us7.api.mailchimp.com/schema/3.0/Definitions/Ecommerce/Stores/Products/Variants/Response.json\"},{\"href\":\"https://us7.api.mailchimp.com/3.0/ecommerce/stores/demo-store/products/p1\",\"method\":\"GET\",\"rel\":\"parent\",\"targetSchema\":\"https://us7.api.mailchimp.com/schema/3.0/Definitions/Ecommerce/Stores/Products/Variants/CollectionResponse.json\"},{\"href\":\"https://us7.api.mailchimp.com/3.0/ecommerce/stores/demo-store/products/p1/variants/p1-blue\",\"method\":\"PATCH\",\"rel\":\"update\",\"schema\":\"https://us7.api.mailchimp.com/schema/3.0/Definitions/Ecommerce/Stores/Products/Variants/PATCH.json\",\"targetSchema\":\"https://us7.api.mailchimp.com/schema/3.0/Definitions/Ecommerce/Stores/Products/Variants/Response.json\"},{\"href\":\"https://us7.api.mailchimp.com/3.0/ecommerce/stores/demo-store/products/p1/variants/p1-blue\",\"method\":\"PUT\",\"rel\":\"upsert\",\"schema\":\"https://us7.api.mailchimp.com/schema/3.0/Definitions/Ecommerce/Stores/Products/Variants/PUT.json\",\"targetSchema\":\"https://us7.api.mailchimp.com/schema/3.0/Definitions/Ecommerce/Stores/Products/Variants/Response.json\"},{\"href\":\"https://us7.api.mailchimp.com/3.0/ecommerce/stores/demo-store/products/p1/variants/p1-blue\",\"method\":\"DELETE\",\"rel\":\"delete\"}],\"backorders\":\"\",\"created_at\":\"2026-12-08T10:58:24+00:00\",\"id\":\"p1-blue\",\"image_url\":\"\",\"inventory_quantity\":10,\"price\":12.5,\"sku\":\"P1-BLUE\",\"title\":\"Blue\",\"updated_at\":\"2026-12-08T10:58:24+00:00\",\"url\":\"\",\"visibility\":\"\"}],\"vendor\":\"\"},{\"currency_code\":\"USD\",\"description\":\"\",\"handle\":\"\",\"id\":\"p2\",\"image_url\":\"\",\"images\":[{\"id\":\"p2-img\",\"url\":\"https://shop.example.com/p2.png\",\"variant_ids\":[\"p2-m\"]}],\"published_at_foreign\":\"\",\"status\":\"\",\"title\":\"T-shirt\",\"type\":\"\",\"url\":\"https://shop.example.com/p2\",\"variants\":[{\"_links\":[{\"href\":\"https://us7.api.mailchimp.com/3.0/ecommerce/stores/demo-store/products/p2/variants/p2-m\",\"method\":\"GET\",\"rel\":\"self\",\"targetSchema\":\"https://us7.api.mailchimp.com/schema/3.0/Definitions/Ecommerce/Stores/Products/Variants/Response.json\"},{\"href\":\"https://us7.api.mailchimp.com/3.0/ecommerce/stores/demo-store/products/p2\",\"method\":\"GET\",\"rel\":\"parent\",\"targetSchema\":\"https://us7.api.mailchimp.com/schema/3.0/Definitions/Ecommerce/Stores/Products/Variants/CollectionResponse.json\"},{\"href\":\"https://us7.api.mailchimp.com/3.0/ecommerce/stores/demo-store/products/p2/variants/p2-m\",\"method\":\"PATCH\",\"rel\":\"update\",\"schema\":\"https://us7.api.mailchimp.com/schema/3.0/Definitions/Ecommerce/Stores/Products/Variants/PATCH.json\",\"targetSchema\":\"https://us7.api.mailchimp.com/schema/3.0/Definitions/Ecommerce/Stores/Products/Variants/Response.json\"},{\"href\":\"https://us7.api.mailchimp.com/3.0/ecommerce/stores/demo-store/products/p2/variants/p2-m\",\"method\":\"PUT\",\"rel\":\"upsert\",\"schema\":\"https://us7.api.mailchimp.com/schema/3.0/Definitions/Ecommerce/Stores/Products/Variants/PUT.json\",\"targetSchema\":\"https://us7.api.mailchimp.com/schema/3.0/Definitions/Ecommerce/Stores/Products/Variants/Response.json\"},{\"href\":\"https://us7.api.mailchimp.com/3.0/ecommerce/stores/demo-store/products/p2/variants/p2-m\",\"method\":\"DELETE\",\"rel\":\"delete\"}],\"backorders\":\"\",\"created_at\":\"2026-12-08T10:58:25+00:00\",\"id\":\"p2-m\",\"image_url\":\"\",\"inventory_quantity\":10,\"price\":20,\"sku\":\"P2-M\",\"title\":\"Medium\",\"updated_at\":\"2026-12-08T10:58:25+00:00\",\"url\":\"\",\"visibility\":\"\"}],\"vendor\":\"\"}],\"store_id\":\"demo-store\",\"total_items\":2}",
+            "headers": {
+              "akamai-grn": "0.c6f5d217.1796728696.6a3ee150",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-length": "660",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 08 Dec 2026 11:18:17 GMT",
+              "intuit_tid": "1-6b17e779-3547162c075e2cf61a0446a4",
+              "link": "<https://us7.api.mailchimp.com/schema/3.0/Ecommerce/Stores/Products/Collection.json>; rel=\"describedBy\"",
+              "server": "istio-envoy",
+              "set-cookie": "ak_bmsc=9E383FD5327E469B45B90C48532F3DA4~000000000000000000000000000000~YAAQxvXSF6RfvSiiAQAAcDJgVQIMXtrv0TVBSiH3JqFxqUweEo5vDb3VH32y+5awRLTuKbP7f1hdEyB5c4npkHvw/uvZAyCy1vHlC7IEIWXWjzHOZy6bff73Sz4xhPLsS+khOoNZCl2J1KJdyDQIu9vQa8B+iqTnhZ54NjoBhUlgPpPUap94TUqR6My96fWHReEAiEqR9690quayinLLuzA7B9ue7S8/Zi40G+U5mA1q+SwmtBQtttFu+nT6weseFbsZCDUT+J8S6kH3JySvke8Ag5aaqLsXnn8vIquvWqinVtbS2W7jlDedF46qvcV4hRw5FyusCf89vPFejl6pxO5umQt03vKhO3QB2zELkFn9CcRsZIwR85cKu4DvhWFpBuA=; Domain=.api.mailchimp.com; Path=/; Expires=Tue, 08 Dec 2026 13:18:16 GMT; Max-Age=7199; HttpOnly",
+              "strict-transport-security": "max-age=15552000",
+              "vary": "Accept-Encoding",
+              "x-amzn-trace-id": "Root=1-6b17e779-3547162c075e2cf61a0446a4",
+              "x-blade": "272957615;43974655",
+              "x-envoy-decorator-operation": "http-interposer-desired-service.mailchimp-cloud-httpinterposer-use2-prd-m2.svc.cluster.local:8090/*",
+              "x-envoy-upstream-service-time": "277",
+              "x-intuit-upstream-locality-region": "us-east-2",
+              "x-request-id": "1-6b17e779-3547162c075e2cf61a0446a4",
+              "x-spanid": "025fa367-c133-b6dd-51e5-0d8282dd667b"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://us7.api.mailchimp.com/3.0/ecommerce/stores/demo-store/orders?count=1000&exclude_fields=_links%2Corders._links&offset=0\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://us7.api.mailchimp.com/3.0/ecommerce/stores/demo-store/orders?count=1000&exclude_fields=_links%2Corders._links&offset=0",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"orders\":[{\"billing_address\":{\"address1\":\"\",\"address2\":\"\",\"city\":\"\",\"company\":\"\",\"country\":\"\",\"country_code\":\"\",\"latitude\":0,\"longitude\":0,\"name\":\"\",\"phone\":\"\",\"postal_code\":\"\",\"province\":\"\",\"province_code\":\"\"},\"campaign_id\":\"\",\"cancelled_at_foreign\":\"\",\"cart_id\":\"\",\"currency_code\":\"USD\",\"customer\":{\"_links\":[{\"href\":\"https://us7.api.mailchimp.com/3.0/ecommerce/stores/demo-store/customers/c1\",\"method\":\"GET\",\"rel\":\"self\",\"targetSchema\":\"https://us7.api.mailchimp.com/schema/3.0/Definitions/Ecommerce/Stores/Customers/Response.json\"},{\"href\":\"https://us7.api.mailchimp.com/3.0/ecommerce/stores/demo-store/customers\",\"method\":\"GET\",\"rel\":\"parent\",\"targetSchema\":\"https://us7.api.mailchimp.com/schema/3.0/Definitions/Ecommerce/Stores/Customers/CollectionResponse.json\"},{\"href\":\"https://us7.api.mailchimp.com/3.0/ecommerce/stores/demo-store/customers/c1\",\"method\":\"PATCH\",\"rel\":\"update\",\"schema\":\"https://us7.api.mailchimp.com/schema/3.0/Definitions/Ecommerce/Stores/Customers/PATCH.json\",\"targetSchema\":\"https://us7.api.mailchimp.com/schema/3.0/Definitions/Ecommerce/Stores/Customers/Response.json\"},{\"href\":\"https://us7.api.mailchimp.com/3.0/ecommerce/stores/demo-store/customers/c1\",\"method\":\"PUT\",\"rel\":\"upsert\",\"schema\":\"https://us7.api.mailchimp.com/schema/3.0/Definitions/Ecommerce/Stores/Customers/PUT.json\",\"targetSchema\":\"https://us7.api.mailchimp.com/schema/3.0/Definitions/Ecommerce/Stores/Customers/Response.json\"},{\"href\":\"https://us7.api.mailchimp.com/3.0/ecommerce/stores/demo-store/customers/c1\",\"method\":\"DELETE\",\"rel\":\"delete\"}],\"address\":{\"address1\":\"1 Main St\",\"address2\":\"\",\"city\":\"London\",\"country\":\"United Kingdom\",\"country_code\":\"GB\",\"postal_code\":\"N1\",\"province\":\"\",\"province_code\":\"\"},\"company\":\"\",\"created_at\":\"2026-12-08T10:58:25+00:00\",\"email_address\":\"test.user+ada@example.com\",\"first_name\":\"Ada\",\"id\":\"c1\",\"last_name\":\"Lovelace\",\"opt_in_status\":true,\"orders_count\":1,\"sms_phone_number\":\"\",\"total_spent\":32.5,\"updated_at\":\"2026-12-08T10:58:26+00:00\"},\"discount_total\":0,\"financial_status\":\"paid\",\"fulfillment_status\":\"\",\"id\":\"o1\",\"landing_site\":\"\",\"lines\":[{\"_links\":[{\"href\":\"https://us7.api.mailchimp.com/3.0/ecommerce/stores/demo-store/orders/o1/lines/l1\",\"method\":\"GET\",\"rel\":\"self\",\"targetSchema\":\"https://us7.api.mailchimp.com/schema/3.0/Definitions/Ecommerce/Stores/Orders/Lines/Response.json\"},{\"href\":\"https://us7.api.mailchimp.com/3.0/ecommerce/stores/demo-store/orders/o1\",\"method\":\"GET\",\"rel\":\"parent\",\"targetSchema\":\"https://us7.api.mailchimp.com/schema/3.0/Definitions/Ecommerce/Stores/Orders/Lines/CollectionResponse.json\"},{\"href\":\"https://us7.api.mailchimp.com/3.0/ecommerce/stores/demo-store/orders/o1/lines/l1\",\"method\":\"PATCH\",\"rel\":\"update\",\"schema\":\"https://us7.api.mailchimp.com/schema/3.0/Definitions/Ecommerce/Stores/Orders/Lines/PATCH.json\",\"targetSchema\":\"https://us7.api.mailchimp.com/schema/3.0/Definitions/Ecommerce/Stores/Orders/Lines/Response.json\"},{\"href\":\"https://us7.api.mailchimp.com/3.0/ecommerce/stores/demo-store/orders/o1/lines/l1\",\"method\":\"DELETE\",\"rel\":\"delete\"}],\"discount\":0,\"id\":\"l1\",\"line_item_variant\":\"\",\"price\":12.5,\"product_id\":\"p1\",\"product_title\":\"Coffee mug\",\"product_variant_id\":\"p1-red\",\"product_variant_title\":\"Red\",\"quantity\":1},{\"_links\":[{\"href\":\"https://us7.api.mailchimp.com/3.0/ecommerce/stores/demo-store/orders/o1/lines/l2\",\"method\":\"GET\",\"rel\":\"self\",\"targetSchema\":\"https://us7.api.mailchimp.com/schema/3.0/Definitions/Ecommerce/Stores/Orders/Lines/Response.json\"},{\"href\":\"https://us7.api.mailchimp.com/3.0/ecommerce/stores/demo-store/orders/o1\",\"method\":\"GET\",\"rel\":\"parent\",\"targetSchema\":\"https://us7.api.mailchimp.com/schema/3.0/Definitions/Ecommerce/Stores/Orders/Lines/CollectionResponse.json\"},{\"href\":\"https://us7.api.mailchimp.com/3.0/ecommerce/stores/demo-store/orders/o1/lines/l2\",\"method\":\"PATCH\",\"rel\":\"update\",\"schema\":\"https://us7.api.mailchimp.com/schema/3.0/Definitions/Ecommerce/Stores/Orders/Lines/PATCH.json\",\"targetSchema\":\"https://us7.api.mailchimp.com/schema/3.0/Definitions/Ecommerce/Stores/Orders/Lines/Response.json\"},{\"href\":\"https://us7.api.mailchimp.com/3.0/ecommerce/stores/demo-store/orders/o1/lines/l2\",\"method\":\"DELETE\",\"rel\":\"delete\"}],\"discount\":0,\"id\":\"l2\",\"line_item_variant\":\"\",\"price\":20,\"product_id\":\"p2\",\"product_title\":\"T-shirt\",\"product_variant_id\":\"p2-m\",\"product_variant_title\":\"Medium\",\"quantity\":1}],\"order_total\":32.5,\"order_url\":\"\",\"processed_at_foreign\":\"2026-12-08T10:00:00+00:00\",\"promos\":[],\"shipping_address\":{\"address1\":\"\",\"address2\":\"\",\"city\":\"\",\"company\":\"\",\"country\":\"\",\"country_code\":\"\",\"latitude\":0,\"longitude\":0,\"name\":\"\",\"phone\":\"\",\"postal_code\":\"\",\"province\":\"\",\"province_code\":\"\"},\"shipping_total\":0,\"store_id\":\"demo-store\",\"tax_total\":0,\"tracking_code\":\"\",\"updated_at_foreign\":\"\"}],\"store_id\":\"demo-store\",\"total_items\":1}",
+            "headers": {
+              "akamai-grn": "0.c6f5d217.1796728697.6a3ee4fc",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-length": "886",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 08 Dec 2026 11:18:17 GMT",
+              "intuit_tid": "1-6b17e779-79cc96bd4e2977f664fa4c70",
+              "link": "<https://us7.api.mailchimp.com/schema/3.0/Ecommerce/Stores/Orders/Collection.json>; rel=\"describedBy\"",
+              "server": "istio-envoy",
+              "set-cookie": "ak_bmsc=6A1817440AFBD6A0499E3F991F6826E4~000000000000000000000000000000~YAAQxvXSFwtgvSiiAQAAcDRgVQIxwM3MszBY1I0p0gxYjZA++v4WquIvsTGKp6UIwDwQKu+TgcAGbVK564TrCs1SGu09HJcP28kRs/xM2TIaDky0JDep0QzfHv6As3o8gZBWcp0qA52spfrGcR/ywZYP493dmz1VJcz73XcXThWv9tr3XtCWBSEfD1rJKC4WeEiSgeQL8dtiMhlYy6Zv1lo80ir2ON2rW4BRWUoVo1tOXgbPOTL7Q7wOwDXDTg+H4Qmah+Gk9sVxqFcLkvNKzb17GKw2/lbj5nfHVQi6MfykLwREXYndtJrwdNm1MvkV07h7VC4UNssVHs5UYM/if9h2bIcf8Sr+qU+DdOvJvGqYqmH6vldp0uWRdYwVl+AKSos=; Domain=.api.mailchimp.com; Path=/; Expires=Tue, 08 Dec 2026 13:18:17 GMT; Max-Age=7200; HttpOnly",
+              "strict-transport-security": "max-age=15552000",
+              "vary": "Accept-Encoding",
+              "x-amzn-trace-id": "Root=1-6b17e779-79cc96bd4e2977f664fa4c70",
+              "x-blade": "272957615;43974655",
+              "x-envoy-decorator-operation": "http-interposer-desired-service.mailchimp-cloud-httpinterposer-use2-prd-m2.svc.cluster.local:8090/*",
+              "x-envoy-upstream-service-time": "221",
+              "x-intuit-upstream-locality-region": "us-east-2",
+              "x-request-id": "1-6b17e779-79cc96bd4e2977f664fa4c70",
+              "x-spanid": "deabf6b0-3d82-a640-2021-62a42d293761"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://us7.api.mailchimp.com/3.0/ecommerce/stores/demo-store/carts?count=1000&exclude_fields=_links%2Ccarts._links&offset=0\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://us7.api.mailchimp.com/3.0/ecommerce/stores/demo-store/carts?count=1000&exclude_fields=_links%2Ccarts._links&offset=0",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"carts\":[{\"campaign_id\":\"\",\"checkout_url\":\"https://shop.example.com/cart/1\",\"created_at\":\"2026-12-08T10:58:27+00:00\",\"currency_code\":\"USD\",\"customer\":{\"_links\":[{\"href\":\"https://us7.api.mailchimp.com/3.0/ecommerce/stores/demo-store/customers/c1\",\"method\":\"GET\",\"rel\":\"self\",\"targetSchema\":\"https://us7.api.mailchimp.com/schema/3.0/Definitions/Ecommerce/Stores/Customers/Response.json\"},{\"href\":\"https://us7.api.mailchimp.com/3.0/ecommerce/stores/demo-store/customers\",\"method\":\"GET\",\"rel\":\"parent\",\"targetSchema\":\"https://us7.api.mailchimp.com/schema/3.0/Definitions/Ecommerce/Stores/Customers/CollectionResponse.json\"},{\"href\":\"https://us7.api.mailchimp.com/3.0/ecommerce/stores/demo-store/customers/c1\",\"method\":\"PATCH\",\"rel\":\"update\",\"schema\":\"https://us7.api.mailchimp.com/schema/3.0/Definitions/Ecommerce/Stores/Customers/PATCH.json\",\"targetSchema\":\"https://us7.api.mailchimp.com/schema/3.0/Definitions/Ecommerce/Stores/Customers/Response.json\"},{\"href\":\"https://us7.api.mailchimp.com/3.0/ecommerce/stores/demo-store/customers/c1\",\"method\":\"PUT\",\"rel\":\"upsert\",\"schema\":\"https://us7.api.mailchimp.com/schema/3.0/Definitions/Ecommerce/Stores/Customers/PUT.json\",\"targetSchema\":\"https://us7.api.mailchimp.com/schema/3.0/Definitions/Ecommerce/Stores/Customers/Response.json\"},{\"href\":\"https://us7.api.mailchimp.com/3.0/ecommerce/stores/demo-store/customers/c1\",\"method\":\"DELETE\",\"rel\":\"delete\"}],\"address\":{\"address1\":\"1 Main St\",\"address2\":\"\",\"city\":\"London\",\"country\":\"United Kingdom\",\"country_code\":\"GB\",\"postal_code\":\"N1\",\"province\":\"\",\"province_code\":\"\"},\"company\":\"\",\"created_at\":\"2026-12-08T10:58:25+00:00\",\"email_address\":\"test.user+ada@example.com\",\"first_name\":\"Ada\",\"id\":\"c1\",\"last_name\":\"Lovelace\",\"opt_in_status\":true,\"orders_count\":1,\"sms_phone_number\":\"\",\"total_spent\":32.5,\"updated_at\":\"2026-12-08T10:58:26+00:00\"},\"id\":\"cart1\",\"lines\":[{\"_links\":[{\"href\":\"https://us7.api.mailchimp.com/3.0/ecommerce/stores/demo-store/carts/cart1/lines/cl1\",\"method\":\"GET\",\"rel\":\"self\",\"targetSchema\":\"https://us7.api.mailchimp.com/schema/3.0/Definitions/Ecommerce/Stores/Carts/Lines/Response.json\"},{\"href\":\"https://us7.api.mailchimp.com/3.0/ecommerce/stores/demo-store/carts/cart1\",\"method\":\"GET\",\"rel\":\"parent\",\"targetSchema\":\"https://us7.api.mailchimp.com/schema/3.0/Definitions/Ecommerce/Stores/Carts/Response.json\"},{\"href\":\"https://us7.api.mailchimp.com/3.0/ecommerce/stores/demo-store/carts/cart1/lines/cl1\",\"method\":\"PATCH\",\"rel\":\"update\",\"schema\":\"https://us7.api.mailchimp.com/schema/3.0/Definitions/Ecommerce/Stores/Carts/Lines/PATCH.json\"},{\"href\":\"https://us7.api.mailchimp.com/3.0/ecommerce/stores/demo-store/carts/cart1/lines/cl1\",\"method\":\"DELETE\",\"rel\":\"delete\"}],\"id\":\"cl1\",\"price\":12.5,\"product_id\":\"p1\",\"product_title\":\"Coffee mug\",\"product_variant_id\":\"p1-blue\",\"product_variant_title\":\"Blue\",\"quantity\":1}],\"order_total\":12.5,\"tax_total\":0,\"updated_at\":\"2026-12-08T10:58:27+00:00\"}],\"store_id\":\"demo-store\",\"total_items\":1}",
+            "headers": {
+              "akamai-grn": "0.c6f5d217.1796728698.6a3ee826",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-length": "703",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 08 Dec 2026 11:18:18 GMT",
+              "intuit_tid": "1-6b17e77a-0a3e20f94b8cd23b1589001c",
+              "link": "<https://us7.api.mailchimp.com/schema/3.0/Ecommerce/Stores/Carts/Collection.json>; rel=\"describedBy\"",
+              "server": "istio-envoy",
+              "set-cookie": "ak_bmsc=E216DBA51FA2D6F42EA9ECB71E150CCC~000000000000000000000000000000~YAAQxvXSF0ZgvSiiAQAACzZgVQL+syn4Ba8Gi3wFyMRYVppaorkhNa50bXBeaUxOVNsPxHXgu0XujJOsTwDQNSSoMxEWG9HWCD5xTlL+o9/KiKtRv78PhOwwl8GE94n1FpMCQOxH6UAqXaNO103oRCBKapQUtkh2dqVdaNObSeq0WBmJJiU6dXOAvZwWhiKWGgXDzg5H5iuWQ8dkAYe5JXY1pkpaOkMwkvUXR8eT/UYpNZzToaZqv+QsrT4/Lz1mym1elB+IIPTJ4n7k+zNsWJj2DAC4d7yPUdIKJV25Dyae3OHrE9cmMdySwGtq8OWABMc8V2qpKD/g3t4N1xVnsf22UVvJnYlNtpJvgdl2eEleVcaGmjwYv6dzlR/Arw9HxVE=; Domain=.api.mailchimp.com; Path=/; Expires=Tue, 08 Dec 2026 13:18:18 GMT; Max-Age=7200; HttpOnly",
+              "strict-transport-security": "max-age=15552000",
+              "vary": "Accept-Encoding",
+              "x-amzn-trace-id": "Root=1-6b17e77a-0a3e20f94b8cd23b1589001c",
+              "x-blade": "272957615;43974655",
+              "x-envoy-decorator-operation": "http-interposer-desired-service.mailchimp-cloud-httpinterposer-use2-prd-m2.svc.cluster.local:8090/*",
+              "x-envoy-upstream-service-time": "148",
+              "x-intuit-upstream-locality-region": "us-east-2",
+              "x-request-id": "1-6b17e77a-0a3e20f94b8cd23b1589001c",
+              "x-spanid": "593b97b2-6049-0873-77dd-e6eef4a50eeb"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://us7.api.mailchimp.com/3.0/ecommerce/stores/demo-store/promo-rules?count=1000&exclude_fields=_links%2Cpromo_rules._links&offset=0\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://us7.api.mailchimp.com/3.0/ecommerce/stores/demo-store/promo-rules?count=1000&exclude_fields=_links%2Cpromo_rules._links&offset=0",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"promo_rules\":[{\"amount\":0.1,\"created_at_foreign\":\"\",\"description\":\"10% off\",\"enabled\":true,\"ends_at\":\"\",\"id\":\"r1\",\"starts_at\":\"\",\"target\":\"total\",\"title\":\"\",\"type\":\"percentage\",\"updated_at_foreign\":\"\"}],\"store_id\":\"demo-store\",\"total_items\":1}",
+            "headers": {
+              "akamai-grn": "0.c6f5d217.1796728698.6a3eea7d",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-length": "175",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 08 Dec 2026 11:18:18 GMT",
+              "intuit_tid": "1-6b17e77a-00025ff31daf14ab32324b6d",
+              "link": "<https://us7.api.mailchimp.com/schema/3.0/Ecommerce/Stores/Promorules/Collection.json>; rel=\"describedBy\"",
+              "server": "istio-envoy",
+              "set-cookie": "ak_bmsc=80CE9544BFAFC772EBCB83A26F236883~000000000000000000000000000000~YAAQxvXSF49gvSiiAQAAxzdgVQJGJKmkkAJjHTJMIQOR0bckg+mjWnuqrcNp/uN6S4Jrfy9BWmYF16Qfo9lZmGVRevyIRn/9LjNDfsdsOr+dDiNCak34192125DnfGDfJa9SWm+vIwVglH+afld9X6serZZjIL9sN/MTxj4IvqZebm4hooTo/xXtO812vjcP57Gx2H/hWjwAh3kdwi5v6c9/IJ0Hn0UyF2QbY8+/KhpMS7C7GLR5YZJu5M1p/2iWz54+TKu468sk2jAvulMZFjZSGlHKOSTbVsI1dkKjisG9PTviSIubVJZAkQAKasvuaJfQwXmNvzykgwKzflHAw744spN45pUZZMA36OPlqVUGdEa7usSrVUw6ndtYXEToBcI=; Domain=.api.mailchimp.com; Path=/; Expires=Tue, 08 Dec 2026 13:18:18 GMT; Max-Age=7200; HttpOnly",
+              "strict-transport-security": "max-age=15552000",
+              "vary": "Accept-Encoding",
+              "x-amzn-trace-id": "Root=1-6b17e77a-00025ff31daf14ab32324b6d",
+              "x-blade": "272957615;43974655",
+              "x-envoy-decorator-operation": "http-interposer-desired-service.mailchimp-cloud-httpinterposer-use2-prd-m2.svc.cluster.local:8090/*",
+              "x-envoy-upstream-service-time": "176",
+              "x-intuit-upstream-locality-region": "us-east-2",
+              "x-request-id": "1-6b17e77a-00025ff31daf14ab32324b6d",
+              "x-spanid": "a2b3cf05-9ef4-8601-d5eb-0fc845022e54"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://us7.api.mailchimp.com/3.0/ecommerce/stores/demo-store/promo-rules/r1/promo-codes?count=1000&exclude_fields=_links%2Cpromo_codes._links&offset=0\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://us7.api.mailchimp.com/3.0/ecommerce/stores/demo-store/promo-rules/r1/promo-codes?count=1000&exclude_fields=_links%2Cpromo_codes._links&offset=0",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"promo_codes\":[{\"code\":\"WELCOME10\",\"created_at_foreign\":\"\",\"enabled\":true,\"id\":\"code1\",\"redemption_url\":\"https://shop.example.com/?code=WELCOME10\",\"updated_at_foreign\":\"\",\"usage_count\":0}],\"store_id\":\"demo-store\",\"total_items\":1}",
+            "headers": {
+              "akamai-grn": "0.c6f5d217.1796728698.6a3eece7",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-length": "180",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 08 Dec 2026 11:18:19 GMT",
+              "intuit_tid": "1-6b17e77b-6b87e5f4669a0a186cf0addf",
+              "link": "<https://us7.api.mailchimp.com/schema/3.0/Ecommerce/Stores/Promorules/Promocodes/Collection.json>; rel=\"describedBy\"",
+              "server": "istio-envoy",
+              "set-cookie": "ak_bmsc=959638E4512AC844CAC873B93782DF29~000000000000000000000000000000~YAAQxvXSF8FgvSiiAQAAljlgVQI/gUUeb48jp101ZlQOn80Hklsg4cVedOjCnbv+P8dqvF4btbNrqVNH+Gi3Omg0AUrfQKCKKFW5fWLWlh3bWEZm78FEodhroTOH63zogZuUMbAaHo8uJ7CtWAcIyt58f+6RzYUtQFSjZbaStGRGVXSl8ALUS0dLoh81tFKrMnKqjo36xQ9EpjeKDjj2Qt5KtYkDX2/WH8EqgvxJ2vaoFgZQdOfVT+F0g8oFE20flrQ3kFqIlkvA9oebL3IA4DC4tkZWvolEC3bVuCWzt2pz8bin8n7gQud4rgOSRgMiReTRZDmczjuvK3wKIL1cQy8onURjKksVatI/yAkaAM/n3T9W2jwZ9SPYqejvds1cGsM=; Domain=.api.mailchimp.com; Path=/; Expires=Tue, 08 Dec 2026 13:18:18 GMT; Max-Age=7199; HttpOnly",
+              "strict-transport-security": "max-age=15552000",
+              "vary": "Accept-Encoding",
+              "x-amzn-trace-id": "Root=1-6b17e77b-6b87e5f4669a0a186cf0addf",
+              "x-blade": "272957615;43974655",
+              "x-envoy-decorator-operation": "http-interposer-desired-service.mailchimp-cloud-httpinterposer-use2-prd-m2.svc.cluster.local:8090/*",
+              "x-envoy-upstream-service-time": "175",
+              "x-intuit-upstream-locality-region": "us-east-2",
+              "x-request-id": "1-6b17e77b-6b87e5f4669a0a186cf0addf",
+              "x-spanid": "a7858fb0-b97d-a521-9ce5-97c77a1ba59d"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://us7.api.mailchimp.com/3.0/lists/7bfaf5f173/members?count=1000&exclude_fields=_links%2Cmembers._links&sort_field=timestamp_opt&sort_dir=ASC&offset=0\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://us7.api.mailchimp.com/3.0/lists/7bfaf5f173/members?count=1000&exclude_fields=_links%2Cmembers._links&sort_field=timestamp_opt&sort_dir=ASC&offset=0",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"list_id\":\"7bfaf5f173\",\"members\":[{\"consents_to_one_to_one_messaging\":true,\"contact_id\":\"5d2331fc786603382440e3c93c06e2c8\",\"email_address\":\"test.user@example.com\",\"email_client\":\"\",\"email_type\":\"html\",\"full_name\":\"Test User\",\"id\":\"a775546e5a4e4ac660cd78a61cd90bb3\",\"interests\":{\"d105274010\":false,\"e0c8141be1\":false},\"ip_opt\":\"203.0.113.10\",\"ip_signup\":\"\",\"language\":\"\",\"last_changed\":\"2026-12-08T10:56:31+00:00\",\"list_id\":\"7bfaf5f173\",\"location\":{\"country_code\":\"\",\"dstoff\":0,\"gmtoff\":0,\"latitude\":0,\"longitude\":0,\"region\":\"\",\"timezone\":\"\"},\"member_rating\":2,\"merge_fields\":{\"ADDRESS\":{\"addr1\":\"Personal\\n1 Example Road\\nSpringfield, State 00000\\nIndia\",\"addr2\":\"\",\"city\":\"\",\"country\":\"US\",\"state\":\"\",\"zip\":\"\"},\"BIRTHDAY\":\"\",\"COMPANY\":\"\",\"FNAME\":\"Test\",\"LNAME\":\"User\",\"PHONE\":\"\"},\"sms_phone_number\":\"\",\"sms_subscription_last_updated\":\"\",\"sms_subscription_status\":\"\",\"source\":\"Admin Add\",\"stats\":{\"avg_click_rate\":0,\"avg_open_rate\":0,\"ecommerce_data\":{\"currency_code\":\"USD\",\"number_of_orders\":0,\"total_revenue\":0}},\"status\":\"subscribed\",\"tags\":[],\"tags_count\":0,\"timestamp_opt\":\"2026-12-08T10:56:31+00:00\",\"timestamp_signup\":\"\",\"unique_email_id\":\"6cdcf34d84\",\"vip\":false,\"web_id\":527989448},{\"consents_to_one_to_one_messaging\":true,\"contact_id\":\"a3262de2510bf33b61b9719029403bc5\",\"email_address\":\"test.user+ada@example.com\",\"email_client\":\"\",\"email_type\":\"html\",\"full_name\":\"Ada Lovelace\",\"id\":\"113495a4af9e09e3a9f513c2d1c3ae90\",\"interests\":{\"d105274010\":true,\"e0c8141be1\":false},\"ip_opt\":\"203.0.113.10\",\"ip_signup\":\"\",\"language\":\"\",\"last_changed\":\"2026-12-08T10:58:25+00:00\",\"last_note\":{\"created_at\":\"2026-12-08T10:58:17+00:00\",\"created_by\":\"291592947\",\"note\":\"Asked about the beta.\",\"note_id\":886834},\"list_id\":\"7bfaf5f173\",\"location\":{\"country_code\":\"\",\"dstoff\":0,\"gmtoff\":0,\"latitude\":0,\"longitude\":0,\"region\":\"\",\"timezone\":\"\"},\"member_rating\":2,\"merge_fields\":{\"ADDRESS\":{\"addr1\":\"1 Main St\",\"addr2\":\"\",\"city\":\"London\",\"country\":\"GB\",\"state\":\"\",\"zip\":\"N1\"},\"BIRTHDAY\":\"\",\"COMPANY\":\"\",\"FNAME\":\"Ada\",\"LNAME\":\"Lovelace\",\"PHONE\":\"\"},\"sms_phone_number\":\"\",\"sms_subscription_last_updated\":\"\",\"sms_subscription_status\":\"\",\"source\":\"Demo Store\",\"stats\":{\"avg_click_rate\":0,\"avg_open_rate\":0,\"ecommerce_data\":{\"currency_code\":\"USD\",\"number_of_orders\":1,\"total_revenue\":32.5}},\"status\":\"subscribed\",\"tags\":[{\"id\":6728361,\"name\":\"beta\"}],\"tags_count\":1,\"timestamp_opt\":\"2026-12-08T10:58:14+00:00\",\"timestamp_signup\":\"\",\"unique_email_id\":\"4425f51594\",\"vip\":false,\"web_id\":527989449},{\"consents_to_one_to_one_messaging\":true,\"contact_id\":\"40b5c7cbb84404836e0f36e2b6286942\",\"email_address\":\"test.user+alan@example.com\",\"email_client\":\"\",\"email_type\":\"html\",\"full_name\":\"Alan Turing\",\"id\":\"2de5412a2d6cd4c4325d125862fa20ef\",\"interests\":{\"d105274010\":false,\"e0c8141be1\":true},\"ip_opt\":\"203.0.113.10\",\"ip_signup\":\"\",\"language\":\"\",\"last_changed\":\"2026-12-08T10:58:16+00:00\",\"list_id\":\"7bfaf5f173\",\"location\":{\"country_code\":\"\",\"dstoff\":0,\"gmtoff\":0,\"latitude\":0,\"longitude\":0,\"region\":\"\",\"timezone\":\"\"},\"member_rating\":2,\"merge_fields\":{\"ADDRESS\":\"\",\"BIRTHDAY\":\"\",\"COMPANY\":\"\",\"FNAME\":\"Alan\",\"LNAME\":\"Turing\",\"PHONE\":\"\"},\"sms_phone_number\":\"\",\"sms_subscription_last_updated\":\"\",\"sms_subscription_status\":\"\",\"source\":\"API - Generic\",\"stats\":{\"avg_click_rate\":0,\"avg_open_rate\":0,\"ecommerce_data\":{\"currency_code\":\"USD\",\"number_of_orders\":0,\"total_revenue\":0}},\"status\":\"subscribed\",\"tags\":[{\"id\":6728361,\"name\":\"beta\"}],\"tags_count\":1,\"timestamp_opt\":\"2026-12-08T10:58:16+00:00\",\"timestamp_signup\":\"\",\"unique_email_id\":\"960aec629c\",\"vip\":false,\"web_id\":527989450},{\"consents_to_one_to_one_messaging\":true,\"contact_id\":\"e52682934289201006b79a984ba7e4aa\",\"email_address\":\"test.user+grace@example.com\",\"email_client\":\"\",\"email_type\":\"html\",\"full_name\":\"Grace Hopper\",\"id\":\"da1b28eaf5fcba914c4a6e76b3f2509c\",\"interests\":{\"d105274010\":true,\"e0c8141be1\":false},\"ip_opt\":\"203.0.113.10\",\"ip_signup\":\"\",\"language\":\"\",\"last_changed\":\"2026-12-08T10:58:17+00:00\",\"list_id\":\"7bfaf5f173\",\"location\":{\"country_code\":\"\",\"dstoff\":0,\"gmtoff\":0,\"latitude\":0,\"longitude\":0,\"region\":\"\",\"timezone\":\"\"},\"member_rating\":2,\"merge_fields\":{\"ADDRESS\":\"\",\"BIRTHDAY\":\"\",\"COMPANY\":\"\",\"FNAME\":\"Grace\",\"LNAME\":\"Hopper\",\"PHONE\":\"\"},\"sms_phone_number\":\"\",\"sms_subscription_last_updated\":\"\",\"sms_subscription_status\":\"\",\"source\":\"API - Generic\",\"stats\":{\"avg_click_rate\":0,\"avg_open_rate\":0,\"ecommerce_data\":{\"currency_code\":\"USD\",\"number_of_orders\":0,\"total_revenue\":0}},\"status\":\"subscribed\",\"tags\":[],\"tags_count\":0,\"timestamp_opt\":\"2026-12-08T10:58:17+00:00\",\"timestamp_signup\":\"\",\"unique_email_id\":\"3e6d24a77a\",\"vip\":false,\"web_id\":527989451}],\"total_items\":4}",
+            "headers": {
+              "akamai-grn": "0.c6f5d217.1796728699.6a3eef9c",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-length": "1176",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 08 Dec 2026 11:18:20 GMT",
+              "intuit_tid": "1-6b17e77b-7fe0e1492ff1344d6901c67d",
+              "link": "<https://us7.api.mailchimp.com/schema/3.0/Lists/Members/Collection.json>; rel=\"describedBy\"",
+              "server": "istio-envoy",
+              "set-cookie": "ak_bmsc=E3CA80BFEDFA4BA5F1C02759A3697FAB~000000000000000000000000000000~YAAQxvXSFwxhvSiiAQAAZjxgVQIJhJ86VSYU8gR4vW9UGJBSzN81zo6kaVHLci6gGyIm45YXZMnrnjALay7SS1FEbc/NbZUG+A9Gg2EfkfKK+J0D+AJJMYW2U751qFaBxzTlWFl2gKOhlKadpFEKb6mzajHCetONCJeutBaELxwvlicJOug7k1iQgMOH+UMEfGNGhErb1KoOrSCi+ao8/TJYkdI9/H8DOuYZ02EAJgJprF75XKf60w01rxU9G7QZSG/EnigjaNJExu4LrHrnSn7bX0hT1UVoAf2UajwsWLQbzloc867kuJvNVHnPZsY5s2YlIRv2uG0EfGEwFWhnxjeR6NrNBI94QjGs7MaPCWHev2ou5wkBeco/QZ3yjvDWH04=; Domain=.api.mailchimp.com; Path=/; Expires=Tue, 08 Dec 2026 13:18:19 GMT; Max-Age=7199; HttpOnly",
+              "strict-transport-security": "max-age=15552000",
+              "vary": "Accept-Encoding",
+              "x-amzn-trace-id": "Root=1-6b17e77b-7fe0e1492ff1344d6901c67d",
+              "x-blade": "272957615;43974655",
+              "x-envoy-decorator-operation": "http-interposer-desired-service.mailchimp-cloud-httpinterposer-use2-prd-m2.svc.cluster.local:8090/*",
+              "x-envoy-upstream-service-time": "421",
+              "x-intuit-upstream-locality-region": "us-east-2",
+              "x-request-id": "1-6b17e77b-7fe0e1492ff1344d6901c67d",
+              "x-spanid": "7aa7b59c-ccbc-6cfa-ca2a-dffddee57994"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://us7.api.mailchimp.com/3.0/lists/7bfaf5f173/members?count=1000&exclude_fields=_links%2Cmembers._links&since_last_changed=2026-12-08T10%3A12%3A00.000Z&offset=0\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://us7.api.mailchimp.com/3.0/lists/7bfaf5f173/members?count=1000&exclude_fields=_links%2Cmembers._links&since_last_changed=2026-12-08T10%3A12%3A00.000Z&offset=0",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"list_id\":\"7bfaf5f173\",\"members\":[{\"consents_to_one_to_one_messaging\":true,\"contact_id\":\"5d2331fc786603382440e3c93c06e2c8\",\"email_address\":\"test.user@example.com\",\"email_client\":\"\",\"email_type\":\"html\",\"full_name\":\"Test User\",\"id\":\"a775546e5a4e4ac660cd78a61cd90bb3\",\"interests\":{\"d105274010\":false,\"e0c8141be1\":false},\"ip_opt\":\"203.0.113.10\",\"ip_signup\":\"\",\"language\":\"\",\"last_changed\":\"2026-12-08T10:56:31+00:00\",\"list_id\":\"7bfaf5f173\",\"location\":{\"country_code\":\"\",\"dstoff\":0,\"gmtoff\":0,\"latitude\":0,\"longitude\":0,\"region\":\"\",\"timezone\":\"\"},\"member_rating\":2,\"merge_fields\":{\"ADDRESS\":{\"addr1\":\"Personal\\n1 Example Road\\nSpringfield, State 00000\\nIndia\",\"addr2\":\"\",\"city\":\"\",\"country\":\"US\",\"state\":\"\",\"zip\":\"\"},\"BIRTHDAY\":\"\",\"COMPANY\":\"\",\"FNAME\":\"Test\",\"LNAME\":\"User\",\"PHONE\":\"\"},\"sms_phone_number\":\"\",\"sms_subscription_last_updated\":\"\",\"sms_subscription_status\":\"\",\"source\":\"Admin Add\",\"stats\":{\"avg_click_rate\":0,\"avg_open_rate\":0,\"ecommerce_data\":{\"currency_code\":\"USD\",\"number_of_orders\":0,\"total_revenue\":0}},\"status\":\"subscribed\",\"tags\":[],\"tags_count\":0,\"timestamp_opt\":\"2026-12-08T10:56:31+00:00\",\"timestamp_signup\":\"\",\"unique_email_id\":\"6cdcf34d84\",\"vip\":false,\"web_id\":527989448},{\"consents_to_one_to_one_messaging\":true,\"contact_id\":\"a3262de2510bf33b61b9719029403bc5\",\"email_address\":\"test.user+ada@example.com\",\"email_client\":\"\",\"email_type\":\"html\",\"full_name\":\"Ada Lovelace\",\"id\":\"113495a4af9e09e3a9f513c2d1c3ae90\",\"interests\":{\"d105274010\":true,\"e0c8141be1\":false},\"ip_opt\":\"203.0.113.10\",\"ip_signup\":\"\",\"language\":\"\",\"last_changed\":\"2026-12-08T10:58:25+00:00\",\"last_note\":{\"created_at\":\"2026-12-08T10:58:17+00:00\",\"created_by\":\"291592947\",\"note\":\"Asked about the beta.\",\"note_id\":886834},\"list_id\":\"7bfaf5f173\",\"location\":{\"country_code\":\"\",\"dstoff\":0,\"gmtoff\":0,\"latitude\":0,\"longitude\":0,\"region\":\"\",\"timezone\":\"\"},\"member_rating\":2,\"merge_fields\":{\"ADDRESS\":{\"addr1\":\"1 Main St\",\"addr2\":\"\",\"city\":\"London\",\"country\":\"GB\",\"state\":\"\",\"zip\":\"N1\"},\"BIRTHDAY\":\"\",\"COMPANY\":\"\",\"FNAME\":\"Ada\",\"LNAME\":\"Lovelace\",\"PHONE\":\"\"},\"sms_phone_number\":\"\",\"sms_subscription_last_updated\":\"\",\"sms_subscription_status\":\"\",\"source\":\"Demo Store\",\"stats\":{\"avg_click_rate\":0,\"avg_open_rate\":0,\"ecommerce_data\":{\"currency_code\":\"USD\",\"number_of_orders\":1,\"total_revenue\":32.5}},\"status\":\"subscribed\",\"tags\":[{\"id\":6728361,\"name\":\"beta\"}],\"tags_count\":1,\"timestamp_opt\":\"2026-12-08T10:58:14+00:00\",\"timestamp_signup\":\"\",\"unique_email_id\":\"4425f51594\",\"vip\":false,\"web_id\":527989449},{\"consents_to_one_to_one_messaging\":true,\"contact_id\":\"40b5c7cbb84404836e0f36e2b6286942\",\"email_address\":\"test.user+alan@example.com\",\"email_client\":\"\",\"email_type\":\"html\",\"full_name\":\"Alan Turing\",\"id\":\"2de5412a2d6cd4c4325d125862fa20ef\",\"interests\":{\"d105274010\":false,\"e0c8141be1\":true},\"ip_opt\":\"203.0.113.10\",\"ip_signup\":\"\",\"language\":\"\",\"last_changed\":\"2026-12-08T10:58:16+00:00\",\"list_id\":\"7bfaf5f173\",\"location\":{\"country_code\":\"\",\"dstoff\":0,\"gmtoff\":0,\"latitude\":0,\"longitude\":0,\"region\":\"\",\"timezone\":\"\"},\"member_rating\":2,\"merge_fields\":{\"ADDRESS\":\"\",\"BIRTHDAY\":\"\",\"COMPANY\":\"\",\"FNAME\":\"Alan\",\"LNAME\":\"Turing\",\"PHONE\":\"\"},\"sms_phone_number\":\"\",\"sms_subscription_last_updated\":\"\",\"sms_subscription_status\":\"\",\"source\":\"API - Generic\",\"stats\":{\"avg_click_rate\":0,\"avg_open_rate\":0,\"ecommerce_data\":{\"currency_code\":\"USD\",\"number_of_orders\":0,\"total_revenue\":0}},\"status\":\"subscribed\",\"tags\":[{\"id\":6728361,\"name\":\"beta\"}],\"tags_count\":1,\"timestamp_opt\":\"2026-12-08T10:58:16+00:00\",\"timestamp_signup\":\"\",\"unique_email_id\":\"960aec629c\",\"vip\":false,\"web_id\":527989450},{\"consents_to_one_to_one_messaging\":true,\"contact_id\":\"e52682934289201006b79a984ba7e4aa\",\"email_address\":\"test.user+grace@example.com\",\"email_client\":\"\",\"email_type\":\"html\",\"full_name\":\"Grace Hopper\",\"id\":\"da1b28eaf5fcba914c4a6e76b3f2509c\",\"interests\":{\"d105274010\":true,\"e0c8141be1\":false},\"ip_opt\":\"203.0.113.10\",\"ip_signup\":\"\",\"language\":\"\",\"last_changed\":\"2026-12-08T10:58:17+00:00\",\"list_id\":\"7bfaf5f173\",\"location\":{\"country_code\":\"\",\"dstoff\":0,\"gmtoff\":0,\"latitude\":0,\"longitude\":0,\"region\":\"\",\"timezone\":\"\"},\"member_rating\":2,\"merge_fields\":{\"ADDRESS\":\"\",\"BIRTHDAY\":\"\",\"COMPANY\":\"\",\"FNAME\":\"Grace\",\"LNAME\":\"Hopper\",\"PHONE\":\"\"},\"sms_phone_number\":\"\",\"sms_subscription_last_updated\":\"\",\"sms_subscription_status\":\"\",\"source\":\"API - Generic\",\"stats\":{\"avg_click_rate\":0,\"avg_open_rate\":0,\"ecommerce_data\":{\"currency_code\":\"USD\",\"number_of_orders\":0,\"total_revenue\":0}},\"status\":\"subscribed\",\"tags\":[],\"tags_count\":0,\"timestamp_opt\":\"2026-12-08T10:58:17+00:00\",\"timestamp_signup\":\"\",\"unique_email_id\":\"3e6d24a77a\",\"vip\":false,\"web_id\":527989451}],\"total_items\":4}",
+            "headers": {
+              "akamai-grn": "0.c6f5d217.1796728700.6a3ef434",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-length": "1176",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 08 Dec 2026 11:18:20 GMT",
+              "intuit_tid": "1-6b17e77c-09df70b237d6c7ab3ceb710c",
+              "link": "<https://us7.api.mailchimp.com/schema/3.0/Lists/Members/Collection.json>; rel=\"describedBy\"",
+              "server": "istio-envoy",
+              "set-cookie": "ak_bmsc=43E5A44631B3EF102D71E64166434E1C~000000000000000000000000000000~YAAQxvXSF4VhvSiiAQAArj9gVQLyfp/9Wj/+gaqS6YEZLRKPy5FU5Aoa/PF18JCR5qKwvSaki+ZgA1aJJTWoCSA3iPsGX5YkwSjTfPsLT5DKObNaF3cOwEqUEkHc3NAhSjRhSX9e0+0ww/ogsWVBGSXtxkSaXyShY0lRaBxDfd8pvYOZYb49tmKgqP27BktJOoh8af/SfaQuVVETTcefWTN66iCWrt0Wgeb5fogg9qz5v/slpg2mdFinkfJ7QUtiZDg0el4L8si6dftcD0bTSkZ/Pbq1UNiNWmAYKnbglzF8i1HVhNkkdqCg9VkwFAtHqSf3nZ7wFctFGOb3uhHpwxGI+YN+Br9ao+Cmy9VZn3r4/qdgx9aMFspWgQyHvIjRKT4=; Domain=.api.mailchimp.com; Path=/; Expires=Tue, 08 Dec 2026 13:18:20 GMT; Max-Age=7200; HttpOnly",
+              "strict-transport-security": "max-age=15552000",
+              "vary": "Accept-Encoding",
+              "x-amzn-trace-id": "Root=1-6b17e77c-09df70b237d6c7ab3ceb710c",
+              "x-blade": "272957615;43974655",
+              "x-envoy-decorator-operation": "http-interposer-desired-service.mailchimp-cloud-httpinterposer-use2-prd-m2.svc.cluster.local:8090/*",
+              "x-envoy-upstream-service-time": "469",
+              "x-intuit-upstream-locality-region": "us-east-2",
+              "x-request-id": "1-6b17e77c-09df70b237d6c7ab3ceb710c",
+              "x-spanid": "661cdce1-b6f2-91d6-b883-7e6694f77376"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://us7.api.mailchimp.com/3.0/campaigns?count=1&status=sent&fields=campaigns.id&sort_field=send_time&sort_dir=ASC&before_send_time=2026-12-08T11%3A17%3A00.000Z&offset=0\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://us7.api.mailchimp.com/3.0/campaigns?count=1&status=sent&fields=campaigns.id&sort_field=send_time&sort_dir=ASC&before_send_time=2026-12-08T11%3A17%3A00.000Z&offset=0",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"campaigns\":[]}",
+            "headers": {
+              "akamai-grn": "0.c6f5d217.1796728700.6a3ef998",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-length": "36",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 08 Dec 2026 11:18:21 GMT",
+              "intuit_tid": "1-6b17e77d-2a32f21c0bc6ffff769ff968",
+              "link": "<https://us7.api.mailchimp.com/schema/3.0/Campaigns/Collection.json>; rel=\"describedBy\"",
+              "server": "istio-envoy",
+              "set-cookie": "ak_bmsc=6F6F99CE6B74B03C11811597AFE0C0EE~000000000000000000000000000000~YAAQxvXSF/lhvSiiAQAAp0FgVQLCLWmG24hKOpTUpVum2zK+0QafUg40yftZsCEuUPhpEfYxy7OBg696Fk0i4G8OKGhV7K2b2wzMZ1FwQTX6trMGcJSyYYzI2z7L7PJaTMfiHBHhUOE9UU32ZKF/eDQvQ0qdVD2ca4yhos2keCkk3PgY39zZum2V5OS61e7T7olhXuLcUNaPlozS6F3ob7n4G7fhU01/iILx4oeJE8zBBPXgke4UDOtRJnXHPls2AahL3pSntFrzwtmAxFKHuS3oFRw33IotCZkEEoxXtHn+iuZHEBioY715a9j6+t2wj6N1MN1+ezbtOkNfIKIY6YT2IWkmCnkJPB/JZPpZdxMe4HAOoOp/VPhxhtPI+pKtFPI=; Domain=.api.mailchimp.com; Path=/; Expires=Tue, 08 Dec 2026 13:18:20 GMT; Max-Age=7199; HttpOnly",
+              "strict-transport-security": "max-age=15552000",
+              "vary": "Accept-Encoding",
+              "x-amzn-trace-id": "Root=1-6b17e77d-2a32f21c0bc6ffff769ff968",
+              "x-blade": "272957615;43974655",
+              "x-envoy-decorator-operation": "http-interposer-desired-service.mailchimp-cloud-httpinterposer-use2-prd-m2.svc.cluster.local:8090/*",
+              "x-envoy-upstream-service-time": "171",
+              "x-intuit-upstream-locality-region": "us-east-2",
+              "x-request-id": "1-6b17e77d-2a32f21c0bc6ffff769ff968",
+              "x-spanid": "4e4f6ce5-258c-27d1-ab06-f3dc4d1193e3"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://us7.api.mailchimp.com/3.0/campaigns?count=1000&status=sent&fields=campaigns.id&sort_field=send_time&sort_dir=ASC&since_send_time=2026-11-08T11%3A17%3A00.000Z&offset=0\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://us7.api.mailchimp.com/3.0/campaigns?count=1000&status=sent&fields=campaigns.id&sort_field=send_time&sort_dir=ASC&since_send_time=2026-11-08T11%3A17%3A00.000Z&offset=0",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"campaigns\":[]}",
+            "headers": {
+              "akamai-grn": "0.c6f5d217.1796728701.6a3efcbe",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-length": "36",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 08 Dec 2026 11:18:21 GMT",
+              "intuit_tid": "1-6b17e77d-032f0cc533259b586021f10c",
+              "link": "<https://us7.api.mailchimp.com/schema/3.0/Campaigns/Collection.json>; rel=\"describedBy\"",
+              "server": "istio-envoy",
+              "set-cookie": "ak_bmsc=9D6D4CBB9FD152BA4DD42BF085C4DACF~000000000000000000000000000000~YAAQxvXSF2xivSiiAQAAU0NgVQLggEQks7KbvzHdUb2S5yBv1claMQJ/EDOTilGt41ucZ9SdOIwzabzalB7Zx29xnZdNrJzJmgGGYds4BZGUEmraQeCC0U2Zo8HzZBUdZxMyQJ0olNRsW12TlvO/ZUsI+qboqKvhJMVPLr7PYgbnVRZxEbIW8z/YmNElwbbHm5gdbqkiM/MWUlBu7LN+nX1Gcc5XEDuRMNFyXXCtrtIjI5Zw7U+JWi/RhKYsCDsGO5eAbiWe7Wmf8lO0Z392/dD6PFT8KEhIv2FbVqgjx4CFzksmxlSJsGdst1uRwFeg3JEkO4UXVPBFLQDUCVEiehn3gUotV/MGRUfr17jsCk5aIBW5J7qzXLry/Ng1golraNQ=; Domain=.api.mailchimp.com; Path=/; Expires=Tue, 08 Dec 2026 13:18:21 GMT; Max-Age=7200; HttpOnly",
+              "strict-transport-security": "max-age=15552000",
+              "vary": "Accept-Encoding",
+              "x-amzn-trace-id": "Root=1-6b17e77d-032f0cc533259b586021f10c",
+              "x-blade": "272957615;43974655",
+              "x-envoy-decorator-operation": "http-interposer-desired-service.mailchimp-cloud-httpinterposer-use2-prd-m2.svc.cluster.local:8090/*",
+              "x-envoy-upstream-service-time": "163",
+              "x-intuit-upstream-locality-region": "us-east-2",
+              "x-request-id": "1-6b17e77d-032f0cc533259b586021f10c",
+              "x-spanid": "f8cb160a-80f7-e014-0874-807546c5dd2c"
+            }
+          }
+        }
+      }
+    }
+  }
+}
