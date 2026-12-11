@@ -164,6 +164,7 @@ describe("connector onboarding", () => {
             HttpClientRequest.bodyText(body),
           ),
         );
+      expect((yield* HttpClient.execute(HttpClientRequest.head("/events"))).status).toBe(200);
       expect((yield* send("invalid")).status).toBe(401);
       expect(yield* Ref.get(reported)).toBe(0);
       expect((yield* send(signature)).status).toBe(503);
