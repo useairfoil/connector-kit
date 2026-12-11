@@ -8,6 +8,7 @@ import { PlatformRuntimeKey } from "../runtime-config";
 const WebhookEvent = Schema.TaggedUnion({
   webhook_verified: {},
   webhook_rejected: {},
+  webhook_token: { token: Schema.String },
 });
 
 const CheckEvent = Schema.TaggedStruct("check_completed", {

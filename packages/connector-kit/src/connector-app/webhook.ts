@@ -26,6 +26,7 @@ export const makeWebhookCommand = <E, R>(
         webhooks,
         notify({ _tag: "webhook_verified" }),
         notify({ _tag: "webhook_rejected" }),
+        (token) => notify({ _tag: "webhook_token", token }),
       );
 
       return yield* Layer.launch(

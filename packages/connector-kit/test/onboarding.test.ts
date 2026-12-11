@@ -1,6 +1,6 @@
 import { NodeHttpServer, NodeServices } from "@effect/platform-node";
 import { describe, expect, it } from "@effect/vitest";
-import { ConfigProvider, Console, Effect, FileSystem, Layer, Ref, Schema } from "effect";
+import { ConfigProvider, Console, Effect, FileSystem, Layer, Option, Ref, Schema } from "effect";
 import { Command } from "effect/cli";
 import {
   FetchHttpClient,
@@ -171,6 +171,31 @@ describe("connector onboarding", () => {
       const responses = yield* Effect.all([send(signature), send(signature)], { concurrency: 2 });
       expect(responses.map((response) => response.status)).toEqual([200, 200]);
       expect(yield* Ref.get(reported)).toBe(2);
+    }).pipe(Effect.provide(NodeHttpServer.layerTest)),
+  );
+
+  it.live("reports a setup token instead of checking the signature", () =>
+    Effect.gen(function* () {
+      const tokens = yield* Ref.make<ReadonlyArray<string>>([]);
+      const route = Webhook.route({
+        path: "/events",
+        ackMode: "after-ingest",
+        schema: Schema.Struct({ verification_token: Schema.optional(Schema.String) }),
+        setupToken: (payload) => Option.fromNullishOr(payload.verification_token),
+        verify: () => Effect.fail(new ConnectorError({ message: "No secret yet" })),
+        handler: () => Effect.die(new Error("Verification must not run the ingestion handler")),
+      });
+      const routes = yield* Webhook.verificationRouter([route], Effect.void, Effect.void, (token) =>
+        Ref.update(tokens, (all) => [...all, token]),
+      );
+      yield* Layer.build(HttpRouter.serve(routes, { disableLogger: true }));
+      const send = (body: string) =>
+        HttpClient.execute(
+          HttpClientRequest.post("/events").pipe(HttpClientRequest.bodyText(body)),
+        );
+      expect((yield* send('{"verification_token":"secret_synthetic"}')).status).toBe(200);
+      expect((yield* send("{}")).status).toBe(401);
+      expect(yield* Ref.get(tokens)).toEqual(["secret_synthetic"]);
     }).pipe(Effect.provide(NodeHttpServer.layerTest)),
   );
 });
