@@ -21,6 +21,15 @@ export const verificationRouter = <E, R>(
 
     return Layer.mergeAll(
       HttpRouter.add("GET", "/health", Effect.succeed(HttpServerResponse.text("ok"))),
+      // Some providers check the URL with `HEAD` before they save it. The router
+      // answers `HEAD` with the `GET` route.
+      ...routes.map((route) =>
+        HttpRouter.add(
+          "GET",
+          route.path,
+          Effect.succeed(HttpServerResponse.empty({ status: 200 })),
+        ),
+      ),
       ...routes.map((route) =>
         HttpRouter.add(
           "POST",
