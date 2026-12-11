@@ -34,6 +34,10 @@ export type RunOptions = RunBaseOptions & {
     readonly metricsPath?: HttpRouter.PathInput | false;
     readonly statusPath?: HttpRouter.PathInput | false;
     readonly disableHttpLogger?: boolean;
+    /** Reports config values a route reads from a setup request. */
+    readonly suggestConfig?: (
+      values: Readonly<Record<string, string>>,
+    ) => Effect.Effect<void, ConnectorError>;
   };
 };
 
@@ -153,6 +157,10 @@ const makeWebhookServerLayer = (
     readonly metricsPath?: HttpRouter.PathInput | false;
     readonly statusPath?: HttpRouter.PathInput | false;
     readonly disableHttpLogger?: boolean;
+    /** Reports config values a route reads from a setup request. */
+    readonly suggestConfig?: (
+      values: Readonly<Record<string, string>>,
+    ) => Effect.Effect<void, ConnectorError>;
   },
 ): Layer.Layer<never, never, HttpServer.HttpServer> => {
   const healthPath: HttpRouter.PathInput = options.healthPath ?? "/health";
@@ -175,6 +183,7 @@ const makeWebhookServerLayer = (
           connectorName: connector.name,
           resourceNames: connector.resources.map((resource) => resource.name),
           webhooks,
+          suggestConfig: options.suggestConfig,
         }),
         HttpRouter.add("GET", healthPath, Effect.succeed(HttpServerResponse.text("ok"))),
         ...(metricsPath === false

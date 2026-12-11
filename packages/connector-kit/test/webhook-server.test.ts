@@ -1,6 +1,6 @@
 import { NodeHttpServer } from "@effect/platform-node";
 import { describe, expect, it } from "@effect/vitest";
-import { Deferred, Effect, Layer, Ref, Schema } from "effect";
+import { Deferred, Effect, Layer, Option, Ref, Schema } from "effect";
 import { HttpClient, HttpClientRequest, HttpRouter, HttpServerResponse } from "effect/http";
 
 import { Connector, Cursor, Fetch, Resource } from "../src/core";
@@ -93,6 +93,50 @@ describe("webhook server", () => {
 
         expect(response.status).toBe(400);
         expect(yield* Ref.get(ingestedRef)).toHaveLength(0);
+      }).pipe(
+        Effect.provide(Layer.mergeAll(StateStoreLayerMemory, layer, NodeHttpServer.layerTest)),
+      );
+    }).pipe(Effect.scoped),
+  );
+
+  it.effect("reports suggested config instead of handling the request", () =>
+    Effect.gen(function* () {
+      const route = Webhook.route({
+        path: "/webhooks/test",
+        ackMode: "after-enqueue",
+        schema: Schema.Struct({ verification_token: Schema.String }),
+        suggestConfig: (payload) => Option.some({ verificationToken: payload.verification_token }),
+        handler: () => Effect.die(new Error("Setup requests must not reach the handler")),
+      });
+      const connector = Connector.define({ name: "test", resources: [], webhooks: [route] });
+      const ingestedRef = yield* Ref.make<ReadonlyArray<IngestOptions>>([]);
+      const { layer } = yield* makeIngestorLayer(ingestedRef);
+      const suggested = yield* Ref.make<ReadonlyArray<Readonly<Record<string, string>>>>([]);
+
+      yield* Effect.gen(function* () {
+        yield* Effect.forkScoped(
+          run(connector, {
+            initialCutoff: "2026-01-01T00:00:00.000Z",
+            webhook: {
+              routes: [route],
+              suggestConfig: (values) =>
+                values.verificationToken === "unreachable"
+                  ? Effect.fail(new ConnectorError({ message: "Platform unreachable" }))
+                  : Ref.update(suggested, (all) => [...all, values]),
+            },
+          }),
+        );
+        const send = (token: string) =>
+          HttpClient.execute(
+            HttpClientRequest.post("/webhooks/test").pipe(
+              HttpClientRequest.bodyText(`{"verification_token":"${token}"}`, "application/json"),
+            ),
+          );
+
+        expect((yield* send("secret_synthetic")).status).toBe(200);
+        // The provider retries, so the customer still gets the value.
+        expect((yield* send("unreachable")).status).toBe(503);
+        expect(yield* Ref.get(suggested)).toEqual([{ verificationToken: "secret_synthetic" }]);
       }).pipe(
         Effect.provide(Layer.mergeAll(StateStoreLayerMemory, layer, NodeHttpServer.layerTest)),
       );
