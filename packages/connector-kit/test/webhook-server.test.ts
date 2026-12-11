@@ -93,6 +93,7 @@ describe("webhook server", () => {
 
         expect(response.status).toBe(400);
         expect(yield* Ref.get(ingestedRef)).toHaveLength(0);
+        expect((yield* client.execute(HttpClientRequest.head("/webhooks/test"))).status).toBe(200);
       }).pipe(
         Effect.provide(Layer.mergeAll(StateStoreLayerMemory, layer, NodeHttpServer.layerTest)),
       );
