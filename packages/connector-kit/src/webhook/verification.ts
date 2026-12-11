@@ -1,4 +1,4 @@
-import { ByteSize, Duration, Effect, Exit, Layer, Ref, Schema } from "effect";
+import { ByteSize, Duration, Effect, Exit, Layer, Option, Ref, Schema } from "effect";
 import { HttpRouter, HttpServerRequest, HttpServerResponse } from "effect/http";
 
 import type { WebhookRoute } from "../core/types";
@@ -8,6 +8,7 @@ export const verificationRouter = <E, R>(
   routes: ReadonlyArray<WebhookRoute>,
   notify: Effect.Effect<void, E, R>,
   rejected: Effect.Effect<void, E, R> = Effect.void,
+  setupToken: (token: string) => Effect.Effect<void, E, R> = () => Effect.void,
 ) =>
   Effect.gen(function* () {
     const reported = yield* Ref.make(false);
@@ -37,6 +38,12 @@ export const verificationRouter = <E, R>(
               new TextDecoder().decode(rawBody),
             ).pipe(Effect.result);
             if (payload._tag === "Failure") return HttpServerResponse.empty({ status: 400 });
+
+            const token = route.setupToken?.(payload.success) ?? Option.none();
+            if (Option.isSome(token)) {
+              const sent = yield* setupToken(token.value).pipe(Effect.result);
+              return HttpServerResponse.empty({ status: sent._tag === "Failure" ? 503 : 200 });
+            }
 
             const verified = yield* route
               .verify({ request, rawBody, payload: payload.success })

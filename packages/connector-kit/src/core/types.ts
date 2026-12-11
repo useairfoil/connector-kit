@@ -1,4 +1,4 @@
-import type { Duration, Effect, Schema } from "effect";
+import type { Duration, Effect, Option, Schema } from "effect";
 import type { HttpRouter, HttpServerRequest, HttpServerResponse } from "effect/http";
 
 import type { ConnectorError } from "../errors";
@@ -245,6 +245,12 @@ export type WebhookRoute<
   verify?(
     context: Pick<WebhookRouteContext<Resources, Payload>, "request" | "rawBody" | "payload">,
   ): Effect.Effect<boolean, ConnectorError>;
+  /**
+   * Reads a token that the provider sends once, unsigned, when the customer
+   * makes the webhook. The customer confirms it in the provider and the
+   * connector signs with it, so the webhook command reports it to the platform.
+   */
+  setupToken?(payload: Payload): Option.Option<string>;
   readonly schema: Schema.Decoder<Payload>;
   handler(
     context: WebhookRouteContext<Resources, Payload>,
