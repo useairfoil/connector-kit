@@ -4,6 +4,17 @@
 
 <!-- Start content -->
 
+## 0.6.0
+
+### Minor Changes
+
+- 35b33c9: Rename the `_deleted` delete marker column to `_af_deleted` because `_deleted` is a reserved Iceberg metadata column name. Existing tables with `_deleted` need to be dropped and created again.
+
+### Patch Changes
+
+- Updated dependencies [35b33c9]
+  - @useairfoil/connector-kit@0.14.0
+
 ## 0.5.6
 
 ### Patch Changes

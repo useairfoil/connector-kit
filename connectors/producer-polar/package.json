@@ -1,6 +1,6 @@
 {
   "name": "@useairfoil/producer-polar",
-  "version": "0.5.6",
+  "version": "0.6.0",
   "repository": "useairfoil/connector-kit",
   "files": [
     "dist",
