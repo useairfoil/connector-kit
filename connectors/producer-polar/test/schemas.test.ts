@@ -115,7 +115,7 @@ describe("producer-polar schemas", () => {
       const active = yield* decode(customer);
       const deleted = yield* decode({ ...customer, deleted_at: "2026-01-03T00:00:00Z" });
 
-      expect([active._deleted, deleted._deleted]).toEqual([false, true]);
+      expect([active._af_deleted, deleted._af_deleted]).toEqual([false, true]);
     }),
   );
 

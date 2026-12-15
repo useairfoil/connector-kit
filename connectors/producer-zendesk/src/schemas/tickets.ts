@@ -54,7 +54,7 @@ export const TicketSchema = Schema.Struct({
       description: "Time Zendesk last changed the ticket, system updates included.",
     }),
   ),
-  _deleted: deleted("ticket"),
+  _af_deleted: deleted("ticket"),
   created_at: Timestamp.pipe(Schema.annotateKey({ description: "Time the ticket was created." })),
   updated_at: Timestamp.pipe(
     Schema.annotateKey({ description: "Time someone last updated the ticket." }),
@@ -151,7 +151,7 @@ export const TicketSchema = Schema.Struct({
 export type Ticket = Schema.Schema.Type<typeof TicketSchema>;
 
 export const TicketObjectSchema = TicketSchema.mapFields((fields) => ({
-  ...Struct.omit(fields, ["version", "_deleted", "custom_fields", "metrics"]),
+  ...Struct.omit(fields, ["version", "_af_deleted", "custom_fields", "metrics"]),
   generated_timestamp: UnixSeconds,
   custom_fields: ticketCustomFields,
 }));

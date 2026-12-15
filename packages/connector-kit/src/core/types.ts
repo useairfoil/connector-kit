@@ -88,17 +88,17 @@ export type ResourceRequiredField<S extends ResourceSchema> = RequiredField<S>;
 /** The fields that identify a row, from `Iceberg.identifier`. */
 export type ResourceKey<S extends ResourceSchema> = S extends Identified<infer Key> ? Key : never;
 
-/** Deletes a row: its key, version, and `_deleted: true`. */
+/** Deletes a row: its key, version, and `_af_deleted: true`. */
 export type ResourceDelete<S extends ResourceSchema, Version extends ResourceField<S>> = Pick<
   ResourceRow<S>,
   Extract<ResourceKey<S> | Version, keyof ResourceRow<S>>
 > & {
-  readonly _deleted: true;
+  readonly _af_deleted: true;
 };
 
 /** A full row, or a delete. The engine replaces the whole row. */
 export type ResourceUpdate<S extends ResourceSchema, Version extends ResourceField<S>> =
-  | (ResourceRow<S> & { readonly _deleted?: boolean })
+  | (ResourceRow<S> & { readonly _af_deleted?: boolean })
   | ResourceDelete<S, Version>;
 
 export type FetchPageResult<Row extends object> = {

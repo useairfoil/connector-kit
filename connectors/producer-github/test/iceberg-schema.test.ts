@@ -195,7 +195,7 @@ describe("Iceberg schemas", () => {
             "body?: string",
             "created_at?: timestamptz",
             "html_url?: string",
-            "_deleted?: boolean",
+            "_af_deleted?: boolean",
           ],
           "issue_links": [
             "identifier: id",
@@ -249,7 +249,7 @@ describe("Iceberg schemas", () => {
             "created_at?: timestamptz",
             "closed_at?: timestamptz",
             "html_url?: string",
-            "_deleted?: boolean",
+            "_af_deleted?: boolean",
           ],
           "labels": [
             "identifier: id",
@@ -260,7 +260,7 @@ describe("Iceberg schemas", () => {
             "color?: string",
             "description?: string",
             "default?: boolean",
-            "_deleted?: boolean",
+            "_af_deleted?: boolean",
           ],
           "milestones": [
             "identifier: id",
@@ -274,7 +274,7 @@ describe("Iceberg schemas", () => {
             "created_at?: timestamptz",
             "due_on?: timestamptz",
             "closed_at?: timestamptz",
-            "_deleted?: boolean",
+            "_af_deleted?: boolean",
           ],
           "organization_projects": [
             "identifier: id",
@@ -368,7 +368,7 @@ describe("Iceberg schemas", () => {
             "subject_type?: string",
             "created_at?: timestamptz",
             "html_url?: string",
-            "_deleted?: boolean",
+            "_af_deleted?: boolean",
           ],
           "pull_request_reviews": [
             "identifier: id",
@@ -428,7 +428,7 @@ describe("Iceberg schemas", () => {
             "created_at?: timestamptz",
             "published_at?: timestamptz",
             "html_url?: string",
-            "_deleted?: boolean",
+            "_af_deleted?: boolean",
           ],
           "repositories": [
             "identifier: id",
@@ -449,7 +449,7 @@ describe("Iceberg schemas", () => {
             "topics?: list<string>",
             "html_url?: string",
             "created_at?: timestamptz",
-            "_deleted?: boolean",
+            "_af_deleted?: boolean",
           ],
           "tags": [
             "identifier: key",

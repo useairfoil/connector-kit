@@ -135,7 +135,7 @@ export const makeReader = <Row extends object>(
             created_at: item.createdAt,
             updated_at: item.updatedAt,
             properties: nonEmpty(item.properties),
-            _deleted: false,
+            _af_deleted: false,
             ...Object.fromEntries(
               associations.map(({ association, found }) => [
                 association.field,
@@ -166,7 +166,7 @@ export const makeReader = <Row extends object>(
           ),
         );
         const merged = items.flatMap((item) =>
-          mergedIds(item).map((id): DeleteRow => ({ id, version: fetchedAt, _deleted: true })),
+          mergedIds(item).map((id): DeleteRow => ({ id, version: fetchedAt, _af_deleted: true })),
         );
         return { rows, ids: itemIds, merged };
       });

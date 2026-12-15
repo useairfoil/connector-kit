@@ -87,10 +87,10 @@ One bad backfill or change row stops that resource until restart.
 Wings replaces the whole row, so `changes` and webhooks send full rows. When a
 webhook leaves fields out, read the record again.
 
-For a delete, send the key, version, and `_deleted: true`. Only do this when
-the table has `_deleted`. If the provider can restore records, every other row
-sends `_deleted: false`, so a restore comes back. If it can't, leave the field
-out.
+For a delete, send the key, version, and `_af_deleted: true`. Only do this when
+the table has `_af_deleted`. If the provider can restore records, every other
+row sends `_af_deleted: false`, so a restore comes back. If it can't, leave the
+field out.
 
 Try not to depend only on webhooks. If the provider has events or an
 updated-since API, use it in `changes` to recover missed webhooks.

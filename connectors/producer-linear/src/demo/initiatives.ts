@@ -33,7 +33,7 @@ export const initiativeTables = ({ now }: Demo.DemoContext, founded: Date) => {
   const initiativeRows: Array<Initiative> = initiatives.map((name, i) => ({
     id: initiativeId(i),
     ...stamp(founded, now),
-    _deleted: false,
+    _af_deleted: false,
     name,
     description: `${name} for this year`,
     content: null,
@@ -75,7 +75,7 @@ export const initiativeTables = ({ now }: Demo.DemoContext, founded: Date) => {
       return {
         id: uuid(21, i, k),
         ...stamp(posted, posted),
-        _deleted: false,
+        _af_deleted: false,
         initiative_id: initiativeId(i),
         user_id: userId(i),
         body: "Monthly check-in: projects are moving and the main risks are covered.",

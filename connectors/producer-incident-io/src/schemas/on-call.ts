@@ -290,7 +290,7 @@ export const EscalationPathObjectSchema = Schema.Struct({
 
 export const ScheduleSchema = Schema.Struct({
   ...common("Schedule"),
-  _deleted: Schema.optional(Schema.Boolean).pipe(
+  _af_deleted: Schema.optional(Schema.Boolean).pipe(
     Schema.annotateKey({ description: "Whether the schedule was deleted in incident.io." }),
   ),
   name: Schema.String.pipe(Schema.annotateKey({ description: "Schedule name." })),

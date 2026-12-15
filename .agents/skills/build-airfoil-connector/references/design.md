@@ -122,10 +122,10 @@ once. Skip the work for resources that aren't in `selected`.
 
 ## Deletes
 
-For a delete, send the key, version, and `_deleted: true`. The table needs the
-`_deleted` column. If the provider can restore records, every other row sends
-`_deleted: false`, so a restored record comes back when we read it again. If
-it can't, leave the field out.
+For a delete, send the key, version, and `_af_deleted: true`. The table needs
+the `_af_deleted` column. If the provider can restore records, every other row
+sends `_af_deleted: false`, so a restored record comes back when we read it
+again. If it can't, leave the field out.
 
 Check what delete means for the provider. An event can say deleted even when
 the row should stay in our table.
@@ -181,7 +181,7 @@ Add the Iceberg fields for each resource to the brief:
 [
   { "id": 1, "name": "id", "type": "string", "required": true },
   { "id": 2, "name": "version", "type": "timestamptz", "required": false },
-  { "id": 3, "name": "_deleted", "type": "boolean", "required": false }
+  { "id": 3, "name": "_af_deleted", "type": "boolean", "required": false }
 ]
 ```
 

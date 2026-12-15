@@ -106,7 +106,7 @@ describe.skipIf(!canRun)("HubSpot API (vcr)", () => {
           const changed = yield* changes.fetch({
             cursor: resource.name === "custom_objects" ? customObjectsCursor : crmCursor,
           });
-          const deletes = changed.rows.filter((row) => row._deleted === true).length;
+          const deletes = changed.rows.filter((row) => row._af_deleted === true).length;
 
           results[resource.name] = {
             backfillRows: rows,

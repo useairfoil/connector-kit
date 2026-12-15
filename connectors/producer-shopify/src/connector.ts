@@ -152,7 +152,7 @@ const build = Effect.gen(function* () {
             {
               id: payload.id,
               updatedAt: payload.version,
-              _deleted: true,
+              _af_deleted: true,
             },
           ]);
         }
@@ -173,7 +173,7 @@ const build = Effect.gen(function* () {
             return [refetched.value];
           }
           // A deleted product has no updatedAt, so use the webhook time.
-          return [{ id: product.admin_graphql_api_id, updatedAt: triggeredAt, _deleted: true }];
+          return [{ id: product.admin_graphql_api_id, updatedAt: triggeredAt, _af_deleted: true }];
         });
       },
     },
@@ -193,7 +193,7 @@ const build = Effect.gen(function* () {
           // No customer means it was deleted. Its delete webhook can be missed.
           const customer = _tag === "refresh" ? yield* api.fetchCustomerById(id) : Option.none();
           return Option.isNone(customer)
-            ? [{ id, updatedAt: version, _deleted: true }]
+            ? [{ id, updatedAt: version, _af_deleted: true }]
             : [customer.value];
         }),
     },
@@ -212,7 +212,7 @@ const build = Effect.gen(function* () {
       handler: ({ payload }) =>
         Effect.succeed(
           payload._tag === "delete"
-            ? [{ id: payload.id, updatedAt: payload.version, _deleted: true }]
+            ? [{ id: payload.id, updatedAt: payload.version, _af_deleted: true }]
             : [fromOrderWebhook(payload.payload)],
         ),
     },

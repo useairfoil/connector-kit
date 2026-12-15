@@ -296,7 +296,7 @@ describe("resources", () => {
             "nextPageCursor": "103",
             "rows": [
               {
-                "_deleted": false,
+                "_af_deleted": false,
                 "association_labels": [
                   {
                     "category": "HUBSPOT_DEFINED",
@@ -380,7 +380,7 @@ describe("resources", () => {
           ],
           "rows": [
             {
-              "_deleted": false,
+              "_af_deleted": false,
               "association_labels": [],
               "company_ids": [],
               "created_at": "2026-10-06T20:05:18.410Z",
@@ -395,12 +395,12 @@ describe("resources", () => {
               "version": "2026-10-07T12:00:00.000Z",
             },
             {
-              "_deleted": true,
+              "_af_deleted": true,
               "id": "201",
               "version": "2026-10-07T12:00:00.000Z",
             },
             {
-              "_deleted": true,
+              "_af_deleted": true,
               "id": "202",
               "version": "2026-10-07T12:00:00.000Z",
             },
@@ -450,7 +450,7 @@ describe("resources", () => {
           ],
           "rows": [
             {
-              "_deleted": true,
+              "_af_deleted": true,
               "id": "301",
               "version": "2026-10-07T12:00:00.000Z",
             },

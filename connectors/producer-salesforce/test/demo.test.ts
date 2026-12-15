@@ -176,7 +176,7 @@ describe("Salesforce demo", () => {
 
       expect(tables.get("opportunities")?.[0]).toMatchInlineSnapshot(`
         {
-          "_deleted": false,
+          "_af_deleted": false,
           "created_at": 2025-04-04T04:30:47.051Z,
           "fields": Map {
             "Id" => "006Dm0000000000AAQ",

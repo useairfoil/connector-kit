@@ -16,7 +16,7 @@ export const commentSpec = listSpec({
     edited_at: editedAt resolved_at: resolvedAt resolving_user_id: resolvingUser { id } url`,
   item: CommentObjectSchema,
   updatedAt: (comment) => comment.updated_at,
-  rows: rowsOf((comment) => ({ ...comment, version: comment.updated_at, _deleted: false })),
+  rows: rowsOf((comment) => ({ ...comment, version: comment.updated_at, _af_deleted: false })),
 });
 
 export const makeComments = (client: LinearClientService) =>

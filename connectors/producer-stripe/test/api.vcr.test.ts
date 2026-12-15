@@ -207,7 +207,7 @@ describe.skipIf(!canRun)("Stripe API (vcr)", () => {
               name,
               {
                 rows: rows?.length ?? 0,
-                deleted: rows?.filter((row) => row._deleted === true).length ?? 0,
+                deleted: rows?.filter((row) => row._af_deleted === true).length ?? 0,
               },
             ]),
         ),

@@ -201,7 +201,7 @@ export const InvoiceSchema = Schema.Struct({
   metadata: Metadata.pipe(
     Schema.annotateKey({ description: "Key-value pairs set on the invoice." }),
   ),
-  _deleted: deleted,
+  _af_deleted: deleted,
   test_clock: Schema.NullOr(Schema.String).pipe(
     Schema.annotateKey({ description: "Test clock the invoice belongs to. Sandbox only." }),
   ),
@@ -244,7 +244,7 @@ export const InvoiceSchema = Schema.Struct({
 export type Invoice = Schema.Schema.Type<typeof InvoiceSchema>;
 
 export const InvoiceObjectSchema = InvoiceSchema.mapFields((fields) => ({
-  ...Struct.omit(fields, ["version", "_deleted", "lines"]),
+  ...Struct.omit(fields, ["version", "_af_deleted", "lines"]),
   lines: Schema.Struct({ data: Schema.Array(InvoiceLineSchema), has_more: Schema.Boolean }),
 }));
 

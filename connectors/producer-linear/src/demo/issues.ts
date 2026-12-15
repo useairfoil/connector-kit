@@ -182,7 +182,7 @@ export const issueRows = (index: number, context: Demo.DemoContext): Rows => {
     return {
       id: uuid(31, index, c),
       ...stamp(posted, posted),
-      _deleted: false,
+      _af_deleted: false,
       body: faker.helpers.arrayElement([
         "I can reproduce this on staging.",
         "Picking this up now.",
@@ -226,7 +226,7 @@ export const issueRows = (index: number, context: Demo.DemoContext): Rows => {
     rows.attachments.push({
       id: uuid(33, index),
       ...stamp(started, completed ?? started),
-      _deleted: false,
+      _af_deleted: false,
       issue_id: id,
       creator_id: assignee === undefined ? null : userId(assignee),
       external_user_creator_id: null,
@@ -243,7 +243,7 @@ export const issueRows = (index: number, context: Demo.DemoContext): Rows => {
     rows.customer_needs.push({
       id: uuid(34, index),
       ...stamp(asked, asked),
-      _deleted: false,
+      _af_deleted: false,
       customer_id: customerId(faker.number.int({ max: customerCount - 1 })),
       issue_id: id,
       project_id: null,
@@ -281,7 +281,7 @@ export const issueRows = (index: number, context: Demo.DemoContext): Rows => {
   rows.issues.push({
     id,
     ...stamp(created, updated),
-    _deleted: false,
+    _af_deleted: false,
     identifier,
     number,
     title,

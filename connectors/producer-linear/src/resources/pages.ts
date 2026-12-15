@@ -327,7 +327,8 @@ export const webhookList = <Item, Row extends object>(
         { id: payload.data.id },
       );
       return yield* Option.match(found, {
-        onNone: () => Effect.succeed([{ id: payload.data.id, version, _deleted: true as const }]),
+        onNone: () =>
+          Effect.succeed([{ id: payload.data.id, version, _af_deleted: true as const }]),
         onSome: ({ item }) =>
           spec.rows([item]).pipe(Effect.map((rows) => rows.map((row) => ({ ...row, version })))),
       });

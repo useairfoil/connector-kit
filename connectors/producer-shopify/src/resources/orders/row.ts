@@ -290,7 +290,7 @@ export const OrderSchema = Schema.Struct({
   lineItems: Schema.Array(OrderLineItemSchema).pipe(
     Schema.annotateKey({ description: "Line items in the order." }),
   ),
-  _deleted: Schema.optional(Schema.Boolean).pipe(
+  _af_deleted: Schema.optional(Schema.Boolean).pipe(
     Schema.annotateKey({ description: "Whether the order was deleted." }),
   ),
 })

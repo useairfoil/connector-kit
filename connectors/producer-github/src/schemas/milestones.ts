@@ -20,13 +20,13 @@ export const MilestoneSchema = Schema.Struct({
   closed_at: Schema.NullOr(Timestamp).pipe(
     Schema.annotateKey({ description: "When the milestone was closed." }),
   ),
-  _deleted: deleted("milestone"),
+  _af_deleted: deleted("milestone"),
 })
   .annotate({ description: "Open and closed milestones defined in a repository." })
   .pipe(Iceberg.identifier("id"));
 
 export type Milestone = typeof MilestoneSchema.Type;
 export const MilestoneObjectSchema = MilestoneSchema.mapFields((fields) => ({
-  ...Struct.omit(fields, ["version", "repository_id", "_deleted"]),
+  ...Struct.omit(fields, ["version", "repository_id", "_af_deleted"]),
   updated_at: Timestamp,
 }));

@@ -145,7 +145,7 @@ describe("Linear demo", () => {
 
       expect(issues[0]).toMatchInlineSnapshot(`
         {
-          "_deleted": false,
+          "_af_deleted": false,
           "added_to_cycle_at": 2026-08-29T14:47:51.636Z,
           "added_to_project_at": null,
           "added_to_team_at": 2026-08-14T17:39:25.999Z,

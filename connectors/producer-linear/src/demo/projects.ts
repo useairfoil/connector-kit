@@ -45,7 +45,7 @@ export const projectTables = ({ faker, now }: Demo.DemoContext, founded: Date) =
     (name, l) => ({
       id: uuid(16, l),
       ...set,
-      _deleted: false,
+      _af_deleted: false,
       name,
       description: null,
       color: faker.color.rgb({ casing: "upper" }),
@@ -78,7 +78,7 @@ export const projectTables = ({ faker, now }: Demo.DemoContext, founded: Date) =
     projectRows.push({
       id: projectId(p),
       ...stamp(started, updated),
-      _deleted: false,
+      _af_deleted: false,
       name,
       description: `${name} for the ${teams[p % teams.length]?.name ?? "Engineering"} team`,
       content: `## Goal\n\nShip ${name.toLowerCase()} by ${dateOnly(target)}.`,
@@ -139,7 +139,7 @@ export const projectTables = ({ faker, now }: Demo.DemoContext, founded: Date) =
       updates.push({
         id: uuid(17, p, updates.length),
         ...stamp(posted, posted),
-        _deleted: false,
+        _af_deleted: false,
         project_id: projectId(p),
         user_id: userId(lead),
         body: faker.helpers.arrayElement([
@@ -157,7 +157,7 @@ export const projectTables = ({ faker, now }: Demo.DemoContext, founded: Date) =
     documents.push({
       id: uuid(18, p),
       ...stamp(started, started),
-      _deleted: false,
+      _af_deleted: false,
       title: `${name} spec`,
       content: `# ${name}\n\n## Problem\n\nCustomers asked for this.\n\n## Plan\n\nShip it in three milestones.`,
       url: `${workspace}/document/${slug}-spec-${p.toString(16).padStart(12, "0")}`,

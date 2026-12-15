@@ -30,7 +30,7 @@ const toRow = ({ updated_at, topics, ...rest }: RepositoryObject): Repository =>
   ...rest,
   version: updated_at,
   topics: topics ?? [],
-  _deleted: false,
+  _af_deleted: false,
 });
 
 export const makeRepositories = (client: GitHubClientService) =>

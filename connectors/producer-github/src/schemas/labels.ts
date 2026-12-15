@@ -12,12 +12,12 @@ export const LabelSchema = Schema.Struct({
   default: Schema.Boolean.pipe(
     Schema.annotateKey({ description: "Whether GitHub created the label." }),
   ),
-  _deleted: deleted("label"),
+  _af_deleted: deleted("label"),
 })
   .annotate({ description: "Labels defined in a repository, including labels unused by issues." })
   .pipe(Iceberg.identifier("id"));
 
 export type Label = typeof LabelSchema.Type;
 export const LabelObjectSchema = LabelSchema.mapFields(
-  Struct.omit(["version", "repository_id", "_deleted"]),
+  Struct.omit(["version", "repository_id", "_af_deleted"]),
 );

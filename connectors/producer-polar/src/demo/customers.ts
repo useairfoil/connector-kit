@@ -545,7 +545,7 @@ export const customerRows = (index: number, context: Demo.DemoContext): Rows => 
     modified_at: modified,
     type: team ? "team" : "individual",
     deleted_at: null,
-    _deleted: false,
+    _af_deleted: false,
     external_id: null,
     email,
     email_verified: true,

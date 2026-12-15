@@ -736,7 +736,7 @@ describe("resources", () => {
             "hasMore": false,
             "rows": [
               {
-                "_deleted": false,
+                "_af_deleted": false,
                 "archived": false,
                 "created_at": "2026-10-05T21:26:32.000Z",
                 "default_branch": "main",

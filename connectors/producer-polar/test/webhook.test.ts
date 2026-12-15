@@ -176,7 +176,7 @@ describe("producer-polar webhook", () => {
       expect(result.webhookIngests).toMatchObject([
         {
           resource: "customers",
-          batch: { rows: [{ id: "cus_1", email: "test@example.com", _deleted: true }] },
+          batch: { rows: [{ id: "cus_1", email: "test@example.com", _af_deleted: true }] },
         },
       ]);
     }).pipe(Effect.provide(connectorTestLayer), Effect.scoped),
@@ -280,7 +280,7 @@ describe("producer-polar webhook", () => {
             "resource": "discounts",
             "rows": [
               {
-                "_deleted": true,
+                "_af_deleted": true,
                 "id": "discount_1",
                 "version": 2026-02-01T00:00:00.000Z,
               },

@@ -20,11 +20,11 @@ const TestRowSchema = Schema.Struct({
 }).pipe(identifier("id"));
 
 type TestUpdate = ResourceUpdate<typeof TestRowSchema, "updatedAt">;
-const deleteRow: TestUpdate = { id: "p1", updatedAt: "t1", _deleted: true };
+const deleteRow: TestUpdate = { id: "p1", updatedAt: "t1", _af_deleted: true };
 // @ts-expect-error changes and webhooks send full rows
 const partialRow: TestUpdate = { id: "p1", updatedAt: "t1" };
 // @ts-expect-error a delete needs the key
-const deleteWithoutKey: TestUpdate = { updatedAt: "t1", _deleted: true };
+const deleteWithoutKey: TestUpdate = { updatedAt: "t1", _af_deleted: true };
 void [deleteRow, partialRow, deleteWithoutKey];
 
 const NullableSchema = Schema.Struct({

@@ -17,7 +17,7 @@ import {
 } from "./helpers";
 
 const now = Date.parse("2026-10-07T12:00:00.000Z");
-const shownKeys = new Set(["key", "id", "version", "_deleted", "company_ids", "object_type"]);
+const shownKeys = new Set(["key", "id", "version", "_af_deleted", "company_ids", "object_type"]);
 const host = "hooks.example.com";
 const url = `https://${host}${webhookPath}`;
 
@@ -239,27 +239,27 @@ describe("webhook", () => {
         {
           "rows": [
             {
-              "_deleted": false,
+              "_af_deleted": false,
               "company_ids": [],
               "id": "101",
               "resource": "contacts",
               "version": "2026-10-07T12:00:00.000Z",
             },
             {
-              "_deleted": true,
+              "_af_deleted": true,
               "id": "104",
               "resource": "contacts",
               "version": "2026-10-07T12:00:00.000Z",
             },
             {
-              "_deleted": false,
+              "_af_deleted": false,
               "company_ids": [],
               "id": "401",
               "resource": "notes",
               "version": "2026-10-07T12:00:00.000Z",
             },
             {
-              "_deleted": true,
+              "_af_deleted": true,
               "id": "402",
               "resource": "notes",
               "version": "2026-10-07T12:00:00.000Z",
@@ -282,7 +282,7 @@ describe("webhook", () => {
         {
           "rows": [
             {
-              "_deleted": false,
+              "_af_deleted": false,
               "company_ids": [],
               "id": "101",
               "resource": "contacts",
@@ -315,32 +315,32 @@ describe("webhook", () => {
         {
           "rows": [
             {
-              "_deleted": false,
+              "_af_deleted": false,
               "company_ids": [],
               "id": "103",
               "resource": "contacts",
               "version": "2026-10-07T12:00:00.000Z",
             },
             {
-              "_deleted": true,
+              "_af_deleted": true,
               "id": "201",
               "resource": "contacts",
               "version": "2026-10-07T12:00:00.000Z",
             },
             {
-              "_deleted": true,
+              "_af_deleted": true,
               "id": "202",
               "resource": "contacts",
               "version": "2026-10-07T12:00:00.000Z",
             },
             {
-              "_deleted": true,
+              "_af_deleted": true,
               "id": "202",
               "resource": "contacts",
               "version": "2026-10-07T12:00:00.000Z",
             },
             {
-              "_deleted": true,
+              "_af_deleted": true,
               "id": "201",
               "resource": "contacts",
               "version": "2026-10-07T12:00:00.000Z",
@@ -370,7 +370,7 @@ describe("webhook", () => {
         {
           "rows": [
             {
-              "_deleted": false,
+              "_af_deleted": false,
               "company_ids": [],
               "id": "601",
               "key": "2-269974093:601",

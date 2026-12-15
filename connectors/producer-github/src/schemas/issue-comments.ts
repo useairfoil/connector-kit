@@ -28,7 +28,7 @@ export const IssueCommentSchema = Schema.Struct({
   body: Text.pipe(Schema.annotateKey({ description: "Comment in Markdown. Empty when not set." })),
   created_at: Timestamp.pipe(Schema.annotateKey({ description: "Time the comment was written." })),
   html_url: Schema.String.pipe(Schema.annotateKey({ description: "Comment on GitHub." })),
-  _deleted: deleted("comment"),
+  _af_deleted: deleted("comment"),
 })
   .annotate({
     description:
@@ -39,7 +39,7 @@ export const IssueCommentSchema = Schema.Struct({
 export type IssueComment = Schema.Schema.Type<typeof IssueCommentSchema>;
 
 export const IssueCommentObjectSchema = IssueCommentSchema.mapFields((fields) => ({
-  ...Struct.omit(fields, ["version", "repository_id", "issue_number", "_deleted"]),
+  ...Struct.omit(fields, ["version", "repository_id", "issue_number", "_af_deleted"]),
   updated_at: Timestamp,
   // The list has no issue number, only this URL, which ends in it.
   issue_url: Schema.String.check(Schema.isPattern(/\/issues\/\d+$/)),

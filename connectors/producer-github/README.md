@@ -56,7 +56,7 @@ The connector pins REST API version `2026-03-10` with the
 ## Data
 
 - `issues` has no pull requests. `issue_comments` has comments on both.
-- Deleted repositories, issues, comments, and releases get `_deleted`. A
+- Deleted repositories, issues, comments, and releases get `_af_deleted`. A
   transferred issue is deleted under its old ID.
 - `commits` and `pull_request_commits` keep author and committer names, not
   emails.

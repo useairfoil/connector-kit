@@ -41,7 +41,7 @@ const initiativeSpec = listSpec({
   rows: rowsOf((initiative) => ({
     ...initiative,
     version: initiative.updated_at,
-    _deleted: false,
+    _af_deleted: false,
   })),
 });
 
@@ -65,7 +65,7 @@ const initiativeUpdateSpec = listSpec({
     edited_at: editedAt comment_count: commentCount`,
   item: InitiativeUpdateObjectSchema,
   updatedAt: (update) => update.updated_at,
-  rows: rowsOf((update) => ({ ...update, version: update.updated_at, _deleted: false })),
+  rows: rowsOf((update) => ({ ...update, version: update.updated_at, _af_deleted: false })),
 });
 
 export const makeInitiativeUpdates = (client: LinearClientService) =>

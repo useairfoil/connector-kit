@@ -31,7 +31,7 @@ const customerSpec = listSpec({
     approximate_need_count: approximateNeedCount url`,
   item: CustomerObjectSchema,
   updatedAt: (customer) => customer.updated_at,
-  rows: rowsOf((customer) => ({ ...customer, version: customer.updated_at, _deleted: false })),
+  rows: rowsOf((customer) => ({ ...customer, version: customer.updated_at, _af_deleted: false })),
 });
 
 export const makeCustomers = (client: LinearClientService) =>
@@ -55,7 +55,7 @@ const customerNeedSpec = listSpec({
     attachment_id: attachment { id } creator_id: creator { id } body priority url`,
   item: CustomerNeedObjectSchema,
   updatedAt: (need) => need.updated_at,
-  rows: rowsOf((need) => ({ ...need, version: need.updated_at, _deleted: false })),
+  rows: rowsOf((need) => ({ ...need, version: need.updated_at, _af_deleted: false })),
 });
 
 export const makeCustomerNeeds = (client: LinearClientService) =>

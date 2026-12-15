@@ -43,7 +43,7 @@ export type Versioned<Row> = Row & { readonly version: Date };
 export type DeleteRow = {
   readonly id: string;
   readonly version: Date;
-  readonly _deleted: true;
+  readonly _af_deleted: true;
 };
 
 const pageSize = 100;
@@ -155,7 +155,7 @@ export const rowsForEvents = <Item extends HasId, Row extends HasId>(
     const changedIds = Arr.difference(Arr.dedupe(changed), deletedIds);
 
     const now = yield* DateTime.nowAsDate;
-    const deleteRows = deletedIds.map((id): DeleteRow => ({ id, version: now, _deleted: true }));
+    const deleteRows = deletedIds.map((id): DeleteRow => ({ id, version: now, _af_deleted: true }));
 
     const fetchSchema = Schema.Union([DeletedObjectSchema, spec.objectSchema]);
     const fetched = yield* Effect.forEach(
@@ -169,7 +169,7 @@ export const rowsForEvents = <Item extends HasId, Row extends HasId>(
                 found,
                 ({ item, fetchedAt }): Effect.Effect<Versioned<Row> | DeleteRow, ConnectorError> =>
                   "deleted" in item
-                    ? Effect.succeed({ id: item.id, version: fetchedAt, _deleted: true })
+                    ? Effect.succeed({ id: item.id, version: fetchedAt, _af_deleted: true })
                     : spec.toRow(item).pipe(Effect.map((row) => withVersion(row, fetchedAt))),
               ),
             ),

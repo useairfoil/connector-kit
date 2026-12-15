@@ -22,7 +22,7 @@ const baseFields = (object: string) => ({
         "Every non-empty, non-sensitive property, as HubSpot returns it, by internal name.",
     }),
   ),
-  _deleted: deleted(object),
+  _af_deleted: deleted(object),
 });
 
 export const ProjectSchema = Schema.Struct(baseFields("project"))

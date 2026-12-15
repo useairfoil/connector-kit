@@ -128,7 +128,7 @@ export const CustomerSchema = Schema.Struct({
   updatedAt: Schema.Date.pipe(
     Schema.annotateKey({ description: "Time when the customer was last changed." }),
   ),
-  _deleted: Schema.optional(Schema.Boolean).pipe(
+  _af_deleted: Schema.optional(Schema.Boolean).pipe(
     Schema.annotateKey({ description: "Whether the customer was deleted." }),
   ),
 })

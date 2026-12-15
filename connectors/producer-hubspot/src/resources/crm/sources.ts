@@ -168,7 +168,7 @@ const nextStep = <Row extends object>(
           // finished just after the delete.
           deletes: items
             .filter((item) => item.archivedAt.getTime() >= since)
-            .map((item): DeleteRow => ({ id: item.id, version: fetchedAt, _deleted: true })),
+            .map((item): DeleteRow => ({ id: item.id, version: fetchedAt, _af_deleted: true })),
         })),
       ),
     );

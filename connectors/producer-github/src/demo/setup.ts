@@ -38,7 +38,7 @@ export const setupRows = ({ now }: Demo.DemoContext) => {
     html_url: urlOf(repo),
     created_at: new Date(created.getTime() + r * 30 * day),
     // Deleted repositories can be restored, so live rows say they aren't deleted.
-    _deleted: false,
+    _af_deleted: false,
   }));
 
   const labels = rows.flatMap((repo, r) =>

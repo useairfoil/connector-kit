@@ -44,7 +44,7 @@ describe("producer-template webhook", () => {
         },
       });
 
-      expect(deleted).toEqual([{ id: 1n, version: "2026-01-02T00:00:00Z", _deleted: true }]);
+      expect(deleted).toEqual([{ id: 1n, version: "2026-01-02T00:00:00Z", _af_deleted: true }]);
 
       yield* Effect.gen(function* () {
         yield* Effect.forkScoped(
@@ -73,7 +73,7 @@ describe("producer-template webhook", () => {
             id: 1n,
             userId: 1n,
             version: postWebhookPayload.timestamp,
-            _deleted: false,
+            _af_deleted: false,
           },
         ]);
       }).pipe(

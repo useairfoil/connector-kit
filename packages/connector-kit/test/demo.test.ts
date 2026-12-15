@@ -32,7 +32,7 @@ const Row = Schema.Struct({
     tags: Schema.Array(Schema.String),
     labels: Schema.ReadonlyMap(Schema.String, Schema.Int),
   }),
-  _deleted: Schema.optional(Schema.Boolean),
+  _af_deleted: Schema.optional(Schema.Boolean),
 }).pipe(Iceberg.identifier("id"));
 
 describe("demo rows", () => {
@@ -50,7 +50,7 @@ describe("demo rows", () => {
 
       const batch = yield* encode(decoded);
       expect(batch.numRows).toBe(200);
-      expect(rows.some((row) => "_deleted" in row)).toBe(false);
+      expect(rows.some((row) => "_af_deleted" in row)).toBe(false);
     }),
   );
 
@@ -59,7 +59,7 @@ describe("demo rows", () => {
       const fill = yield* compileRow(Row);
       const row = fill(contextOf(1), { id: "row_1", note: null, state: "closed" });
       expect([row.id, row.note, row.state]).toEqual(["row_1", null, "closed"]);
-      expect(["extra", "_deleted"].filter((name) => name in row)).toEqual([]);
+      expect(["extra", "_af_deleted"].filter((name) => name in row)).toEqual([]);
     }),
   );
 

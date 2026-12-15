@@ -21,7 +21,7 @@ import {
 
 export const makeInvoiceSpec = (
   client: StripeClientService,
-): StripeResourceSpec<InvoiceObject, Omit<Invoice, "version" | "_deleted">> => ({
+): StripeResourceSpec<InvoiceObject, Omit<Invoice, "version" | "_af_deleted">> => ({
   path: "invoices",
   objectSchema: InvoiceObjectSchema,
   toRow: ({ lines, ...invoice }) =>

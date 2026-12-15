@@ -23,7 +23,7 @@ const objectFields = {
       description: "Every non-null field the connector can read, by API name, as a string.",
     }),
   ),
-  _deleted: deleted,
+  _af_deleted: deleted,
 };
 
 export const objectSchema = (object: string) =>

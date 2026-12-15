@@ -14,7 +14,7 @@ import {
 
 export const InitiativeSchema = Schema.Struct({
   ...common("Initiative"),
-  _deleted: deleted("initiative"),
+  _af_deleted: deleted("initiative"),
   name: Schema.String.pipe(Schema.annotateKey({ description: "Initiative name." })),
   description: OptionalString.pipe(Schema.annotateKey({ description: "Short summary." })),
   content: OptionalString.pipe(
@@ -68,12 +68,12 @@ export const InitiativeSchema = Schema.Struct({
 export type Initiative = Schema.Schema.Type<typeof InitiativeSchema>;
 
 export const InitiativeObjectSchema = InitiativeSchema.mapFields((fields) =>
-  Struct.omit(fields, ["version", "_deleted"]),
+  Struct.omit(fields, ["version", "_af_deleted"]),
 );
 
 export const InitiativeUpdateSchema = Schema.Struct({
   ...common("Update"),
-  _deleted: deleted("update"),
+  _af_deleted: deleted("update"),
   initiative_id: Ref.pipe(Schema.annotateKey({ description: "Initiative." })),
   user_id: Ref.pipe(Schema.annotateKey({ description: "User who posted the update." })),
   body: Schema.String.pipe(Schema.annotateKey({ description: "Update text in markdown." })),
@@ -92,7 +92,7 @@ export const InitiativeUpdateSchema = Schema.Struct({
 export type InitiativeUpdate = Schema.Schema.Type<typeof InitiativeUpdateSchema>;
 
 export const InitiativeUpdateObjectSchema = InitiativeUpdateSchema.mapFields((fields) =>
-  Struct.omit(fields, ["version", "_deleted"]),
+  Struct.omit(fields, ["version", "_af_deleted"]),
 );
 
 export const InitiativeLabelSchema = Schema.Struct({

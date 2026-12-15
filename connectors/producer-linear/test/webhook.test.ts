@@ -80,7 +80,7 @@ const post = (
           ingested.flatMap((item) =>
             item.batch.rows.map((row) => ({ resource: item.resource, ...row })),
           ),
-          ["resource", "id", "version", "archived_at", "archived", "_deleted"],
+          ["resource", "id", "version", "archived_at", "archived", "_af_deleted"],
         ),
       };
     }).pipe(
@@ -146,7 +146,7 @@ describe("webhook", () => {
           "archived": {
             "rows": [
               {
-                "_deleted": false,
+                "_af_deleted": false,
                 "archived_at": "2026-10-16T11:59:00.000Z",
                 "id": "0ba5ba1b-fcc2-423c-ad89-fc7a0bf208a9",
                 "resource": "issues",
@@ -165,7 +165,7 @@ describe("webhook", () => {
           "deleted": {
             "rows": [
               {
-                "_deleted": true,
+                "_af_deleted": true,
                 "id": "comment-1",
                 "resource": "comments",
                 "version": "2026-10-16T12:00:00.000Z",
@@ -176,7 +176,7 @@ describe("webhook", () => {
           "deletedIssue": {
             "rows": [
               {
-                "_deleted": true,
+                "_af_deleted": true,
                 "id": "missing-issue",
                 "resource": "issues",
                 "version": "2026-10-16T12:00:00.000Z",
@@ -187,7 +187,7 @@ describe("webhook", () => {
           "restored": {
             "rows": [
               {
-                "_deleted": false,
+                "_af_deleted": false,
                 "archived_at": null,
                 "id": "0ba5ba1b-fcc2-423c-ad89-fc7a0bf208a9",
                 "resource": "issues",

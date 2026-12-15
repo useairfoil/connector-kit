@@ -6,7 +6,7 @@ import { Long, Timestamp, deleted, version } from "./shared";
 export const GroupMembershipSchema = Schema.Struct({
   id: Long.pipe(Schema.annotateKey({ description: "Membership ID." })),
   version: version("membership"),
-  _deleted: deleted("membership"),
+  _af_deleted: deleted("membership"),
   created_at: Timestamp.pipe(
     Schema.annotateKey({ description: "Time the agent was added to the group." }),
   ),
@@ -27,7 +27,7 @@ export type GroupMembership = Schema.Schema.Type<typeof GroupMembershipSchema>;
 export const OrganizationMembershipSchema = Schema.Struct({
   id: Long.pipe(Schema.annotateKey({ description: "Membership ID." })),
   version: version("membership"),
-  _deleted: deleted("membership"),
+  _af_deleted: deleted("membership"),
   created_at: Timestamp.pipe(
     Schema.annotateKey({ description: "Time the user was added to the organization." }),
   ),
@@ -51,7 +51,7 @@ export const OrganizationMembershipSchema = Schema.Struct({
 export type OrganizationMembership = Schema.Schema.Type<typeof OrganizationMembershipSchema>;
 
 const objectOf = <F extends Schema.Struct.Fields>(schema: Schema.Struct<F>) =>
-  schema.mapFields((fields) => Struct.omit(fields, ["version", "_deleted"]));
+  schema.mapFields((fields) => Struct.omit(fields, ["version", "_af_deleted"]));
 
 export const GroupMembershipObjectSchema = objectOf(GroupMembershipSchema);
 export const OrganizationMembershipObjectSchema = objectOf(OrganizationMembershipSchema);

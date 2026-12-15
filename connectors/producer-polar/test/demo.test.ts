@@ -126,7 +126,7 @@ describe("Polar demo", () => {
 
       expect(customers[0]).toMatchInlineSnapshot(`
         {
-          "_deleted": false,
+          "_af_deleted": false,
           "avatar_url": null,
           "billing_address": {
             "city": "Kobyville",

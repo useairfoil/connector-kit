@@ -138,7 +138,7 @@ describe("HubSpot demo", () => {
 
       expect(tables.get("deals")?.[0]).toMatchInlineSnapshot(`
         {
-          "_deleted": false,
+          "_af_deleted": false,
           "company_ids": [
             "10000000000",
           ],

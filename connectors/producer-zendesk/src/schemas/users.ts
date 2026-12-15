@@ -22,7 +22,7 @@ const IdentitySchema = Schema.Struct({
 export const UserSchema = Schema.Struct({
   id: Long.pipe(Schema.annotateKey({ description: "User ID." })),
   version: version("user"),
-  _deleted: deleted("user"),
+  _af_deleted: deleted("user"),
   created_at: Timestamp.pipe(Schema.annotateKey({ description: "Time the user was created." })),
   updated_at: Timestamp.pipe(
     Schema.annotateKey({ description: "Time the user was last updated." }),
@@ -75,7 +75,7 @@ export const UserSchema = Schema.Struct({
 export type User = Schema.Schema.Type<typeof UserSchema>;
 
 export const UserObjectSchema = UserSchema.mapFields((fields) => ({
-  ...Struct.omit(fields, ["version", "_deleted", "user_fields", "identities"]),
+  ...Struct.omit(fields, ["version", "_af_deleted", "user_fields", "identities"]),
   // `false` once the user is deleted.
   active: Schema.Boolean,
   user_fields: keyedCustomFields,

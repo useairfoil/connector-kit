@@ -97,7 +97,7 @@ const userSpec = listSpec({
     active admin owner guest app last_seen: lastSeen url`,
   item: UserObjectSchema,
   updatedAt: (user) => user.updated_at,
-  rows: rowsOf((user) => ({ ...user, version: user.updated_at, _deleted: false })),
+  rows: rowsOf((user) => ({ ...user, version: user.updated_at, _af_deleted: false })),
 });
 
 export const makeUsers = (client: LinearClientService) =>
@@ -133,7 +133,7 @@ const cycleSpec = listSpec({
     completed_at: completedAt auto_archived_at: autoArchivedAt progress`,
   item: CycleObjectSchema,
   updatedAt: (cycle) => cycle.updated_at,
-  rows: rowsOf((cycle) => ({ ...cycle, version: cycle.updated_at, _deleted: false })),
+  rows: rowsOf((cycle) => ({ ...cycle, version: cycle.updated_at, _af_deleted: false })),
 });
 
 export const makeCycles = (client: LinearClientService) =>

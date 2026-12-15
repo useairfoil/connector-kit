@@ -24,7 +24,7 @@ const fullReadInterval = Duration.hours(1);
 export type DeleteRow = {
   readonly id: string;
   readonly version: Date;
-  readonly _deleted: true;
+  readonly _af_deleted: true;
 };
 
 export const invalid = (message: string) => (cause: unknown) =>
@@ -226,7 +226,7 @@ const replicationChanges = (
       return {
         rows: ids
           .filter((id) => !live.has(id))
-          .map((id): DeleteRow => ({ id, version, _deleted: true })),
+          .map((id): DeleteRow => ({ id, version, _af_deleted: true })),
         cursor: yield* encode(
           WindowSchema.cases.idle.make({ start: earliest(window.latest, body.latestDateCovered) }),
         ),

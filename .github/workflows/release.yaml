@@ -69,12 +69,12 @@ jobs:
       fail-fast: false
       matrix:
         connector:
-          - producer-facebook-ads
           - producer-github
           - producer-google-analytics
           - producer-hubspot
           - producer-incident-io
           - producer-linear
+          - producer-meta-ads
           - producer-polar
           - producer-salesforce
           - producer-shopify

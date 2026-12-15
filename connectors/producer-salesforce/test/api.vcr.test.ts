@@ -165,7 +165,7 @@ describe.skipIf(!canRun)("Salesforce API (vcr)", () => {
             let cursor = resources.get(resource.name) ?? window;
             for (;;) {
               const result = yield* changes.fetch({ cursor });
-              const deleted = result.rows.filter((row) => row._deleted === true).length;
+              const deleted = result.rows.filter((row) => row._af_deleted === true).length;
               changed += result.rows.length - deleted;
               deletes += deleted;
               if (result.hasMore !== true) break;
@@ -241,7 +241,7 @@ describe.skipIf(!canRun)("Salesforce API (vcr)", () => {
         `);
         expect(firstRows.accounts).toMatchInlineSnapshot(`
           {
-            "_deleted": false,
+            "_af_deleted": false,
             "created_at": 2026-10-15T10:26:49.000Z,
             "fields": Map {
               "AnnualRevenue" => "2500000",

@@ -25,7 +25,7 @@ export const timestamps = {
 export type DeleteRow = {
   readonly id: bigint;
   readonly version: Date;
-  readonly _deleted: true;
+  readonly _af_deleted: true;
 };
 
 export const pageSize = "100";
@@ -478,7 +478,7 @@ export const changesRepoResource = <Item, Row extends object>(
 export const numberAtEnd = (url: string): bigint => BigInt(url.slice(url.lastIndexOf("/") + 1));
 
 export const deleteRow = (id: bigint): Effect.Effect<DeleteRow> =>
-  DateTime.nowAsDate.pipe(Effect.map((version): DeleteRow => ({ id, version, _deleted: true })));
+  DateTime.nowAsDate.pipe(Effect.map((version): DeleteRow => ({ id, version, _af_deleted: true })));
 
 export const decodeEvent = <A>(schema: Schema.Decoder<A>, payload: unknown) =>
   Schema.decodeUnknownEffect(schema)(payload).pipe(

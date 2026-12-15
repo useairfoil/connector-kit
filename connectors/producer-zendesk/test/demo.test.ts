@@ -107,7 +107,7 @@ describe("Zendesk demo", () => {
 
       expect(tables.get("tickets")?.[0]).toMatchInlineSnapshot(`
         {
-          "_deleted": false,
+          "_af_deleted": false,
           "assignee_id": 360000200000n,
           "brand_id": 360000000001n,
           "created_at": 2026-09-24T15:19:21.451Z,

@@ -81,7 +81,7 @@ describe.skipIf(!canRun)("Linear API (vcr)", () => {
             result._tag === "ok" ? [] : [name],
           ),
           results,
-          webhook: reread.flat().map((row) => ({ id: row.id, _deleted: row._deleted })),
+          webhook: reread.flat().map((row) => ({ id: row.id, _af_deleted: row._af_deleted })),
         }).toMatchInlineSnapshot(`
           {
             "failedChecks": [],
@@ -130,11 +130,11 @@ describe.skipIf(!canRun)("Linear API (vcr)", () => {
             },
             "webhook": [
               {
-                "_deleted": false,
+                "_af_deleted": false,
                 "id": "0ba5ba1b-fcc2-423c-ad89-fc7a0bf208a9",
               },
               {
-                "_deleted": true,
+                "_af_deleted": true,
                 "id": "00000000-0000-4000-8000-000000000000",
               },
             ],
