@@ -4,6 +4,17 @@
 
 <!-- Start content -->
 
+## 0.2.0
+
+### Minor Changes
+
+- 93e81bf: Rename `@useairfoil/producer-facebook-ads` to `@useairfoil/producer-meta-ads`, including the manifest name (`producer-meta-ads`), environment variables (`META_ADS_*`), and exported symbols.
+
+### Patch Changes
+
+- Updated dependencies [35b33c9]
+  - @useairfoil/connector-kit@0.14.0
+
 ## 0.1.8
 
 ### Patch Changes

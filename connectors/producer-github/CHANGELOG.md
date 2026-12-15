@@ -4,6 +4,18 @@
 
 <!-- Start content -->
 
+## 0.3.0
+
+### Minor Changes
+
+- 35b33c9: Rename the `_deleted` delete marker column to `_af_deleted` because `_deleted` is a reserved Iceberg metadata column name. Existing tables with `_deleted` need to be dropped and created again.
+
+### Patch Changes
+
+- 29c78bd: Accept pull requests whose fork owner was deleted, where GitHub sends `head.label` as null, and pull request files where GitHub sends `sha` as null. Before, these stopped the `pull_requests` and `pull_request_files` syncs. `head.label` and `base.label` are now optional in the `pull_requests` table, so an existing table needs to be dropped and created again.
+- Updated dependencies [35b33c9]
+  - @useairfoil/connector-kit@0.14.0
+
 ## 0.2.6
 
 ### Patch Changes

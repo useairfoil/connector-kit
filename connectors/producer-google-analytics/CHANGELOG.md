@@ -4,6 +4,13 @@
 
 <!-- Start content -->
 
+## 0.1.9
+
+### Patch Changes
+
+- Updated dependencies [35b33c9]
+  - @useairfoil/connector-kit@0.14.0
+
 ## 0.1.8
 
 ### Patch Changes
