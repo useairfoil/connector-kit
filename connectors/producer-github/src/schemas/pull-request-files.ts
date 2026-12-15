@@ -20,7 +20,9 @@ export const PullRequestFileSchema = Schema.Struct({
   previous_filename: Schema.optionalKey(Schema.String).pipe(
     Schema.annotateKey({ description: "Previous path when the file was renamed." }),
   ),
-  sha: Schema.String.pipe(Schema.annotateKey({ description: "Git blob SHA." })),
+  sha: Schema.NullOr(Schema.String).pipe(
+    Schema.annotateKey({ description: "Git blob SHA. GitHub can send null." }),
+  ),
   status: Schema.String.pipe(Schema.annotateKey({ description: "How this file changed." })),
   additions: Long.pipe(Schema.annotateKey({ description: "Lines added." })),
   deletions: Long.pipe(Schema.annotateKey({ description: "Lines removed." })),
