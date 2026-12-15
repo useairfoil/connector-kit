@@ -52,7 +52,7 @@ export const ReleaseSchema = Schema.Struct({
     Schema.annotateKey({ description: "Time the release was published." }),
   ),
   html_url: Schema.String.pipe(Schema.annotateKey({ description: "Release page on GitHub." })),
-  _deleted: deleted("release"),
+  _af_deleted: deleted("release"),
 })
   .annotate({
     description: "Releases in the installation's repositories, with their assets.",
@@ -62,7 +62,7 @@ export const ReleaseSchema = Schema.Struct({
 export type Release = Schema.Schema.Type<typeof ReleaseSchema>;
 
 export const ReleaseObjectSchema = ReleaseSchema.mapFields((fields) => ({
-  ...Struct.omit(fields, ["version", "repository_id", "_deleted"]),
+  ...Struct.omit(fields, ["version", "repository_id", "_af_deleted"]),
   // Not always set, according to the API schema.
   updated_at: Schema.optionalKey(Schema.NullOr(Timestamp)),
 }));

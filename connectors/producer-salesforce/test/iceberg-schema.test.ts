@@ -83,7 +83,7 @@ describe("Iceberg schemas", () => {
             "created_at?: timestamptz",
             "updated_at?: timestamptz",
             "fields?: map<string, string>",
-            "_deleted?: boolean",
+            "_af_deleted?: boolean",
           ],
           "custom_objects": [
             "identifier: id",
@@ -92,7 +92,7 @@ describe("Iceberg schemas", () => {
             "created_at?: timestamptz",
             "updated_at?: timestamptz",
             "fields?: map<string, string>",
-            "_deleted?: boolean",
+            "_af_deleted?: boolean",
             "object?: string",
           ],
           "differing": [],

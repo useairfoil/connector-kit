@@ -455,7 +455,7 @@ const build = Effect.gen(function* () {
       handler: ({ payload }) =>
         Effect.succeed([
           payload.type === "discount.deleted"
-            ? { id: payload.data.id, version: payload.timestamp, _deleted: true }
+            ? { id: payload.data.id, version: payload.timestamp, _af_deleted: true }
             : withEventVersion(payload.data, payload.timestamp),
         ]),
     },

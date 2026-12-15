@@ -59,7 +59,7 @@ export const setupRows = (context: Demo.DemoContext) => {
     return {
       id: customerId(c),
       ...stamp(founded, now),
-      _deleted: false,
+      _af_deleted: false,
       name,
       domains: [domain],
       external_ids: [],

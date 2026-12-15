@@ -160,7 +160,7 @@ describe("object tables", () => {
             "nextPageCursor": "001B",
             "rows": [
               {
-                "_deleted": false,
+                "_af_deleted": false,
                 "created_at": "2026-10-14T10:00:00.000Z",
                 "fields": {
                   "AnnualRevenue": "1000000",
@@ -257,7 +257,7 @@ describe("object tables", () => {
             "cursor": "{"_tag":"idle","start":"2026-10-15T03:14:00.000Z"}",
             "rows": [
               {
-                "_deleted": true,
+                "_af_deleted": true,
                 "id": "001D",
                 "version": "2026-10-15T12:00:30.000Z",
               },
@@ -477,7 +477,7 @@ describe("custom_objects", () => {
             "hasMore": false,
             "rows": [
               {
-                "_deleted": false,
+                "_af_deleted": false,
                 "created_at": null,
                 "fields": {
                   "Id": "a001",

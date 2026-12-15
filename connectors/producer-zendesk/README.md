@@ -34,11 +34,11 @@ The token uses the permissions of the admin who made the client.
   maps field IDs to values, and `ticket_fields` names them.
 - `ticket_comments` includes internal notes (`public` is false). It has the
   text, not attachment files.
-- Deleted tickets, users, and organizations get `_deleted`. Restored tickets
+- Deleted tickets, users, and organizations get `_af_deleted`. Restored tickets
   come back.
 - Groups, brands, ticket fields, forms, and statuses keep deleted items, so
   older tickets still have their names. So do the other lists, articles, and
-  Talk lines. Removed group and organization memberships get `_deleted`.
+  Talk lines. Removed group and organization memberships get `_af_deleted`.
 - `ticket_field_history` has one row per changed field. Custom fields use
   their ID.
 - `satisfaction_ratings` holds legacy CSAT ratings. A new score is a new row.

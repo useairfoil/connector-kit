@@ -25,7 +25,7 @@ export const PostSchema = Schema.Struct({
     Schema.annotateKey({ description: "Time used to order post changes." }),
   ),
   // Rows say `false`, so a restored post comes back. Deletes send `true`.
-  _deleted: Schema.Boolean.pipe(
+  _af_deleted: Schema.Boolean.pipe(
     Schema.withDecodingDefaultKey(Effect.succeed(false)),
     Schema.annotateKey({ description: "Whether the post was deleted." }),
   ),

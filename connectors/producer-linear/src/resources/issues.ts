@@ -47,7 +47,7 @@ const issueSpec = listSpec({
   fields: issueFields,
   item: IssueObjectSchema,
   updatedAt: (issue) => issue.updated_at,
-  rows: rowsOf((issue) => ({ ...issue, version: issue.updated_at, _deleted: false })),
+  rows: rowsOf((issue) => ({ ...issue, version: issue.updated_at, _af_deleted: false })),
 });
 
 export const makeIssues = (client: LinearClientService) =>
@@ -94,7 +94,7 @@ const attachmentSpec = listSpec({
   rows: rowsOf((attachment) => ({
     ...attachment,
     version: attachment.updated_at,
-    _deleted: false,
+    _af_deleted: false,
   })),
 });
 
@@ -118,7 +118,7 @@ const issueLabelSpec = listSpec({
     creator_id: creator { id } retired_at: retiredAt`,
   item: IssueLabelObjectSchema,
   updatedAt: (label) => label.updated_at,
-  rows: rowsOf((label) => ({ ...label, version: label.updated_at, _deleted: false })),
+  rows: rowsOf((label) => ({ ...label, version: label.updated_at, _af_deleted: false })),
 });
 
 export const makeIssueLabels = (client: LinearClientService) =>

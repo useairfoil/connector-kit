@@ -30,7 +30,7 @@
 - Webhooks read the record again, the payload is not used. A delete is sent
   only when the record can't be read anymore, so a late delete can't hide a
   restore.
-- Rows send `_deleted: false`, so a restored record comes back.
+- Rows send `_af_deleted: false`, so a restored record comes back.
 - Always write the whole `properties` map.
 
 ## Not synced

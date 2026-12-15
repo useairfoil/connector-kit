@@ -80,7 +80,7 @@ const projectSpec = (client: LinearClientService) =>
             ...project,
             ...ids,
             version: project.updated_at,
-            _deleted: false,
+            _af_deleted: false,
           })),
         ),
       ),
@@ -129,7 +129,7 @@ const projectUpdateSpec = listSpec({
     comment_count: commentCount`,
   item: ProjectUpdateObjectSchema,
   updatedAt: (update) => update.updated_at,
-  rows: rowsOf((update) => ({ ...update, version: update.updated_at, _deleted: false })),
+  rows: rowsOf((update) => ({ ...update, version: update.updated_at, _af_deleted: false })),
 });
 
 export const makeProjectUpdates = (client: LinearClientService) =>
@@ -168,7 +168,7 @@ const projectLabelSpec = listSpec({
     creator_id: creator { id } retired_at: retiredAt`,
   item: ProjectLabelObjectSchema,
   updatedAt: (label) => label.updated_at,
-  rows: rowsOf((label) => ({ ...label, version: label.updated_at, _deleted: false })),
+  rows: rowsOf((label) => ({ ...label, version: label.updated_at, _af_deleted: false })),
 });
 
 export const makeProjectLabels = (client: LinearClientService) =>

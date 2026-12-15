@@ -113,7 +113,7 @@ export type TicketAudit = Schema.Schema.Type<typeof TicketAuditSchema>;
 export const TicketMetricEventSchema = Schema.Struct({
   id: Long.pipe(Schema.annotateKey({ description: "Event ID." })),
   version: Schema.Date.pipe(Schema.annotateKey({ description: "Time of the event." })),
-  _deleted: deleted("ticket"),
+  _af_deleted: deleted("ticket"),
   ticket_id: Schema.NullOr(Long).pipe(
     Schema.annotateKey({ description: "Ticket the event is on." }),
   ),

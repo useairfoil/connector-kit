@@ -37,7 +37,7 @@ describe("template demo", () => {
       expect(posts.every((post) => post.userId >= 1n && post.userId <= 10n)).toBe(true);
       expect(posts[0]).toMatchInlineSnapshot(`
         {
-          "_deleted": false,
+          "_af_deleted": false,
           "body": "usitas paulatim suggero.
         volubilis tristis benevolentia.
         auctus cognomen esse custodia.

@@ -27,7 +27,7 @@ uses a webhook for archives, deletes, and restores.
 ## Data
 
 - Archived and trashed items stay as rows, with `archived_at` and `trashed`.
-  Deleted items get `_deleted` on the tables Linear has webhooks for: issues,
+  Deleted items get `_af_deleted` on the tables Linear has webhooks for: issues,
   comments, attachments, issue labels, users, cycles, projects, project
   updates, project labels, initiatives, initiative updates, documents,
   customers, and customer needs.

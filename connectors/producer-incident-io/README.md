@@ -84,7 +84,7 @@ One key reads one organization, so run one connector per organization.
 - Follow-ups and actions marked deleted keep `status = deleted`. If incident.io
   drops them from its lists instead, the delete isn't seen.
 - Archived catalog entries keep `archived_at`. Deleted schedules get
-  `_deleted`.
+  `_af_deleted`.
 - `schedule_shifts` has shifts that ended in the last 7 days, with overrides
   applied, keyed by the shift's fingerprint. It keeps older shifts it read
   before.

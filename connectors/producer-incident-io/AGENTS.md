@@ -35,7 +35,7 @@
 - Workflow runs filter only by `created_at` and can finish days later, so they
   are read in full hourly.
 - Slack fields can be missing, on Teams or while the channel is being made.
-- Only `schedules` has `_deleted`, from `schedule.deleted_v1`. No incident
+- Only `schedules` has `_af_deleted`, from `schedule.deleted_v1`. No incident
   deletes.
 
 ## Not synced

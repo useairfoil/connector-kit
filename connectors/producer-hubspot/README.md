@@ -98,7 +98,7 @@ The connector uses the `2026-09` API paths, such as
 - `properties` names the keys in `properties` and the values of dropdowns.
   Pipeline stages are in `pipelines`.
 - `users` has user properties. `owners` maps users to the owner IDs on records.
-- A deleted record gets `_deleted`. So do records merged into another one.
+- A deleted record gets `_af_deleted`. So do records merged into another one.
 - Owners, pipelines, and property definitions stay with `archived = true` when
   removed. Removed teams and lists stay as they were.
 - CRM record tables, custom objects included, hold customer data such as

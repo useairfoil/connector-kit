@@ -89,7 +89,7 @@ const post = (
           ingested.flatMap((item) =>
             item.batch.rows.map((row) => ({ resource: item.resource, ...row })),
           ),
-          ["resource", "id", "_deleted"],
+          ["resource", "id", "_af_deleted"],
         ),
       };
     }).pipe(
@@ -292,7 +292,7 @@ describe("webhook", () => {
           "deletedSchedule": {
             "rows": [
               {
-                "_deleted": true,
+                "_af_deleted": true,
                 "id": "01G0J1EXE7AXZ2C93K61WBPYEH",
                 "resource": "schedules",
               },

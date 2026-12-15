@@ -219,17 +219,17 @@ describe("resources", () => {
         first: { hasMore: first.hasMore, next: first.nextPageCursor },
         second: { hasMore: second.hasMore, next: second.nextPageCursor },
         row: plain(second.rows[0]),
-        deleted: pick(second.rows, ["id", "_deleted"]),
+        deleted: pick(second.rows, ["id", "_af_deleted"]),
         requests: yield* requests,
       }).toMatchInlineSnapshot(`
         {
           "deleted": [
             {
-              "_deleted": false,
+              "_af_deleted": false,
               "id": "2n",
             },
             {
-              "_deleted": true,
+              "_af_deleted": true,
               "id": "3n",
             },
           ],
@@ -242,7 +242,7 @@ describe("resources", () => {
             "/incremental/tickets/cursor include=metric_sets&cursor=1",
           ],
           "row": {
-            "_deleted": false,
+            "_af_deleted": false,
             "assignee_id": "39771704393373n",
             "brand_id": "39771695429277n",
             "created_at": "2026-10-08T21:25:21.000Z",
@@ -417,7 +417,7 @@ describe("resources", () => {
             "version": "2026-10-08T21:25:19.000Z",
           },
           {
-            "_deleted": true,
+            "_af_deleted": true,
             "created_at": "2026-10-08T21:25:19.000Z",
             "custom_role_id": null,
             "default_group_id": null,
@@ -477,7 +477,7 @@ describe("resources", () => {
         })),
         changes: {
           cursor: changed.cursor,
-          rows: pick(changed.rows, ["id", "name", "_deleted"]),
+          rows: pick(changed.rows, ["id", "name", "_af_deleted"]),
         },
         requests: yield* requests,
       }).toMatchInlineSnapshot(`
@@ -496,7 +496,7 @@ describe("resources", () => {
             "cursor": "1791496260",
             "rows": [
               {
-                "_deleted": true,
+                "_af_deleted": true,
                 "id": "2n",
                 "name": "2_deleted_Globex Test Co",
               },
@@ -710,11 +710,11 @@ describe("resources", () => {
       const { rows } = yield* changes.fetch({ cursor: "1791494700" });
 
       expect(
-        pick(rows, ["id", "_deleted", "type", "ticket_id", "sla_policy_id", "status_calendar"]),
+        pick(rows, ["id", "_af_deleted", "type", "ticket_id", "sla_policy_id", "status_calendar"]),
       ).toMatchInlineSnapshot(`
         [
           {
-            "_deleted": false,
+            "_af_deleted": false,
             "id": "1n",
             "sla_policy_id": "39771709039517n",
             "status_calendar": null,
@@ -722,7 +722,7 @@ describe("resources", () => {
             "type": "apply_sla",
           },
           {
-            "_deleted": false,
+            "_af_deleted": false,
             "id": "2n",
             "sla_policy_id": null,
             "status_calendar": "4n",
@@ -730,7 +730,7 @@ describe("resources", () => {
             "type": "update_status",
           },
           {
-            "_deleted": true,
+            "_af_deleted": true,
             "id": "3n",
             "sla_policy_id": null,
             "status_calendar": null,
@@ -755,9 +755,9 @@ describe("resources", () => {
       const second = yield* changes.fetch({ cursor: first.cursor });
 
       expect({
-        first: pick(first.rows, ["id", "_deleted"]),
+        first: pick(first.rows, ["id", "_af_deleted"]),
         cursor: first.cursor,
-        second: pick(second.rows, ["id", "version", "_deleted"]),
+        second: pick(second.rows, ["id", "version", "_af_deleted"]),
       }).toMatchInlineSnapshot(`
         {
           "cursor": "{"ids":["1","2"]}",
@@ -775,7 +775,7 @@ describe("resources", () => {
               "version": "2026-10-08T21:13:25.000Z",
             },
             {
-              "_deleted": true,
+              "_af_deleted": true,
               "id": "2n",
               "version": "2026-10-08T22:00:00.000Z",
             },

@@ -37,13 +37,13 @@ export const CouponSchema = Schema.Struct({
   valid: Schema.Boolean.pipe(
     Schema.annotateKey({ description: "Whether the coupon can still be applied." }),
   ),
-  _deleted: deleted,
+  _af_deleted: deleted,
 })
   .annotate({ description: "Discount definitions." })
   .pipe(Iceberg.identifier("id"));
 
 export type Coupon = Schema.Schema.Type<typeof CouponSchema>;
 
-export const CouponObjectSchema = CouponSchema.mapFields(Struct.omit(["version", "_deleted"]));
+export const CouponObjectSchema = CouponSchema.mapFields(Struct.omit(["version", "_af_deleted"]));
 
 export type CouponObject = Schema.Schema.Type<typeof CouponObjectSchema>;

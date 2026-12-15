@@ -59,7 +59,7 @@ describe("producer-template Iceberg schemas", () => {
           },
           {
             "doc": "Whether the post was deleted.",
-            "name": "_deleted",
+            "name": "_af_deleted",
             "required": false,
             "type": "boolean",
           },

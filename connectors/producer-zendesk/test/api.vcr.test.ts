@@ -110,7 +110,7 @@ describe.skipIf(!canRun)("Zendesk API (vcr)", () => {
             pageCursor = String(page.nextPageCursor);
           }
           const changed = yield* changes.fetch({ cursor: cutoff });
-          const deletes = changed.rows.filter((row) => row._deleted === true).length;
+          const deletes = changed.rows.filter((row) => row._af_deleted === true).length;
 
           results[resource.name] = {
             backfillRows: rows,

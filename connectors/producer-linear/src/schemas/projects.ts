@@ -15,7 +15,7 @@ import {
 
 export const ProjectSchema = Schema.Struct({
   ...common("Project"),
-  _deleted: deleted("project"),
+  _af_deleted: deleted("project"),
   name: Schema.String.pipe(Schema.annotateKey({ description: "Project name." })),
   description: Schema.String.pipe(Schema.annotateKey({ description: "Short summary." })),
   content: OptionalString.pipe(
@@ -79,7 +79,7 @@ export const ProjectSchema = Schema.Struct({
 export type Project = Schema.Schema.Type<typeof ProjectSchema>;
 
 export const ProjectObjectSchema = ProjectSchema.mapFields((fields) =>
-  Struct.omit(fields, ["version", "_deleted"]),
+  Struct.omit(fields, ["version", "_af_deleted"]),
 );
 
 export const ProjectMilestoneSchema = Schema.Struct({
@@ -109,7 +109,7 @@ export const ProjectMilestoneObjectSchema = ProjectMilestoneSchema.mapFields((fi
 
 export const ProjectUpdateSchema = Schema.Struct({
   ...common("Update"),
-  _deleted: deleted("update"),
+  _af_deleted: deleted("update"),
   project_id: Ref.pipe(Schema.annotateKey({ description: "Project." })),
   user_id: Ref.pipe(Schema.annotateKey({ description: "User who posted the update." })),
   body: Schema.String.pipe(Schema.annotateKey({ description: "Update text in markdown." })),
@@ -128,7 +128,7 @@ export const ProjectUpdateSchema = Schema.Struct({
 export type ProjectUpdate = Schema.Schema.Type<typeof ProjectUpdateSchema>;
 
 export const ProjectUpdateObjectSchema = ProjectUpdateSchema.mapFields((fields) =>
-  Struct.omit(fields, ["version", "_deleted"]),
+  Struct.omit(fields, ["version", "_af_deleted"]),
 );
 
 export const ProjectStatusSchema = Schema.Struct({
@@ -154,7 +154,7 @@ export const ProjectStatusObjectSchema = ProjectStatusSchema.mapFields((fields) 
 
 export const ProjectLabelSchema = Schema.Struct({
   ...common("Label"),
-  _deleted: deleted("label"),
+  _af_deleted: deleted("label"),
   name: Schema.String.pipe(Schema.annotateKey({ description: "Label name." })),
   description: OptionalString.pipe(Schema.annotateKey({ description: "Label description." })),
   color: Schema.String.pipe(Schema.annotateKey({ description: "Label color, as hex." })),
@@ -173,7 +173,7 @@ export const ProjectLabelSchema = Schema.Struct({
 export type ProjectLabel = Schema.Schema.Type<typeof ProjectLabelSchema>;
 
 export const ProjectLabelObjectSchema = ProjectLabelSchema.mapFields((fields) =>
-  Struct.omit(fields, ["version", "_deleted"]),
+  Struct.omit(fields, ["version", "_af_deleted"]),
 );
 
 export const ProjectRelationSchema = Schema.Struct({

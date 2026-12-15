@@ -55,7 +55,7 @@ export const IssueSchema = Schema.Struct({
     Schema.annotateKey({ description: "Time the issue was closed. Null while it is open." }),
   ),
   html_url: Schema.String.pipe(Schema.annotateKey({ description: "Issue page on GitHub." })),
-  _deleted: deleted("issue"),
+  _af_deleted: deleted("issue"),
 })
   .annotate({
     description: "Issues in the installation's repositories. Pull requests are not included.",
@@ -65,7 +65,7 @@ export const IssueSchema = Schema.Struct({
 export type Issue = Schema.Schema.Type<typeof IssueSchema>;
 
 export const IssueObjectSchema = IssueSchema.mapFields((fields) => ({
-  ...Struct.omit(fields, ["version", "repository_id", "labels", "assignees", "_deleted"]),
+  ...Struct.omit(fields, ["version", "repository_id", "labels", "assignees", "_af_deleted"]),
   updated_at: Timestamp,
   labels: optionalList(label),
   assignees: optionalList(user),

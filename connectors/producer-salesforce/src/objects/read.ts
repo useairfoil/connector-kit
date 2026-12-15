@@ -40,7 +40,7 @@ const toRow = (record: SalesforceRecord, fetchedAt: Date) =>
         created_at: times.CreatedDate ?? null,
         updated_at: times.SystemModstamp ?? null,
         fields: toFields(record),
-        _deleted: false,
+        _af_deleted: false,
       }),
     ),
   );

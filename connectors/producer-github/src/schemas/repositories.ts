@@ -43,7 +43,7 @@ export const RepositorySchema = Schema.Struct({
   created_at: Timestamp.pipe(
     Schema.annotateKey({ description: "Time the repository was created." }),
   ),
-  _deleted: deleted("repository"),
+  _af_deleted: deleted("repository"),
 })
   .annotate({
     description: "Repositories the GitHub App installation can read.",
@@ -53,7 +53,7 @@ export const RepositorySchema = Schema.Struct({
 export type Repository = Schema.Schema.Type<typeof RepositorySchema>;
 
 export const RepositoryObjectSchema = RepositorySchema.mapFields((fields) => ({
-  ...Struct.omit(fields, ["version", "topics", "_deleted"]),
+  ...Struct.omit(fields, ["version", "topics", "_af_deleted"]),
   updated_at: Timestamp,
   topics: optionalList(Schema.String),
 }));

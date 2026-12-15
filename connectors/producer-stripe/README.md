@@ -61,7 +61,7 @@ The connector pins Stripe API version `2026-09-30.endive` with the
 - Rows are fetched from the API, never taken from event payloads. The row
   version is the time the response arrived.
 - Deleted customers, products, prices, and draft invoices are marked with
-  `_deleted`. A canceled subscription stays as a row with
+  `_af_deleted`. A canceled subscription stays as a row with
   `status = canceled`.
 - Customers, invoices, and charges hold customer data: names, emails, phone
   numbers, addresses, and card last4, expiry, and fingerprint. Treat these

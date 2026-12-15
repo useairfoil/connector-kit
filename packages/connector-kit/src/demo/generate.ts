@@ -28,7 +28,7 @@ const unsupported = (path: string, what: string): never => {
 /**
  * Compiles a row schema into a filler for demo rows. It reads the same
  * representation as `compileTable`, so values fit the Iceberg types. It fills
- * only required fields the row lacks, so optional ones such as `_deleted` stay
+ * only required fields the row lacks, so optional ones such as `_af_deleted` stay
  * out.
  */
 export const compileRow = (schema: Schema.Top): Effect.Effect<RowFiller, ConnectorError> =>

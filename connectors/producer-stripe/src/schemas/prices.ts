@@ -63,7 +63,7 @@ export const PriceSchema = Schema.Struct({
     }),
   ).pipe(Schema.annotateKey({ description: "Billing period of recurring prices." })),
   metadata: Metadata.pipe(Schema.annotateKey({ description: "Key-value pairs set on the price." })),
-  _deleted: deleted,
+  _af_deleted: deleted,
   tiers: Schema.optional(
     Schema.Array(
       Schema.Struct({
@@ -93,6 +93,6 @@ export const PriceSchema = Schema.Struct({
 
 export type Price = Schema.Schema.Type<typeof PriceSchema>;
 
-export const PriceObjectSchema = PriceSchema.mapFields(Struct.omit(["version", "_deleted"]));
+export const PriceObjectSchema = PriceSchema.mapFields(Struct.omit(["version", "_af_deleted"]));
 
 export type PriceObject = Schema.Schema.Type<typeof PriceObjectSchema>;

@@ -20,14 +20,14 @@ const TicketPageSchema = Schema.Struct({
   end_of_stream: Schema.Boolean,
 });
 
-// Zendesk can restore a deleted ticket, so other rows send `_deleted: false`.
+// Zendesk can restore a deleted ticket, so other rows send `_af_deleted: false`.
 const toRow = (
   { generated_timestamp, ...rest }: TicketObject,
   metrics: MetricSet | undefined,
 ): Ticket => ({
   ...rest,
   version: generated_timestamp,
-  _deleted: rest.status === "deleted",
+  _af_deleted: rest.status === "deleted",
   metrics: metrics === undefined ? null : Struct.omit(metrics, ["ticket_id"]),
 });
 

@@ -100,7 +100,7 @@ const TicketMetricEventPageSchema = Schema.Struct({
 });
 
 // `deleted` is set on the events of a deleted ticket. Tickets can be restored,
-// so other rows send `_deleted: false`.
+// so other rows send `_af_deleted: false`.
 const toMetricEvent = ({
   deleted,
   sla,
@@ -109,7 +109,7 @@ const toMetricEvent = ({
 }: TicketMetricEventObject): TicketMetricEvent => ({
   ...event,
   version: event.time,
-  _deleted: deleted,
+  _af_deleted: deleted,
   sla_policy_id: sla?.policy.id ?? null,
   sla_target_in_seconds: sla?.target_in_seconds ?? null,
   sla_business_hours: sla?.business_hours ?? null,

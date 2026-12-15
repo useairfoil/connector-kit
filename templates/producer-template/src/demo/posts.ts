@@ -11,7 +11,7 @@ export const postRows = (index: number, { faker, now }: Demo.DemoContext): Rows 
       title: faker.lorem.sentence({ min: 3, max: 8 }).slice(0, -1).toLowerCase(),
       body: faker.lorem.sentences(4, "\n").toLowerCase(),
       version: now.toISOString(),
-      _deleted: false,
+      _af_deleted: false,
     },
   ],
 });

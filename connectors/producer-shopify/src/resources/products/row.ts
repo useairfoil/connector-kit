@@ -101,7 +101,7 @@ export const ProductSchema = Schema.Struct({
   variants: Schema.Array(ProductVariantSchema).pipe(
     Schema.annotateKey({ description: "Variants of the product." }),
   ),
-  _deleted: Schema.optional(Schema.Boolean).pipe(
+  _af_deleted: Schema.optional(Schema.Boolean).pipe(
     Schema.annotateKey({ description: "Whether the product was deleted." }),
   ),
 })

@@ -62,7 +62,7 @@ export const PullRequestReviewCommentSchema = Schema.Struct({
   ),
   created_at: Timestamp.pipe(Schema.annotateKey({ description: "Time the comment was written." })),
   html_url: Schema.String.pipe(Schema.annotateKey({ description: "Comment on GitHub." })),
-  _deleted: deleted("review comment"),
+  _af_deleted: deleted("review comment"),
 })
   .annotate({
     description: "Review comments on pull request diffs.",
@@ -73,7 +73,7 @@ export type PullRequestReviewComment = Schema.Schema.Type<typeof PullRequestRevi
 
 export const PullRequestReviewCommentObjectSchema = PullRequestReviewCommentSchema.mapFields(
   (fields) => ({
-    ...Struct.omit(fields, ["version", "repository_id", "pull_request_number", "_deleted"]),
+    ...Struct.omit(fields, ["version", "repository_id", "pull_request_number", "_af_deleted"]),
     updated_at: Timestamp,
     // The list has no pull request number, only this URL, which ends in it.
     pull_request_url: Schema.String.check(Schema.isPattern(/\/pulls\/\d+$/)),

@@ -78,7 +78,7 @@ export const teamTables = ({ faker, now }: Demo.DemoContext, founded: Date) => {
     return {
       id: userId(u),
       ...stamp(joined, joined),
-      _deleted: false,
+      _af_deleted: false,
       name: person.name,
       display_name: person.first.toLowerCase(),
       email: faker.internet
@@ -125,7 +125,7 @@ export const teamTables = ({ faker, now }: Demo.DemoContext, founded: Date) => {
   const labelRows: Array<IssueLabel> = issueLabels.map((label, l) => ({
     id: labelId(l),
     ...set,
-    _deleted: false,
+    _af_deleted: false,
     name: label.name,
     description: null,
     color: label.color,
@@ -146,7 +146,7 @@ export const teamTables = ({ faker, now }: Demo.DemoContext, founded: Date) => {
           return {
             id: cycleId(t, n),
             ...stamp(starts, done ? ends : now),
-            _deleted: false,
+            _af_deleted: false,
             number: n + 1,
             name: null,
             description: null,

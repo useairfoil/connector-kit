@@ -53,7 +53,7 @@ Provider code stays in its connector. Shared runtime code goes in Connector Kit.
   doesn't migrate schemas.
 - Changes and webhooks send full rows. If a webhook leaves fields out, read
   the record again.
-- With `_deleted`: send `true` for deletes. If the provider can restore
+- With `_af_deleted`: send `true` for deletes. If the provider can restore
   records, send `false` on other rows. Otherwise leave it out.
 - If the provider has no reliable update time, the version is the read time.
 - Decode provider enums as strings, so a new value doesn't break the table.

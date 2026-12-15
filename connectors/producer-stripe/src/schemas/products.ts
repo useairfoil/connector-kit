@@ -43,7 +43,7 @@ export const ProductSchema = Schema.Struct({
   metadata: Metadata.pipe(
     Schema.annotateKey({ description: "Key-value pairs set on the product." }),
   ),
-  _deleted: deleted,
+  _af_deleted: deleted,
 })
   .annotate({
     description: "Products in a Stripe account, including archived ones.",
@@ -52,6 +52,6 @@ export const ProductSchema = Schema.Struct({
 
 export type Product = Schema.Schema.Type<typeof ProductSchema>;
 
-export const ProductObjectSchema = ProductSchema.mapFields(Struct.omit(["version", "_deleted"]));
+export const ProductObjectSchema = ProductSchema.mapFields(Struct.omit(["version", "_af_deleted"]));
 
 export type ProductObject = Schema.Schema.Type<typeof ProductObjectSchema>;

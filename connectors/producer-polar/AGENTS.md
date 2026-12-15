@@ -21,8 +21,8 @@
 ## Versions and deletes
 
 - Backfill uses `modified_at ?? created_at`. Webhooks use event time.
-- Customers get `_deleted` from `deleted_at`, also on `customer.deleted`.
-- `discount.deleted` sends `_deleted: true`. Other discount rows leave it out,
+- Customers get `_af_deleted` from `deleted_at`, also on `customer.deleted`.
+- `discount.deleted` sends `_af_deleted: true`. Other discount rows leave it out,
   a deleted discount can't come back.
 
 ## VCR

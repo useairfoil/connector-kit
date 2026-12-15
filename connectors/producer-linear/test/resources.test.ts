@@ -69,7 +69,7 @@ describe("resources", () => {
       const second = yield* backfill.fetch({ cutoff, pageCursor: String(first.nextPageCursor) });
 
       expect({
-        rows: pick(first.rows, ["id", "state_id", "label_ids", "version", "_deleted"]),
+        rows: pick(first.rows, ["id", "state_id", "label_ids", "version", "_af_deleted"]),
         first: { hasMore: first.hasMore, nextPageCursor: first.nextPageCursor },
         second: { rows: second.rows.length, hasMore: second.hasMore },
         requests: yield* requests,
@@ -85,7 +85,7 @@ describe("resources", () => {
           ],
           "rows": [
             {
-              "_deleted": false,
+              "_af_deleted": false,
               "id": "0ba5ba1b-fcc2-423c-ad89-fc7a0bf208a9",
               "label_ids": [
                 "5dd8040c-c281-4c3e-90f6-595e4b7924ef",

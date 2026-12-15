@@ -92,9 +92,9 @@ must include all fields. If the webhook events don't include all fields, the
 implementation must fetch the resource before pushing it into the engine.
 
 The Airfoil Storage Engine implements soft deletions. To delete a row, push only
-the key, version column (if any), `_deleted = true` and any other required column.
+the key, version column (if any), `_af_deleted = true` and any other required column.
 If the target service supports restoring records, the connector must send
-`_deleted = false` with every row.
+`_af_deleted = false` with every row.
 
 ### Running
 

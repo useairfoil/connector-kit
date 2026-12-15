@@ -15,7 +15,7 @@ const documentSpec = listSpec({
     hidden_at: hiddenAt trashed`,
   item: DocumentObjectSchema,
   updatedAt: (document) => document.updated_at,
-  rows: rowsOf((document) => ({ ...document, version: document.updated_at, _deleted: false })),
+  rows: rowsOf((document) => ({ ...document, version: document.updated_at, _af_deleted: false })),
 });
 
 export const makeDocuments = (client: LinearClientService) =>

@@ -56,7 +56,7 @@ export const CustomerSchema = Schema.Struct({
   metadata: Metadata.pipe(
     Schema.annotateKey({ description: "Key-value pairs set on the customer." }),
   ),
-  _deleted: deleted,
+  _af_deleted: deleted,
   test_clock: Schema.NullOr(Schema.String).pipe(
     Schema.annotateKey({ description: "Test clock the customer belongs to. Sandbox only." }),
   ),
@@ -71,6 +71,8 @@ export const CustomerSchema = Schema.Struct({
 
 export type Customer = Schema.Schema.Type<typeof CustomerSchema>;
 
-export const CustomerObjectSchema = CustomerSchema.mapFields(Struct.omit(["version", "_deleted"]));
+export const CustomerObjectSchema = CustomerSchema.mapFields(
+  Struct.omit(["version", "_af_deleted"]),
+);
 
 export type CustomerObject = Schema.Schema.Type<typeof CustomerObjectSchema>;

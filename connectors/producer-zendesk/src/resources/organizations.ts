@@ -18,11 +18,11 @@ const OrganizationPageSchema = Schema.Struct({
 });
 
 // Zendesk can't restore a deleted organization, so other rows leave
-// `_deleted` out.
+// `_af_deleted` out.
 const toRow = ({ deleted_at, ...rest }: OrganizationObject): Organization => ({
   ...rest,
   version: rest.updated_at,
-  ...(deleted_at === null ? {} : { _deleted: true }),
+  ...(deleted_at === null ? {} : { _af_deleted: true }),
 });
 
 export const makeOrganizations = (client: ZendeskClientService) =>

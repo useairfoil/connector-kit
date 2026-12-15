@@ -686,7 +686,7 @@ describe("Iceberg schemas", () => {
             "version?: timestamptz",
             "created_at?: timestamptz",
             "updated_at?: timestamptz",
-            "_deleted?: boolean",
+            "_af_deleted?: boolean",
             "name?: string",
             "timezone?: string",
             "team_ids?: list<string>",

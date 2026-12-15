@@ -5,7 +5,7 @@ import { OptionalRef, OptionalString, OptionalTimestamp, common, deleted } from 
 
 export const DocumentSchema = Schema.Struct({
   ...common("Document"),
-  _deleted: deleted("document"),
+  _af_deleted: deleted("document"),
   title: Schema.String.pipe(Schema.annotateKey({ description: "Title." })),
   content: OptionalString.pipe(Schema.annotateKey({ description: "Content in markdown." })),
   url: Schema.String.pipe(Schema.annotateKey({ description: "Document URL." })),
@@ -36,5 +36,5 @@ export const DocumentSchema = Schema.Struct({
 export type Document = Schema.Schema.Type<typeof DocumentSchema>;
 
 export const DocumentObjectSchema = DocumentSchema.mapFields((fields) =>
-  Struct.omit(fields, ["version", "_deleted"]),
+  Struct.omit(fields, ["version", "_af_deleted"]),
 );

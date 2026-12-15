@@ -5,7 +5,7 @@ import { OptionalRef, OptionalString, OptionalTimestamp, common, deleted } from 
 
 export const CommentSchema = Schema.Struct({
   ...common("Comment"),
-  _deleted: deleted("comment"),
+  _af_deleted: deleted("comment"),
   body: Schema.String.pipe(Schema.annotateKey({ description: "Comment text in markdown." })),
   user_id: OptionalRef.pipe(Schema.annotateKey({ description: "User who wrote the comment." })),
   external_user_id: OptionalRef.pipe(
@@ -48,5 +48,5 @@ export const CommentSchema = Schema.Struct({
 export type Comment = Schema.Schema.Type<typeof CommentSchema>;
 
 export const CommentObjectSchema = CommentSchema.mapFields((fields) =>
-  Struct.omit(fields, ["version", "_deleted"]),
+  Struct.omit(fields, ["version", "_af_deleted"]),
 );

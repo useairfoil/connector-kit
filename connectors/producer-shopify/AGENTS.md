@@ -27,7 +27,7 @@
 
 - Use Shopify timestamps for versions where there is one.
 - Refunds: `processedAt` in backfill, webhook time otherwise.
-- Product, customer and order deletes send `_deleted: true`, versioned by
+- Product, customer and order deletes send `_af_deleted: true`, versioned by
   `X-Shopify-Triggered-At`. Shopify deletes are permanent, so other rows leave
-  `_deleted` out. An update sent with a delete can have a later time, it must
+  `_af_deleted` out. An update sent with a delete can have a later time, it must
   not undo the delete.

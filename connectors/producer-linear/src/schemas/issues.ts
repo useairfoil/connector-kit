@@ -14,7 +14,7 @@ import {
 
 export const IssueSchema = Schema.Struct({
   ...common("Issue"),
-  _deleted: deleted("issue"),
+  _af_deleted: deleted("issue"),
   identifier: Schema.String.pipe(
     Schema.annotateKey({ description: "Readable ID, such as ENG-123." }),
   ),
@@ -119,7 +119,7 @@ export const IssueSchema = Schema.Struct({
 export type Issue = Schema.Schema.Type<typeof IssueSchema>;
 
 export const IssueObjectSchema = IssueSchema.mapFields((fields) =>
-  Struct.omit(fields, ["version", "_deleted"]),
+  Struct.omit(fields, ["version", "_af_deleted"]),
 );
 
 export const IssueHistorySchema = Schema.Struct({
@@ -248,7 +248,7 @@ export const IssueRelationObjectSchema = IssueRelationSchema.mapFields((fields) 
 
 export const AttachmentSchema = Schema.Struct({
   ...common("Attachment"),
-  _deleted: deleted("attachment"),
+  _af_deleted: deleted("attachment"),
   issue_id: Ref.pipe(Schema.annotateKey({ description: "Issue the attachment is on." })),
   creator_id: OptionalRef.pipe(Schema.annotateKey({ description: "User who added it." })),
   external_user_creator_id: OptionalRef.pipe(
@@ -269,12 +269,12 @@ export const AttachmentSchema = Schema.Struct({
 export type Attachment = Schema.Schema.Type<typeof AttachmentSchema>;
 
 export const AttachmentObjectSchema = AttachmentSchema.mapFields((fields) =>
-  Struct.omit(fields, ["version", "_deleted"]),
+  Struct.omit(fields, ["version", "_af_deleted"]),
 );
 
 export const IssueLabelSchema = Schema.Struct({
   ...common("Label"),
-  _deleted: deleted("label"),
+  _af_deleted: deleted("label"),
   name: Schema.String.pipe(Schema.annotateKey({ description: "Label name." })),
   description: OptionalString.pipe(Schema.annotateKey({ description: "Label description." })),
   color: Schema.String.pipe(Schema.annotateKey({ description: "Label color, as hex." })),
@@ -296,5 +296,5 @@ export const IssueLabelSchema = Schema.Struct({
 export type IssueLabel = Schema.Schema.Type<typeof IssueLabelSchema>;
 
 export const IssueLabelObjectSchema = IssueLabelSchema.mapFields((fields) =>
-  Struct.omit(fields, ["version", "_deleted"]),
+  Struct.omit(fields, ["version", "_af_deleted"]),
 );

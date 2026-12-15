@@ -42,7 +42,7 @@ export const crmWebhook = <Row extends object>(reader: CrmReader<Row>, spec: Crm
       const read = yield* reader.read(events.map((event) => event.id));
       const deletes = Arr.dedupe(
         events.filter((event) => event.deleted && !read.ids.has(event.id)).map((event) => event.id),
-      ).map((id): DeleteRow => ({ id, version: now, _deleted: true }));
+      ).map((id): DeleteRow => ({ id, version: now, _af_deleted: true }));
       return [...read.rows, ...read.merged, ...deletes];
     }),
 });

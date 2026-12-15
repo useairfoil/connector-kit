@@ -97,7 +97,7 @@ export const record = (
   version: now,
   created_at: created,
   updated_at: updated,
-  _deleted: false,
+  _af_deleted: false,
   properties: new Map(
     Object.entries({
       hs_object_id: id,

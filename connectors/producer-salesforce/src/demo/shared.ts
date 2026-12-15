@@ -37,7 +37,7 @@ export const sobject = (
   version: now,
   created_at: created,
   updated_at: updated,
-  _deleted: false,
+  _af_deleted: false,
   fields: new Map(
     Object.entries({
       Id: id,

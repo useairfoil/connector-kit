@@ -15,7 +15,7 @@ Keep these patterns:
 - API tests use VCR.
 - `src/tables.ts` lists the row schemas by resource name, for `create-table`.
 - `src/demo/` has the demo. Its tables match the resources.
-- Changes and webhooks send full rows. Tables with `_deleted` send `true` for
+- Changes and webhooks send full rows. Tables with `_af_deleted` send `true` for
   deletes. If the provider can restore records, other rows send `false`.
 - The image runs as non-root and does not copy `.env` files.
 

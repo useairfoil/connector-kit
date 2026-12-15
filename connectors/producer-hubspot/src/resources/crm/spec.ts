@@ -32,5 +32,5 @@ export type CrmSpec<Row extends object> = {
 export type DeleteRow = {
   readonly id: string;
   readonly version: Date;
-  readonly _deleted: true;
+  readonly _af_deleted: true;
 };

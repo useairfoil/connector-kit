@@ -445,7 +445,7 @@ describe("producer-shopify webhook", () => {
     expectProductWebhookRefetch(truncatedProductWebhookPayload, Option.none(), {
       id: canonicalProduct.id,
       updatedAt: new Date(refetchTriggeredAt),
-      _deleted: true,
+      _af_deleted: true,
     }),
   );
 
@@ -466,7 +466,7 @@ describe("producer-shopify webhook", () => {
         {
           id: "gid://shopify/Product/9169918886100",
           updatedAt: new Date(triggeredAt),
-          _deleted: true,
+          _af_deleted: true,
         },
       ]);
     }),
@@ -574,7 +574,7 @@ describe("producer-shopify webhook", () => {
       expect(
         rowsOf("customers").map((row) => ({
           ...Object.fromEntries(
-            Object.entries(row).filter(([key]) => ["id", "updatedAt", "_deleted"].includes(key)),
+            Object.entries(row).filter(([key]) => ["id", "updatedAt", "_af_deleted"].includes(key)),
           ),
           keys: Object.keys(row).length,
         })),
@@ -601,13 +601,13 @@ describe("producer-shopify webhook", () => {
             "updatedAt": 2026-09-27T21:49:06.000Z,
           },
           {
-            "_deleted": true,
+            "_af_deleted": true,
             "id": "gid://shopify/Customer/404",
             "keys": 3,
             "updatedAt": 2026-09-28T00:02:00.000Z,
           },
           {
-            "_deleted": true,
+            "_af_deleted": true,
             "id": "gid://shopify/Customer/405",
             "keys": 3,
             "updatedAt": 2026-09-28T00:00:00.000Z,

@@ -657,7 +657,7 @@ describe("resources", () => {
             "fetched": [],
             "rows": [
               {
-                "_deleted": true,
+                "_af_deleted": true,
                 "id": "in_2",
                 "version": 2026-10-03T12:00:00.000Z,
               },
@@ -667,7 +667,7 @@ describe("resources", () => {
             "fetched": [],
             "rows": [
               {
-                "_deleted": true,
+                "_af_deleted": true,
                 "id": "price_1",
                 "version": 2026-10-03T12:00:00.000Z,
               },
@@ -677,7 +677,7 @@ describe("resources", () => {
             "fetched": [],
             "rows": [
               {
-                "_deleted": true,
+                "_af_deleted": true,
                 "id": "prod_1",
                 "version": 2026-10-03T12:00:00.000Z,
               },

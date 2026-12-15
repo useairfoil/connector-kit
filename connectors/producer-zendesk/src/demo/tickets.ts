@@ -247,7 +247,7 @@ export const ticketRows = (customer: CustomerGroup, n: number): Date => {
     rows.ticket_metric_events.push({
       id: 42_000_000_000n + ticketId * 20n + BigInt(m),
       version: time,
-      _deleted: false,
+      _af_deleted: false,
       ticket_id: ticketId,
       metric: name,
       instance_id: 1n,
@@ -353,7 +353,7 @@ export const ticketRows = (customer: CustomerGroup, n: number): Date => {
   rows.tickets.push({
     id: ticketId,
     version: updated,
-    _deleted: false,
+    _af_deleted: false,
     created_at: created,
     updated_at: updated,
     subject,

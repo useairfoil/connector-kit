@@ -241,7 +241,7 @@ describe("customers", () => {
           ],
           "rows": [
             {
-              "_deleted": true,
+              "_af_deleted": true,
               "id": "cus_1",
               "version": 2026-10-03T12:00:00.000Z,
             },
@@ -292,7 +292,7 @@ describe("customers", () => {
       expect(result.rows).toMatchInlineSnapshot(`
         [
           {
-            "_deleted": true,
+            "_af_deleted": true,
             "id": "cus_3",
             "version": 2026-10-03T12:00:00.000Z,
           },

@@ -6,7 +6,7 @@ import { Long, Timestamp, deleted, keyedCustomFields, version } from "./shared";
 export const OrganizationSchema = Schema.Struct({
   id: Long.pipe(Schema.annotateKey({ description: "Organization ID." })),
   version: version("organization"),
-  _deleted: deleted("organization"),
+  _af_deleted: deleted("organization"),
   created_at: Timestamp.pipe(
     Schema.annotateKey({ description: "Time the organization was created." }),
   ),
@@ -38,7 +38,7 @@ export const OrganizationSchema = Schema.Struct({
 export type Organization = Schema.Schema.Type<typeof OrganizationSchema>;
 
 export const OrganizationObjectSchema = OrganizationSchema.mapFields((fields) => ({
-  ...Struct.omit(fields, ["version", "_deleted", "organization_fields"]),
+  ...Struct.omit(fields, ["version", "_af_deleted", "organization_fields"]),
   deleted_at: Schema.NullOr(Timestamp),
   organization_fields: keyedCustomFields,
 }));

@@ -5,7 +5,7 @@ import { Long, OptionalRef, OptionalString, Ref, common, deleted } from "./share
 
 export const CustomerSchema = Schema.Struct({
   ...common("Customer"),
-  _deleted: deleted("customer"),
+  _af_deleted: deleted("customer"),
   name: Schema.String.pipe(Schema.annotateKey({ description: "Customer name." })),
   domains: Schema.Array(Schema.String).pipe(
     Schema.annotateKey({ description: "Email domains of the customer." }),
@@ -30,12 +30,12 @@ export const CustomerSchema = Schema.Struct({
 export type Customer = Schema.Schema.Type<typeof CustomerSchema>;
 
 export const CustomerObjectSchema = CustomerSchema.mapFields((fields) =>
-  Struct.omit(fields, ["version", "_deleted"]),
+  Struct.omit(fields, ["version", "_af_deleted"]),
 );
 
 export const CustomerNeedSchema = Schema.Struct({
   ...common("Request"),
-  _deleted: deleted("request"),
+  _af_deleted: deleted("request"),
   customer_id: OptionalRef.pipe(Schema.annotateKey({ description: "Customer." })),
   issue_id: OptionalRef.pipe(
     Schema.annotateKey({ description: "Issue the request is linked to." }),
@@ -63,7 +63,7 @@ export const CustomerNeedSchema = Schema.Struct({
 export type CustomerNeed = Schema.Schema.Type<typeof CustomerNeedSchema>;
 
 export const CustomerNeedObjectSchema = CustomerNeedSchema.mapFields((fields) =>
-  Struct.omit(fields, ["version", "_deleted"]),
+  Struct.omit(fields, ["version", "_af_deleted"]),
 );
 
 const levelFields = (object: string) => ({

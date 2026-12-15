@@ -64,7 +64,7 @@ The connector uses REST API `v68.0` (Winter '27).
   null on objects without them, such as history objects.
 - `custom_objects` holds every custom object. `object` says which, such as
   `Invoice__c`.
-- A deleted or merged-away record gets `_deleted`. A restored record comes
+- A deleted or merged-away record gets `_af_deleted`. A restored record comes
   back.
 - Contacts, leads, users, individuals, contact points, cases, emails, chat and
   messaging transcripts, feed items, notes, tasks, and events hold names,

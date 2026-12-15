@@ -14,7 +14,7 @@ import { hourly, listAll } from "./pages";
 /** IDs seen by the last read. The first read has none. */
 const SeenSchema = Schema.fromJsonString(Schema.Struct({ ids: Schema.Array(Schema.String) }));
 
-type DeleteRow = { readonly id: bigint; readonly version: Date; readonly _deleted: true };
+type DeleteRow = { readonly id: bigint; readonly version: Date; readonly _af_deleted: true };
 
 /**
  * Zendesk drops a membership from its list once it's removed. So each read
@@ -42,7 +42,7 @@ const membershipSources = <Row extends { readonly id: bigint; readonly version: 
         const current = new Set(ids);
         const removed = seen
           .filter((id) => !current.has(id))
-          .map((id): DeleteRow => ({ id: BigInt(id), version: now, _deleted: true }));
+          .map((id): DeleteRow => ({ id: BigInt(id), version: now, _af_deleted: true }));
         return {
           rows: [...rows, ...removed],
           cursor: yield* Schema.encodeEffect(SeenSchema)({ ids }).pipe(

@@ -50,14 +50,14 @@ export const CustomerSchema = CustomerInputSchema.pipe(
       version: Schema.Date.pipe(
         Schema.annotateKey({ description: "Time used to order customer changes." }),
       ),
-      _deleted: Schema.optional(Schema.Boolean).pipe(
+      _af_deleted: Schema.optional(Schema.Boolean).pipe(
         Schema.annotateKey({ description: "Whether the customer was deleted." }),
       ),
     },
     {
       version: (row) => Option.some(row.modified_at ?? row.created_at),
       // Restored customers come back.
-      _deleted: (row) => Option.some(row.deleted_at !== null),
+      _af_deleted: (row) => Option.some(row.deleted_at !== null),
     },
   ),
 )

@@ -113,13 +113,13 @@ describe("webhook", () => {
         event("deleted", { milestone: { id: 43 }, repository }),
         { expected: 1 },
       );
-      expect(summary(label, ["id", "_deleted"])).toMatchObject({
+      expect(summary(label, ["id", "_af_deleted"])).toMatchObject({
         status: 200,
-        rows: [{ resource: "labels", id: "42n", _deleted: true }],
+        rows: [{ resource: "labels", id: "42n", _af_deleted: true }],
       });
-      expect(summary(milestone, ["id", "_deleted"])).toMatchObject({
+      expect(summary(milestone, ["id", "_af_deleted"])).toMatchObject({
         status: 200,
-        rows: [{ resource: "milestones", id: "43n", _deleted: true }],
+        rows: [{ resource: "milestones", id: "43n", _af_deleted: true }],
       });
     }),
   );
@@ -371,7 +371,7 @@ describe("webhook", () => {
 
   it.effect("writes delete rows for deleted and transferred objects", () =>
     Effect.gen(function* () {
-      const deleteKeys = ["id", "version", "_deleted"];
+      const deleteKeys = ["id", "version", "_af_deleted"];
       expect({
         issueDeleted: summary(
           yield* post("issues", event("deleted", { issue }), { expected: 1 }),
@@ -408,7 +408,7 @@ describe("webhook", () => {
           "commentDeleted": {
             "rows": [
               {
-                "_deleted": true,
+                "_af_deleted": true,
                 "id": "6003550342n",
                 "keys": 3,
                 "resource": "issue_comments",
@@ -420,7 +420,7 @@ describe("webhook", () => {
           "issueDeleted": {
             "rows": [
               {
-                "_deleted": true,
+                "_af_deleted": true,
                 "id": "5719289302n",
                 "keys": 3,
                 "resource": "issues",
@@ -432,7 +432,7 @@ describe("webhook", () => {
           "issueTransferred": {
             "rows": [
               {
-                "_deleted": true,
+                "_af_deleted": true,
                 "id": "5719289302n",
                 "keys": 3,
                 "resource": "issues",
@@ -444,7 +444,7 @@ describe("webhook", () => {
           "releaseDeleted": {
             "rows": [
               {
-                "_deleted": true,
+                "_af_deleted": true,
                 "id": "399674740n",
                 "keys": 3,
                 "resource": "releases",
@@ -456,7 +456,7 @@ describe("webhook", () => {
           "repositoryDeleted": {
             "rows": [
               {
-                "_deleted": true,
+                "_af_deleted": true,
                 "id": "1406396726n",
                 "keys": 3,
                 "resource": "repositories",
@@ -468,7 +468,7 @@ describe("webhook", () => {
           "reviewCommentDeleted": {
             "rows": [
               {
-                "_deleted": true,
+                "_af_deleted": true,
                 "id": "4241223611n",
                 "keys": 3,
                 "resource": "pull_request_review_comments",

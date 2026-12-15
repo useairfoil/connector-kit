@@ -295,10 +295,10 @@ export const makeSchedules = (client: IncidentIoClientService) =>
     ),
     webhook: {
       schema: WebhookTargetSchema,
-      // A deleted schedule can't come back, so other rows leave `_deleted` out.
+      // A deleted schedule can't come back, so other rows leave `_af_deleted` out.
       handler: ({ payload }) =>
         payload.event === "schedule.deleted_v1"
-          ? Effect.succeed([{ id: payload.id, version: payload.time, _deleted: true as const }])
+          ? Effect.succeed([{ id: payload.id, version: payload.time, _af_deleted: true as const }])
           : findOne(client, {
               path: `/v2/schedules/${payload.id}`,
               key: "schedule",

@@ -20,7 +20,7 @@ const UserPageSchema = Schema.Struct({
   end_of_stream: Schema.Boolean,
 });
 
-// Zendesk can't restore a deleted user, so other rows leave `_deleted` out.
+// Zendesk can't restore a deleted user, so other rows leave `_af_deleted` out.
 const toRow =
   (identities: Readonly<Record<string, ReadonlyArray<IdentityObject>>>) =>
   ({ active, ...rest }: UserObject): User => ({
@@ -29,7 +29,7 @@ const toRow =
     identities: (identities[String(rest.id)] ?? []).map((identity) =>
       Struct.omit(identity, ["user_id"]),
     ),
-    ...(active ? {} : { _deleted: true }),
+    ...(active ? {} : { _af_deleted: true }),
   });
 
 export const makeUsers = (client: ZendeskClientService) =>

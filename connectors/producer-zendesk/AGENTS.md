@@ -32,9 +32,9 @@
 - Schedules and Talk lines use read time: holidays don't move `updated_at`,
   lines have none. Others use `updated_at`.
 - Deleted tickets have `status: "deleted"` and can be restored, so ticket rows
-  send `_deleted: false`.
+  send `_af_deleted: false`.
 - Users (`active: false`) and orgs (`deleted_at`) can't be restored, their
-  other rows leave `_deleted` out.
+  other rows leave `_af_deleted` out.
 - Memberships keep seen IDs in the cursor and send deletes for ones gone.
 
 ## VCR

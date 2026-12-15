@@ -15,7 +15,7 @@ const rowSchema = Schema.Struct({
   id: Schema.String,
   version: Schema.BigInt,
   count: Schema.optional(Schema.Finite),
-  _deleted: Schema.optional(Schema.Boolean),
+  _af_deleted: Schema.optional(Schema.Boolean),
 }).pipe(icebergIdentifier("id"));
 const Products = Resource.entity({
   name: "products",
@@ -96,7 +96,7 @@ describe("Arrow Flight ingestor adapter", () => {
           yield* ingestor.ingest({
             resource: "products",
             source: "webhook",
-            batch: { rows: [{ id: "p1", version: 3n, _deleted: true }] },
+            batch: { rows: [{ id: "p1", version: 3n, _af_deleted: true }] },
           });
           return result;
         }),
@@ -113,14 +113,14 @@ describe("Arrow Flight ingestor adapter", () => {
           "id",
           "version",
           "count",
-          "_deleted",
+          "_af_deleted",
         ]);
       }
 
       // Bytes are the encoded batch, counted once the server acknowledges it.
       expect(first).toEqual({ rows: 1, bytes: batches[0]?.data.byteLength });
       expect(batches[1]?.getChild("count")?.get(0)).toBeNull();
-      expect(batches[2]?.getChild("_deleted")?.get(0)).toBe(true);
+      expect(batches[2]?.getChild("_af_deleted")?.get(0)).toBe(true);
     }),
   );
 

@@ -98,7 +98,7 @@ export const WorkflowStateObjectSchema = WorkflowStateSchema.mapFields((fields) 
 
 export const UserSchema = Schema.Struct({
   ...common("User"),
-  _deleted: deleted("user"),
+  _af_deleted: deleted("user"),
   name: Schema.String.pipe(Schema.annotateKey({ description: "Full name." })),
   display_name: Schema.String.pipe(Schema.annotateKey({ description: "Display name." })),
   email: Schema.String.pipe(Schema.annotateKey({ description: "Email address." })),
@@ -125,7 +125,7 @@ export const UserSchema = Schema.Struct({
 export type User = Schema.Schema.Type<typeof UserSchema>;
 
 export const UserObjectSchema = UserSchema.mapFields((fields) =>
-  Struct.omit(fields, ["version", "_deleted"]),
+  Struct.omit(fields, ["version", "_af_deleted"]),
 );
 
 export const ExternalUserSchema = Schema.Struct({
@@ -151,7 +151,7 @@ export const ExternalUserObjectSchema = ExternalUserSchema.mapFields((fields) =>
 
 export const CycleSchema = Schema.Struct({
   ...common("Cycle"),
-  _deleted: deleted("cycle"),
+  _af_deleted: deleted("cycle"),
   number: Schema.Finite.pipe(Schema.annotateKey({ description: "Cycle number within its team." })),
   name: OptionalString.pipe(Schema.annotateKey({ description: "Cycle name." })),
   description: OptionalString.pipe(Schema.annotateKey({ description: "Cycle description." })),
@@ -174,7 +174,7 @@ export const CycleSchema = Schema.Struct({
 export type Cycle = Schema.Schema.Type<typeof CycleSchema>;
 
 export const CycleObjectSchema = CycleSchema.mapFields((fields) =>
-  Struct.omit(fields, ["version", "_deleted"]),
+  Struct.omit(fields, ["version", "_af_deleted"]),
 );
 
 export const SlaRuleSchema = Schema.Struct({
