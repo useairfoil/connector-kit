@@ -6,8 +6,10 @@ import { Long, Text, Timestamp, label, milestone, optionalList, user, version } 
 const branch = Schema.Struct({
   ref: Schema.String.pipe(Schema.annotateKey({ description: "Branch name." })),
   sha: Schema.String.pipe(Schema.annotateKey({ description: "Commit SHA." })),
-  label: Schema.String.pipe(
-    Schema.annotateKey({ description: "Owner and branch, such as octocat:main." }),
+  label: Schema.NullOr(Schema.String).pipe(
+    Schema.annotateKey({
+      description: "Owner and branch, such as octocat:main. Null when the owner was deleted.",
+    }),
   ),
 });
 
