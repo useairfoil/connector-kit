@@ -1,0 +1,964 @@
+{
+  "exports": {
+    "default": {
+      "meta": {
+        "createdAt": "2026-12-15T12:00:00.000Z",
+        "version": "1"
+      },
+      "entries": {}
+    },
+    "Xero Payroll UK (vcr) > checks every UK payroll table, backfills, then reads changes twice": {
+      "meta": {
+        "createdAt": "2026-12-15T12:00:00.000Z",
+        "version": "1"
+      },
+      "entries": {
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://api.xero.com/payroll.xro/2.0/Employees?page=1\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.xero.com/payroll.xro/2.0/Employees?page=1",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"dateTimeUTC\":\"2026-12-15T13:25:04.0447483\",\"employees\":[{\"address\":{\"addressLine1\":\"171 Midsummer Boulevard\",\"addressLine2\":null,\"city\":\"Milton Keynes\",\"countryName\":\"UNITED KINGDOM\",\"county\":null,\"postCode\":\"MK9 1EB\"},\"contracts\":[],\"createdDateUTC\":\"2026-12-15T13:19:19.053\",\"dateOfBirth\":\"1994-09-23T00:00:00\",\"email\":null,\"employeeID\":\"410280c2-242a-44de-8667-40e531c63151\",\"endDate\":null,\"firstName\":\"Jack\",\"gender\":\"M\",\"isOffPayrollWorker\":false,\"lastName\":\"Allan\",\"otherGivenNames\":null,\"payrollCalendarID\":\"92259941-55ac-4c67-8961-41e5a179dd33\",\"phoneNumber\":null,\"startDate\":\"2026-11-04T00:00:00\",\"updatedDateUTC\":\"2026-12-15T13:19:19.053\"},{\"address\":{\"addressLine1\":\"171 Midsummer Blvd\",\"addressLine2\":null,\"city\":\"Milton Keynes\",\"countryName\":\"UNITED KINGDOM\",\"county\":null,\"postCode\":\"MK9 1EB\"},\"contracts\":[],\"createdDateUTC\":\"2026-12-15T13:19:19.053\",\"dateOfBirth\":\"2000-07-25T00:00:00\",\"email\":null,\"employeeID\":\"89a3c560-81dc-41f3-951d-018d254b6311\",\"endDate\":null,\"firstName\":\"Charlotte\",\"gender\":\"F\",\"isOffPayrollWorker\":false,\"lastName\":\"Danes\",\"otherGivenNames\":null,\"payrollCalendarID\":\"0bece280-d765-4631-8665-78c95384c946\",\"phoneNumber\":null,\"startDate\":\"2026-11-04T00:00:00\",\"updatedDateUTC\":\"2026-12-15T13:19:19.053\"},{\"address\":{\"addressLine1\":\"171 Midsummer Boulevard\",\"addressLine2\":null,\"city\":\"Milton Keynes\",\"countryName\":\"UNITED KINGDOM\",\"county\":null,\"postCode\":\"MK9 1EB\"},\"contracts\":[],\"createdDateUTC\":\"2026-12-15T13:19:19.053\",\"dateOfBirth\":\"1982-11-17T00:00:00\",\"email\":null,\"employeeID\":\"0c0de95f-4345-4522-9440-8557d213eacd\",\"endDate\":null,\"firstName\":\"Chelsea\",\"gender\":\"F\",\"isOffPayrollWorker\":false,\"lastName\":\"Serati\",\"otherGivenNames\":null,\"payrollCalendarID\":\"7b15d9ae-6af5-4c85-ae21-e9dc00ba3f31\",\"phoneNumber\":null,\"startDate\":\"2026-04-02T00:00:00\",\"updatedDateUTC\":\"2026-12-15T13:19:19.053\"}],\"httpStatusCode\":\"OK\",\"id\":\"c11c6fba-fd9a-4d43-82e0-e780e64d46e8\",\"pagination\":{\"itemCount\":3,\"page\":1,\"pageCount\":1,\"pageSize\":100},\"problem\":null,\"providerName\":\"Airfoil%20test\"}",
+            "headers": {
+              "cache-control": "max-age=0, no-cache, no-store",
+              "connection": "keep-alive",
+              "content-length": "2025",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 15 Dec 2026 13:25:04 GMT",
+              "expires": "Tue, 15 Dec 2026 13:25:04 GMT",
+              "pragma": "no-cache",
+              "server": "tpzgw-c",
+              "x-appminlimit-remaining": "9973",
+              "x-client-tls-ver": "tls1.3",
+              "x-daylimit-remaining": "923",
+              "x-minlimit-remaining": "34"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://api.xero.com/payroll.xro/2.0/EarningsRates?page=1\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.xero.com/payroll.xro/2.0/EarningsRates?page=1",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"dateTimeUTC\":\"2026-12-15T13:25:04.5869373\",\"earningsRates\":[{\"currentRecord\":true,\"earningsRateID\":\"bb52a820-0227-4613-8814-e6a146a5561a\",\"earningsType\":\"OvertimeEarnings\",\"excludedFromMinimumWage\":null,\"expenseAccountID\":\"81da553d-c6c6-411e-95df-cc4ac8f7e1c2\",\"fixedAmount\":null,\"multipleOfOrdinaryEarningsRate\":1.5,\"name\":\"Overtime Hours\",\"ratePerUnit\":null,\"rateType\":\"MultipleOfOrdinaryEarningsRate\",\"typeOfUnits\":null},{\"currentRecord\":true,\"earningsRateID\":\"23013893-5f6b-4643-a925-c7dd7b3b8c65\",\"earningsType\":\"Bonus\",\"excludedFromMinimumWage\":null,\"expenseAccountID\":\"81da553d-c6c6-411e-95df-cc4ac8f7e1c2\",\"fixedAmount\":null,\"multipleOfOrdinaryEarningsRate\":null,\"name\":\"Bonus\",\"ratePerUnit\":null,\"rateType\":\"FixedAmount\",\"typeOfUnits\":null},{\"currentRecord\":true,\"earningsRateID\":\"e944c09b-ceeb-4cc6-a1ad-d4cf6c9a35f7\",\"earningsType\":\"RegularEarnings\",\"excludedFromMinimumWage\":null,\"expenseAccountID\":\"81da553d-c6c6-411e-95df-cc4ac8f7e1c2\",\"fixedAmount\":null,\"multipleOfOrdinaryEarningsRate\":null,\"name\":\"Regular Hours\",\"ratePerUnit\":null,\"rateType\":\"RatePerUnit\",\"typeOfUnits\":\"hours\"},{\"currentRecord\":true,\"earningsRateID\":\"a827fb4b-4e95-4b30-ba9b-4cbd287fb04a\",\"earningsType\":\"StatutoryAdoptionPay\",\"excludedFromMinimumWage\":null,\"expenseAccountID\":\"81da553d-c6c6-411e-95df-cc4ac8f7e1c2\",\"fixedAmount\":null,\"multipleOfOrdinaryEarningsRate\":null,\"name\":\"Statutory Adoption Pay\",\"ratePerUnit\":null,\"rateType\":\"FixedAmount\",\"typeOfUnits\":null},{\"currentRecord\":true,\"earningsRateID\":\"58d88ad4-3da6-419b-b0dd-4263e76197c0\",\"earningsType\":\"StatutoryMaternityPay\",\"excludedFromMinimumWage\":null,\"expenseAccountID\":\"81da553d-c6c6-411e-95df-cc4ac8f7e1c2\",\"fixedAmount\":null,\"multipleOfOrdinaryEarningsRate\":null,\"name\":\"Statutory Maternity Pay\",\"ratePerUnit\":null,\"rateType\":\"FixedAmount\",\"typeOfUnits\":null},{\"currentRecord\":true,\"earningsRateID\":\"ec23a15e-f347-499e-a279-2669453fafd7\",\"earningsType\":\"StatutoryPaternityPay\",\"excludedFromMinimumWage\":null,\"expenseAccountID\":\"81da553d-c6c6-411e-95df-cc4ac8f7e1c2\",\"fixedAmount\":null,\"multipleOfOrdinaryEarningsRate\":null,\"name\":\"Statutory Paternity Pay\",\"ratePerUnit\":null,\"rateType\":\"FixedAmount\",\"typeOfUnits\":null},{\"currentRecord\":true,\"earningsRateID\":\"e427df1b-a357-4e87-b2a8-d35d793427b3\",\"earningsType\":\"StatutorySharedParentalPay\",\"excludedFromMinimumWage\":null,\"expenseAccountID\":\"81da553d-c6c6-411e-95df-cc4ac8f7e1c2\",\"fixedAmount\":null,\"multipleOfOrdinaryEarningsRate\":null,\"name\":\"Statutory Shared Parental Pay\",\"ratePerUnit\":null,\"rateType\":\"FixedAmount\",\"typeOfUnits\":null},{\"currentRecord\":true,\"earningsRateID\":\"8d3a2a1d-8c09-458c-8ac7-514f2bdb9c99\",\"earningsType\":\"StatutorySickPay\",\"excludedFromMinimumWage\":null,\"expenseAccountID\":\"81da553d-c6c6-411e-95df-cc4ac8f7e1c2\",\"fixedAmount\":null,\"multipleOfOrdinaryEarningsRate\":null,\"name\":\"Statutory Sick Pay\",\"ratePerUnit\":null,\"rateType\":\"FixedAmount\",\"typeOfUnits\":null},{\"currentRecord\":true,\"earningsRateID\":\"b98e50fa-f498-46ea-8ea2-9aad50710f9d\",\"earningsType\":\"StatutoryBereavementPay\",\"excludedFromMinimumWage\":null,\"expenseAccountID\":\"81da553d-c6c6-411e-95df-cc4ac8f7e1c2\",\"fixedAmount\":null,\"multipleOfOrdinaryEarningsRate\":null,\"name\":\"Statutory Bereavement Pay\",\"ratePerUnit\":null,\"rateType\":\"FixedAmount\",\"typeOfUnits\":null},{\"currentRecord\":true,\"earningsRateID\":\"5a240887-6aad-4722-9123-be99b7f180b4\",\"earningsType\":\"StatutoryNeonatalCarePay\",\"excludedFromMinimumWage\":null,\"expenseAccountID\":\"81da553d-c6c6-411e-95df-cc4ac8f7e1c2\",\"fixedAmount\":null,\"multipleOfOrdinaryEarningsRate\":null,\"name\":\"Statutory Neonatal Care Pay\",\"ratePerUnit\":null,\"rateType\":\"FixedAmount\",\"typeOfUnits\":null},{\"currentRecord\":true,\"earningsRateID\":\"50fa7c08-8d98-4eea-afce-db5f5f9a49cf\",\"earningsType\":\"StatutoryBereavementPayNorthernIreland\",\"excludedFromMinimumWage\":null,\"expenseAccountID\":\"81da553d-c6c6-411e-95df-cc4ac8f7e1c2\",\"fixedAmount\":null,\"multipleOfOrdinaryEarningsRate\":null,\"name\":\"Statutory Bereavement Pay Northern Ireland\",\"ratePerUnit\":null,\"rateType\":\"FixedAmount\",\"typeOfUnits\":null},{\"currentRecord\":true,\"earningsRateID\":\"5cb0d4c0-44be-4070-b2ab-12772d336a9b\",\"earningsType\":\"StatutoryAdoptionPay\",\"excludedFromMinimumWage\":null,\"expenseAccountID\":\"81da553d-c6c6-411e-95df-cc4ac8f7e1c2\",\"fixedAmount\":null,\"multipleOfOrdinaryEarningsRate\":null,\"name\":\"Statutory Adoption Pay (Non Pensionable)\",\"ratePerUnit\":null,\"rateType\":\"FixedAmount\",\"typeOfUnits\":null},{\"currentRecord\":true,\"earningsRateID\":\"bbc5c19b-a5a5-434c-aa01-10ad9a94e272\",\"earningsType\":\"StatutoryMaternityPay\",\"excludedFromMinimumWage\":null,\"expenseAccountID\":\"81da553d-c6c6-411e-95df-cc4ac8f7e1c2\",\"fixedAmount\":null,\"multipleOfOrdinaryEarningsRate\":null,\"name\":\"Statutory Maternity Pay (Non Pensionable)\",\"ratePerUnit\":null,\"rateType\":\"FixedAmount\",\"typeOfUnits\":null},{\"currentRecord\":true,\"earningsRateID\":\"64e7440c-30b4-4cb7-b331-2c1b5963e814\",\"earningsType\":\"StatutoryPaternityPay\",\"excludedFromMinimumWage\":null,\"expenseAccountID\":\"81da553d-c6c6-411e-95df-cc4ac8f7e1c2\",\"fixedAmount\":null,\"multipleOfOrdinaryEarningsRate\":null,\"name\":\"Statutory Paternity Pay (Non Pensionable)\",\"ratePerUnit\":null,\"rateType\":\"FixedAmount\",\"typeOfUnits\":null},{\"currentRecord\":true,\"earningsRateID\":\"3b7ff300-8045-4476-8e33-0d501491aa5b\",\"earningsType\":\"StatutorySharedParentalPay\",\"excludedFromMinimumWage\":null,\"expenseAccountID\":\"81da553d-c6c6-411e-95df-cc4ac8f7e1c2\",\"fixedAmount\":null,\"multipleOfOrdinaryEarningsRate\":null,\"name\":\"Statutory Shared Parental Pay (Non Pensionable)\",\"ratePerUnit\":null,\"rateType\":\"FixedAmount\",\"typeOfUnits\":null},{\"currentRecord\":true,\"earningsRateID\":\"d00cbfa7-00a5-422c-b966-d238cbb9639b\",\"earningsType\":\"StatutorySickPay\",\"excludedFromMinimumWage\":null,\"expenseAccountID\":\"81da553d-c6c6-411e-95df-cc4ac8f7e1c2\",\"fixedAmount\":null,\"multipleOfOrdinaryEarningsRate\":null,\"name\":\"Statutory Sick Pay (Non Pensionable)\",\"ratePerUnit\":null,\"rateType\":\"FixedAmount\",\"typeOfUnits\":null},{\"currentRecord\":true,\"earningsRateID\":\"6b7c59d1-4a75-4e0d-b63f-062443696f62\",\"earningsType\":\"StatutoryBereavementPay\",\"excludedFromMinimumWage\":null,\"expenseAccountID\":\"81da553d-c6c6-411e-95df-cc4ac8f7e1c2\",\"fixedAmount\":null,\"multipleOfOrdinaryEarningsRate\":null,\"name\":\"Statutory Bereavement Pay (Non Pensionable)\",\"ratePerUnit\":null,\"rateType\":\"FixedAmount\",\"typeOfUnits\":null},{\"currentRecord\":true,\"earningsRateID\":\"d82fd106-7903-477d-8e53-b0333e4190f1\",\"earningsType\":\"StatutoryNeonatalCarePay\",\"excludedFromMinimumWage\":null,\"expenseAccountID\":\"81da553d-c6c6-411e-95df-cc4ac8f7e1c2\",\"fixedAmount\":null,\"multipleOfOrdinaryEarningsRate\":null,\"name\":\"Statutory Neonatal Care Pay (Non Pensionable)\",\"ratePerUnit\":null,\"rateType\":\"FixedAmount\",\"typeOfUnits\":null},{\"currentRecord\":true,\"earningsRateID\":\"becf8530-f7a1-48eb-8fbd-d68e8b910c0d\",\"earningsType\":\"StatutoryBereavementPayNorthernIreland\",\"excludedFromMinimumWage\":null,\"expenseAccountID\":\"81da553d-c6c6-411e-95df-cc4ac8f7e1c2\",\"fixedAmount\":null,\"multipleOfOrdinaryEarningsRate\":null,\"name\":\"Statutory Bereavement Pay Northern Ireland (Non Pensionable)\",\"ratePerUnit\":null,\"rateType\":\"FixedAmount\",\"typeOfUnits\":null}],\"httpStatusCode\":\"OK\",\"id\":\"25e3d8b9-04d0-4313-87ae-347e1ff2eb5f\",\"pagination\":{\"itemCount\":19,\"page\":1,\"pageCount\":1,\"pageSize\":100},\"problem\":null,\"providerName\":\"Airfoil%20test\"}",
+            "headers": {
+              "cache-control": "max-age=0, no-cache, no-store",
+              "connection": "keep-alive",
+              "content-length": "7280",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 15 Dec 2026 13:25:04 GMT",
+              "expires": "Tue, 15 Dec 2026 13:25:04 GMT",
+              "pragma": "no-cache",
+              "server": "tpzgw-c",
+              "x-appminlimit-remaining": "9972",
+              "x-client-tls-ver": "tls1.3",
+              "x-daylimit-remaining": "922",
+              "x-minlimit-remaining": "33"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://api.xero.com/payroll.xro/2.0/Deductions?page=1\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.xero.com/payroll.xro/2.0/Deductions?page=1",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"dateTimeUTC\":\"2026-12-15T13:25:05.0927912\",\"deductions\":[{\"applyToPensionCalculations\":null,\"calculationType\":\"PercentageOfGross\",\"currentRecord\":true,\"deductionCategory\":\"StakeholderPension\",\"deductionId\":\"da89b6e1-8bd0-4349-ae28-c719e6573a3d\",\"deductionName\":\"Mind The Gap Pensions (NPA)\",\"excludedFromMinimumWage\":null,\"isCalculatingOnQualifyingEarnings\":null,\"isPension\":null,\"isReducedByBasicRate\":null,\"liabilityAccountId\":\"d659ebbf-0760-4e07-a1fb-8de6b9ecdff9\",\"percentage\":5,\"reducesSuperLiability\":null,\"reducesTaxLiability\":null,\"standardAmount\":null,\"subjectToNIC\":null,\"subjectToTax\":null},{\"applyToPensionCalculations\":false,\"calculationType\":\"PercentageOfGross\",\"currentRecord\":true,\"deductionCategory\":\"StakeholderPensionPostTax\",\"deductionId\":\"ac7fc9cb-d254-4da4-b935-7cf2ad2d9100\",\"deductionName\":\"Post-Tax Pension\",\"excludedFromMinimumWage\":null,\"isCalculatingOnQualifyingEarnings\":null,\"isPension\":true,\"isReducedByBasicRate\":null,\"liabilityAccountId\":\"d659ebbf-0760-4e07-a1fb-8de6b9ecdff9\",\"percentage\":0,\"reducesSuperLiability\":null,\"reducesTaxLiability\":null,\"standardAmount\":null,\"subjectToNIC\":null,\"subjectToTax\":null},{\"applyToPensionCalculations\":null,\"calculationType\":null,\"currentRecord\":true,\"deductionCategory\":\"StudentLoanDeductions\",\"deductionId\":\"0590b505-aef4-4978-bedf-417efd5e38da\",\"deductionName\":\"Student Loan Deduction\",\"excludedFromMinimumWage\":null,\"isCalculatingOnQualifyingEarnings\":null,\"isPension\":null,\"isReducedByBasicRate\":null,\"liabilityAccountId\":\"684466e3-938d-41b9-bd77-ec706382bd7f\",\"percentage\":null,\"reducesSuperLiability\":null,\"reducesTaxLiability\":null,\"standardAmount\":null,\"subjectToNIC\":null,\"subjectToTax\":null},{\"applyToPensionCalculations\":null,\"calculationType\":null,\"currentRecord\":true,\"deductionCategory\":\"PostgraduateLoanDeductions\",\"deductionId\":\"591baed0-1ce2-42c7-937f-e7bff36a9bc7\",\"deductionName\":\"Postgraduate Loans\",\"excludedFromMinimumWage\":null,\"isCalculatingOnQualifyingEarnings\":null,\"isPension\":null,\"isReducedByBasicRate\":null,\"liabilityAccountId\":\"684466e3-938d-41b9-bd77-ec706382bd7f\",\"percentage\":null,\"reducesSuperLiability\":null,\"reducesTaxLiability\":null,\"standardAmount\":null,\"subjectToNIC\":null,\"subjectToTax\":null}],\"httpStatusCode\":\"OK\",\"id\":\"146b85f5-c5f6-4eff-a164-d227a6cb39bd\",\"pagination\":{\"itemCount\":4,\"page\":1,\"pageCount\":1,\"pageSize\":100},\"problem\":null,\"providerName\":\"Airfoil%20test\"}",
+            "headers": {
+              "cache-control": "max-age=0, no-cache, no-store",
+              "connection": "keep-alive",
+              "content-length": "2400",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 15 Dec 2026 13:25:05 GMT",
+              "expires": "Tue, 15 Dec 2026 13:25:05 GMT",
+              "pragma": "no-cache",
+              "server": "tpzgw-c",
+              "x-appminlimit-remaining": "9971",
+              "x-client-tls-ver": "tls1.3",
+              "x-daylimit-remaining": "921",
+              "x-minlimit-remaining": "32"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://api.xero.com/payroll.xro/2.0/LeaveTypes?page=1\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.xero.com/payroll.xro/2.0/LeaveTypes?page=1",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"dateTimeUTC\":\"2026-12-15T13:25:05.508534\",\"httpStatusCode\":\"OK\",\"id\":\"e0ebd4e2-b3ab-477f-abc0-67fe54019226\",\"leaveTypes\":[{\"isActive\":true,\"isPaidLeave\":true,\"isStatutoryLeave\":false,\"leaveTypeID\":\"8e3f719a-e676-4eb5-8a10-610b8c8645b6\",\"name\":\"Holiday\",\"showOnPayslip\":true,\"updatedDateUTC\":\"2026-12-15T13:19:19\"},{\"isActive\":true,\"isPaidLeave\":true,\"isStatutoryLeave\":true,\"leaveTypeID\":\"a827fb4b-4e95-4b30-ba9b-4cbd287fb04a\",\"name\":\"Statutory Adoption Pay\",\"showOnPayslip\":true,\"updatedDateUTC\":\"2026-12-27T00:00:00\"},{\"isActive\":true,\"isPaidLeave\":true,\"isStatutoryLeave\":true,\"leaveTypeID\":\"58d88ad4-3da6-419b-b0dd-4263e76197c0\",\"name\":\"Statutory Maternity Pay\",\"showOnPayslip\":true,\"updatedDateUTC\":\"2026-12-27T00:00:00\"},{\"isActive\":true,\"isPaidLeave\":true,\"isStatutoryLeave\":true,\"leaveTypeID\":\"ec23a15e-f347-499e-a279-2669453fafd7\",\"name\":\"Statutory Paternity Pay\",\"showOnPayslip\":true,\"updatedDateUTC\":\"2026-12-27T00:00:00\"},{\"isActive\":true,\"isPaidLeave\":true,\"isStatutoryLeave\":true,\"leaveTypeID\":\"e427df1b-a357-4e87-b2a8-d35d793427b3\",\"name\":\"Statutory Shared Parental Pay\",\"showOnPayslip\":true,\"updatedDateUTC\":\"2026-12-27T00:00:00\"},{\"isActive\":true,\"isPaidLeave\":true,\"isStatutoryLeave\":true,\"leaveTypeID\":\"8d3a2a1d-8c09-458c-8ac7-514f2bdb9c99\",\"name\":\"Statutory Sick Pay\",\"showOnPayslip\":true,\"updatedDateUTC\":\"2026-12-27T00:00:00\"},{\"isActive\":true,\"isPaidLeave\":true,\"isStatutoryLeave\":true,\"leaveTypeID\":\"b98e50fa-f498-46ea-8ea2-9aad50710f9d\",\"name\":\"Statutory Bereavement Pay\",\"showOnPayslip\":true,\"updatedDateUTC\":\"2026-12-27T00:00:00\"},{\"isActive\":true,\"isPaidLeave\":true,\"isStatutoryLeave\":true,\"leaveTypeID\":\"5a240887-6aad-4722-9123-be99b7f180b4\",\"name\":\"Statutory Neonatal Care Pay\",\"showOnPayslip\":true,\"updatedDateUTC\":\"2026-12-27T00:00:00\"},{\"isActive\":true,\"isPaidLeave\":true,\"isStatutoryLeave\":true,\"leaveTypeID\":\"50fa7c08-8d98-4eea-afce-db5f5f9a49cf\",\"name\":\"Statutory Bereavement Pay Northern Ireland\",\"showOnPayslip\":true,\"updatedDateUTC\":\"2026-12-27T00:00:00\"},{\"isActive\":true,\"isPaidLeave\":true,\"isStatutoryLeave\":true,\"leaveTypeID\":\"5cb0d4c0-44be-4070-b2ab-12772d336a9b\",\"name\":\"Statutory Adoption Pay (Non Pensionable)\",\"showOnPayslip\":true,\"updatedDateUTC\":\"2026-12-27T00:00:00\"},{\"isActive\":true,\"isPaidLeave\":true,\"isStatutoryLeave\":true,\"leaveTypeID\":\"bbc5c19b-a5a5-434c-aa01-10ad9a94e272\",\"name\":\"Statutory Maternity Pay (Non Pensionable)\",\"showOnPayslip\":true,\"updatedDateUTC\":\"2026-12-27T00:00:00\"},{\"isActive\":true,\"isPaidLeave\":true,\"isStatutoryLeave\":true,\"leaveTypeID\":\"64e7440c-30b4-4cb7-b331-2c1b5963e814\",\"name\":\"Statutory Paternity Pay (Non Pensionable)\",\"showOnPayslip\":true,\"updatedDateUTC\":\"2026-12-27T00:00:00\"},{\"isActive\":true,\"isPaidLeave\":true,\"isStatutoryLeave\":true,\"leaveTypeID\":\"3b7ff300-8045-4476-8e33-0d501491aa5b\",\"name\":\"Statutory Shared Parental Pay (Non Pensionable)\",\"showOnPayslip\":true,\"updatedDateUTC\":\"2026-12-27T00:00:00\"},{\"isActive\":true,\"isPaidLeave\":true,\"isStatutoryLeave\":true,\"leaveTypeID\":\"d00cbfa7-00a5-422c-b966-d238cbb9639b\",\"name\":\"Statutory Sick Pay (Non Pensionable)\",\"showOnPayslip\":true,\"updatedDateUTC\":\"2026-12-27T00:00:00\"},{\"isActive\":true,\"isPaidLeave\":true,\"isStatutoryLeave\":true,\"leaveTypeID\":\"6b7c59d1-4a75-4e0d-b63f-062443696f62\",\"name\":\"Statutory Bereavement Pay (Non Pensionable)\",\"showOnPayslip\":true,\"updatedDateUTC\":\"2026-12-27T00:00:00\"},{\"isActive\":true,\"isPaidLeave\":true,\"isStatutoryLeave\":true,\"leaveTypeID\":\"d82fd106-7903-477d-8e53-b0333e4190f1\",\"name\":\"Statutory Neonatal Care Pay (Non Pensionable)\",\"showOnPayslip\":true,\"updatedDateUTC\":\"2026-12-27T00:00:00\"},{\"isActive\":true,\"isPaidLeave\":true,\"isStatutoryLeave\":true,\"leaveTypeID\":\"becf8530-f7a1-48eb-8fbd-d68e8b910c0d\",\"name\":\"Statutory Bereavement Pay Northern Ireland (Non Pensionable)\",\"showOnPayslip\":true,\"updatedDateUTC\":\"2026-12-27T00:00:00\"}],\"pagination\":{\"itemCount\":17,\"page\":1,\"pageCount\":1,\"pageSize\":100},\"problem\":null,\"providerName\":\"Airfoil%20test\"}",
+            "headers": {
+              "cache-control": "max-age=0, no-cache, no-store",
+              "connection": "keep-alive",
+              "content-length": "3938",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 15 Dec 2026 13:25:05 GMT",
+              "expires": "Tue, 15 Dec 2026 13:25:05 GMT",
+              "pragma": "no-cache",
+              "server": "tpzgw-c",
+              "x-appminlimit-remaining": "9970",
+              "x-client-tls-ver": "tls1.3",
+              "x-daylimit-remaining": "920",
+              "x-minlimit-remaining": "31"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://api.xero.com/payroll.xro/2.0/Reimbursements?page=1\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.xero.com/payroll.xro/2.0/Reimbursements?page=1",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"dateTimeUTC\":\"2026-12-15T13:25:05.9817599\",\"httpStatusCode\":\"OK\",\"id\":\"6dd0abe6-519c-4c6f-a701-8e59f2196052\",\"pagination\":{\"itemCount\":5,\"page\":1,\"pageCount\":1,\"pageSize\":100},\"problem\":null,\"providerName\":\"Airfoil%20test\",\"reimbursements\":[{\"accountID\":\"0be1631e-cc7e-4c27-951f-308c3307c0fe\",\"currentRecord\":true,\"name\":\"Mileage\",\"reimbursementID\":\"a765aa69-f513-48db-b7d5-43de79144376\"},{\"accountID\":\"f96c9458-d724-47bf-8f74-a9d5726465ce\",\"currentRecord\":true,\"name\":\"Office Supplies\",\"reimbursementID\":\"533b2aa5-5211-4bf0-8645-a2745cd2ea4c\"},{\"accountID\":\"f96c9458-d724-47bf-8f74-a9d5726465ce\",\"currentRecord\":true,\"name\":\"Other Reimbursable Costs\",\"reimbursementID\":\"420e65c3-e2cc-46fd-ba15-ede11ea9e6f9\"},{\"accountID\":\"0be1631e-cc7e-4c27-951f-308c3307c0fe\",\"currentRecord\":true,\"name\":\"Parking Expenses\",\"reimbursementID\":\"a2a5a848-4569-47f1-8f8a-7bca989dd39a\"},{\"accountID\":\"c7b73345-7f25-428a-bb97-7b20a1470a53\",\"currentRecord\":true,\"name\":\"Travel Allowance\",\"reimbursementID\":\"7a151c31-02e9-449a-9cc6-5d7bbeada610\"}]}",
+            "headers": {
+              "cache-control": "max-age=0, no-cache, no-store",
+              "connection": "keep-alive",
+              "content-length": "1027",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 15 Dec 2026 13:25:06 GMT",
+              "expires": "Tue, 15 Dec 2026 13:25:06 GMT",
+              "pragma": "no-cache",
+              "server": "tpzgw-c",
+              "x-appminlimit-remaining": "9969",
+              "x-client-tls-ver": "tls1.3",
+              "x-daylimit-remaining": "919",
+              "x-minlimit-remaining": "30"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://api.xero.com/payroll.xro/2.0/PayRunCalendars?page=1\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.xero.com/payroll.xro/2.0/PayRunCalendars?page=1",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"dateTimeUTC\":\"2026-12-15T13:25:06.4386229\",\"httpStatusCode\":\"OK\",\"id\":\"a3a82628-2f6a-4a59-a558-bf60da251cce\",\"pagination\":{\"itemCount\":3,\"page\":1,\"pageCount\":1,\"pageSize\":100},\"payRunCalendars\":[{\"calendarType\":\"Weekly\",\"name\":\"Weekly \",\"paymentDate\":\"2026-11-18T00:00:00\",\"payrollCalendarID\":\"92259941-55ac-4c67-8961-41e5a179dd33\",\"periodEndDate\":\"2026-11-17T00:00:00\",\"periodStartDate\":\"2026-11-11T00:00:00\",\"updatedDateUTC\":\"2026-12-15T13:19:19\"},{\"calendarType\":\"Fortnightly\",\"name\":\"Fortnightly \",\"paymentDate\":\"2026-11-11T00:00:00\",\"payrollCalendarID\":\"7b15d9ae-6af5-4c85-ae21-e9dc00ba3f31\",\"periodEndDate\":\"2026-11-17T00:00:00\",\"periodStartDate\":\"2026-11-04T00:00:00\",\"updatedDateUTC\":\"2026-12-15T13:19:19\"},{\"calendarType\":\"Monthly\",\"name\":\"Monthly \",\"paymentDate\":\"2027-01-01T00:00:00\",\"payrollCalendarID\":\"0bece280-d765-4631-8665-78c95384c946\",\"periodEndDate\":\"2027-01-03T00:00:00\",\"periodStartDate\":\"2026-12-04T00:00:00\",\"updatedDateUTC\":\"2026-12-15T13:19:19\"}],\"problem\":null,\"providerName\":\"Airfoil%20test\"}",
+            "headers": {
+              "cache-control": "max-age=0, no-cache, no-store",
+              "connection": "keep-alive",
+              "content-length": "1022",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 15 Dec 2026 13:25:06 GMT",
+              "expires": "Tue, 15 Dec 2026 13:25:06 GMT",
+              "pragma": "no-cache",
+              "server": "tpzgw-c",
+              "x-appminlimit-remaining": "9968",
+              "x-client-tls-ver": "tls1.3",
+              "x-daylimit-remaining": "918",
+              "x-minlimit-remaining": "29"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://api.xero.com/payroll.xro/2.0/PayRuns?page=1\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.xero.com/payroll.xro/2.0/PayRuns?page=1",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"dateTimeUTC\":\"2026-12-15T13:25:06.8953423\",\"httpStatusCode\":\"OK\",\"id\":\"dc48f50c-0854-4450-a485-aee7da190794\",\"pagination\":{\"itemCount\":2,\"page\":1,\"pageCount\":1,\"pageSize\":100},\"payRuns\":[{\"calendarType\":\"Weekly\",\"payRunID\":\"2d8f331e-abb6-4fed-8b99-d07e3953b5c5\",\"payRunStatus\":\"Draft\",\"payRunType\":\"Scheduled\",\"paymentDate\":\"2026-11-11T00:00:00\",\"payrollCalendarID\":\"92259941-55ac-4c67-8961-41e5a179dd33\",\"payslipMessage\":null,\"periodEndDate\":\"2026-11-10T00:00:00\",\"periodStartDate\":\"2026-11-04T00:00:00\",\"postedDateTime\":null,\"totalCost\":490.39,\"totalPay\":376.92},{\"calendarType\":\"Monthly\",\"payRunID\":\"f20d7d41-bdce-4cca-ac38-fd7d5f8e0ae4\",\"payRunStatus\":\"Posted\",\"payRunType\":\"Scheduled\",\"paymentDate\":\"2026-11-29T00:00:00\",\"payrollCalendarID\":\"0bece280-d765-4631-8665-78c95384c946\",\"payslipMessage\":null,\"periodEndDate\":\"2026-12-03T00:00:00\",\"periodStartDate\":\"2026-11-04T00:00:00\",\"postedDateTime\":\"2026-11-14T16:54:11\",\"totalCost\":1502.08,\"totalPay\":1294.65}],\"problem\":null,\"providerName\":\"Airfoil%20test\"}",
+            "headers": {
+              "cache-control": "max-age=0, no-cache, no-store",
+              "connection": "keep-alive",
+              "content-length": "1022",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 15 Dec 2026 13:25:07 GMT",
+              "expires": "Tue, 15 Dec 2026 13:25:07 GMT",
+              "pragma": "no-cache",
+              "server": "tpzgw-c",
+              "x-appminlimit-remaining": "9967",
+              "x-client-tls-ver": "tls1.3",
+              "x-daylimit-remaining": "917",
+              "x-minlimit-remaining": "28"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://api.xero.com/payroll.xro/2.0/Timesheets?page=1\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.xero.com/payroll.xro/2.0/Timesheets?page=1",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"dateTimeUTC\":\"2026-12-15T13:25:07.4742112\",\"httpStatusCode\":\"OK\",\"id\":\"7cafe912-e717-4fbd-a000-f4545966a098\",\"pagination\":{\"itemCount\":0,\"page\":1,\"pageCount\":0,\"pageSize\":100},\"problem\":null,\"providerName\":\"Airfoil%20test\",\"timesheets\":[]}",
+            "headers": {
+              "cache-control": "max-age=0, no-cache, no-store",
+              "connection": "keep-alive",
+              "content-length": "241",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 15 Dec 2026 13:25:07 GMT",
+              "expires": "Tue, 15 Dec 2026 13:25:07 GMT",
+              "pragma": "no-cache",
+              "server": "tpzgw-c",
+              "x-appminlimit-remaining": "9999",
+              "x-client-tls-ver": "tls1.3",
+              "x-daylimit-remaining": "916",
+              "x-minlimit-remaining": "27"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://api.xero.com/payroll.xro/2.0/Benefits?page=1\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.xero.com/payroll.xro/2.0/Benefits?page=1",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"benefits\":[{\"calculationType\":\"PercentageOfGross\",\"category\":\"StakeholderPension\",\"currentRecord\":true,\"expenseAccountId\":\"edda7154-dfc8-4486-a82b-e5e955408eaa\",\"id\":\"85a73135-481a-4e11-a84e-31fac40ef513\",\"isCalculatingOnQualifyingEarnings\":null,\"liabilityAccountId\":\"d659ebbf-0760-4e07-a1fb-8de6b9ecdff9\",\"name\":\"Mind The Gap Pensions\",\"percentage\":3,\"showBalanceToEmployee\":false,\"standardAmount\":null,\"subjectToNIC\":null,\"subjectToPension\":null,\"subjectToTax\":null}],\"dateTimeUTC\":\"2026-12-15T13:25:07.9714283\",\"httpStatusCode\":\"OK\",\"id\":\"e22824ea-8fa4-4fd7-b5d6-5ae64cb3e6e9\",\"pagination\":{\"itemCount\":1,\"page\":1,\"pageCount\":1,\"pageSize\":100},\"problem\":null,\"providerName\":\"Airfoil%20test\"}",
+            "headers": {
+              "cache-control": "max-age=0, no-cache, no-store",
+              "connection": "keep-alive",
+              "content-length": "701",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 15 Dec 2026 13:25:08 GMT",
+              "expires": "Tue, 15 Dec 2026 13:25:08 GMT",
+              "pragma": "no-cache",
+              "server": "tpzgw-c",
+              "x-appminlimit-remaining": "9998",
+              "x-client-tls-ver": "tls1.3",
+              "x-daylimit-remaining": "915",
+              "x-minlimit-remaining": "26"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://api.xero.com/payroll.xro/2.0/EarningsOrders?page=1\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.xero.com/payroll.xro/2.0/EarningsOrders?page=1",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"dateTimeUTC\":\"2026-12-15T13:25:08.4270553\",\"httpStatusCode\":\"OK\",\"id\":\"e43d76a6-0350-4659-a49a-ba5d2fc99e91\",\"pagination\":{\"itemCount\":8,\"page\":1,\"pageCount\":1,\"pageSize\":100},\"problem\":null,\"providerName\":\"Airfoil%20test\",\"statutoryDeductions\":[{\"currentRecord\":true,\"id\":\"19465294-00db-4672-a70d-85614bd0c705\",\"liabilityAccountId\":\"921237ae-76ff-4f4c-bf70-5c3c177b149d\",\"name\":\"AEO (fines)\",\"statutoryDeductionCategory\":\"PriorityOrder\"},{\"currentRecord\":true,\"id\":\"a5d011a2-a143-4c84-8ee6-2bcb6bc1d4b9\",\"liabilityAccountId\":\"921237ae-76ff-4f4c-bf70-5c3c177b149d\",\"name\":\"AEO (maintenance)\",\"statutoryDeductionCategory\":\"PriorityOrder\"},{\"currentRecord\":true,\"id\":\"ecc401fb-dc56-4bf9-91ee-29f15d4a5e92\",\"liabilityAccountId\":\"921237ae-76ff-4f4c-bf70-5c3c177b149d\",\"name\":\"Child Support DEO\",\"statutoryDeductionCategory\":\"PriorityOrder\"},{\"currentRecord\":true,\"id\":\"1ce99237-c604-4747-883b-8a6e5c04241a\",\"liabilityAccountId\":\"921237ae-76ff-4f4c-bf70-5c3c177b149d\",\"name\":\"CTAEO\",\"statutoryDeductionCategory\":\"PriorityOrder\"},{\"currentRecord\":true,\"id\":\"f0eb9eb8-cc41-45cf-a5aa-ceea56944aef\",\"liabilityAccountId\":\"921237ae-76ff-4f4c-bf70-5c3c177b149d\",\"name\":\"AEO (civil debts)\",\"statutoryDeductionCategory\":\"NonPriorityOrder\"},{\"currentRecord\":true,\"id\":\"cb1e9b7a-45de-4a54-8a89-d0796454e27d\",\"liabilityAccountId\":\"921237ae-76ff-4f4c-bf70-5c3c177b149d\",\"name\":\"Current Maintenance Arrest (Scotland)\",\"statutoryDeductionCategory\":\"NonPriorityOrder\"},{\"currentRecord\":true,\"id\":\"cc904d85-9545-4494-9521-9914a81844bf\",\"liabilityAccountId\":\"921237ae-76ff-4f4c-bf70-5c3c177b149d\",\"name\":\"Conjoined Arrestment Order (Scotland)\",\"statutoryDeductionCategory\":\"TableBased\"},{\"currentRecord\":true,\"id\":\"634e1805-3d91-4d22-babc-6712511871c1\",\"liabilityAccountId\":\"921237ae-76ff-4f4c-bf70-5c3c177b149d\",\"name\":\"Earnings Arrestment (Scotland)\",\"statutoryDeductionCategory\":\"TableBased\"}]}",
+            "headers": {
+              "cache-control": "max-age=0, no-cache, no-store",
+              "connection": "keep-alive",
+              "content-length": "1876",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 15 Dec 2026 13:25:08 GMT",
+              "expires": "Tue, 15 Dec 2026 13:25:08 GMT",
+              "pragma": "no-cache",
+              "server": "tpzgw-c",
+              "x-appminlimit-remaining": "9997",
+              "x-client-tls-ver": "tls1.3",
+              "x-daylimit-remaining": "914",
+              "x-minlimit-remaining": "25"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://api.xero.com/payroll.xro/2.0/Payslips?PayRunID=2d8f331e-abb6-4fed-8b99-d07e3953b5c5&page=1\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.xero.com/payroll.xro/2.0/Payslips?PayRunID=2d8f331e-abb6-4fed-8b99-d07e3953b5c5&page=1",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"dateTimeUTC\":\"2026-12-15T13:25:08.9286428\",\"httpStatusCode\":\"OK\",\"id\":\"940f00be-b1b1-4c16-8fd3-3d14e49f0aca\",\"pagination\":{\"itemCount\":1,\"page\":1,\"pageCount\":1,\"pageSize\":100},\"paySlips\":[{\"bacsHash\":null,\"benefitLines\":[],\"courtOrderLines\":[],\"deductionLines\":[],\"earningsLines\":[{\"amount\":480.77,\"displayName\":\"Regular Hours\",\"earningsLineID\":\"e944c09b-ceeb-4cc6-a1ad-d4cf6c9a35f7\",\"earningsRateID\":\"e944c09b-ceeb-4cc6-a1ad-d4cf6c9a35f7\",\"fixedAmount\":null,\"isAverageDailyPayRate\":null,\"isLinkedToTimesheet\":false,\"numberOfUnits\":40,\"ratePerUnit\":12.019231}],\"employeeID\":\"410280c2-242a-44de-8667-40e531c63151\",\"employeeTaxLines\":[{\"amount\":38.25,\"description\":\"Employee National Insurance Contribution\",\"globalTaxTypeID\":2,\"manualAdjustment\":false,\"taxLineID\":\"45d3ce13-93b0-498a-9362-bcc835019174\"},{\"amount\":48.6,\"description\":\"PAYE\",\"globalTaxTypeID\":1,\"manualAdjustment\":false,\"taxLineID\":\"7a0cbe98-9cad-409d-ab5c-aa5cb53dcd47\"}],\"employerTaxLines\":[{\"amount\":43.99,\"description\":\"Employer National Insurance Contribution\",\"globalTaxTypeID\":3,\"manualAdjustment\":false,\"taxLineID\":\"a36f53a9-c26f-49d8-b5a3-08dd95d87d1b\"}],\"firstName\":\"Jack\",\"grossEarnings\":480.77,\"lastEdited\":null,\"lastName\":\"Allan\",\"leaveAccrualLines\":[{\"leaveTypeID\":\"8e3f719a-e676-4eb5-8a10-610b8c8645b6\",\"numberOfUnits\":0}],\"leaveEarningsLines\":[],\"payRunID\":\"2d8f331e-abb6-4fed-8b99-d07e3953b5c5\",\"paySlipID\":\"50150b1f-fc98-40a1-b581-aee12e685480\",\"paymentLines\":[{\"accountName\":null,\"accountNumber\":null,\"amount\":384.3,\"paymentLineID\":\"918c0a74-b5b2-413b-932c-f475befbc99b\",\"sortCode\":null}],\"paymentMethod\":\"Electronically\",\"reimbursementLines\":[],\"timesheetEarningsLines\":[],\"totalBenefits\":9.62,\"totalCourtOrders\":0,\"totalDeductions\":9.62,\"totalEarnings\":480.77,\"totalEmployeeTaxes\":94.23,\"totalEmployerTaxes\":0,\"totalPay\":386.54,\"totalReimbursements\":0}],\"problem\":null,\"providerName\":\"Airfoil%20test\"}",
+            "headers": {
+              "cache-control": "max-age=0, no-cache, no-store",
+              "connection": "keep-alive",
+              "content-length": "1923",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 15 Dec 2026 13:25:09 GMT",
+              "expires": "Tue, 15 Dec 2026 13:25:09 GMT",
+              "pragma": "no-cache",
+              "server": "tpzgw-c",
+              "x-appminlimit-remaining": "9996",
+              "x-client-tls-ver": "tls1.3",
+              "x-daylimit-remaining": "913",
+              "x-minlimit-remaining": "24"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://api.xero.com/payroll.xro/2.0/Payslips?PayRunID=f20d7d41-bdce-4cca-ac38-fd7d5f8e0ae4&page=1\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.xero.com/payroll.xro/2.0/Payslips?PayRunID=f20d7d41-bdce-4cca-ac38-fd7d5f8e0ae4&page=1",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"dateTimeUTC\":\"2026-12-15T13:25:09.4630517\",\"httpStatusCode\":\"OK\",\"id\":\"628a6382-6447-4ee9-8f39-d1ab06425e18\",\"pagination\":{\"itemCount\":1,\"page\":1,\"pageCount\":1,\"pageSize\":100},\"paySlips\":[{\"bacsHash\":null,\"benefitLines\":[{\"amount\":43.75,\"benefitTypeID\":\"85a73135-481a-4e11-a84e-31fac40ef513\",\"displayName\":\"Mind The Gap Pensions\",\"fixedAmount\":null,\"manualAdjustment\":null,\"percentage\":3}],\"courtOrderLines\":[],\"deductionLines\":[{\"amount\":72.92,\"deductionTypeID\":\"da89b6e1-8bd0-4349-ae28-c719e6573a3d\",\"displayName\":\"Mind The Gap Pensions (NPA)\",\"percentage\":5,\"subjectToTax\":null}],\"earningsLines\":[{\"amount\":1458.33,\"displayName\":\"Regular Hours\",\"earningsLineID\":\"e944c09b-ceeb-4cc6-a1ad-d4cf6c9a35f7\",\"earningsRateID\":\"e944c09b-ceeb-4cc6-a1ad-d4cf6c9a35f7\",\"fixedAmount\":null,\"isAverageDailyPayRate\":null,\"isLinkedToTimesheet\":false,\"numberOfUnits\":112,\"ratePerUnit\":13.020833}],\"employeeID\":\"89a3c560-81dc-41f3-951d-018d254b6311\",\"employeeTaxLines\":[{\"amount\":90.76,\"description\":\"Employee National Insurance Contribution\",\"globalTaxTypeID\":2,\"manualAdjustment\":false,\"taxLineID\":\"251f550f-1299-4655-a137-378ac1de3db8\"},{\"amount\":91,\"description\":\"PAYE\",\"globalTaxTypeID\":1,\"manualAdjustment\":false,\"taxLineID\":\"91158dc4-35ae-42ae-8233-097ecc812d46\"}],\"employerTaxLines\":[{\"amount\":104.37,\"description\":\"Employer National Insurance Contribution\",\"globalTaxTypeID\":3,\"manualAdjustment\":false,\"taxLineID\":\"93394b26-434f-4d21-b0e9-fd854f4fd598\"}],\"firstName\":\"Charlotte\",\"grossEarnings\":1385.41,\"lastEdited\":null,\"lastName\":\"Danes\",\"leaveAccrualLines\":[{\"leaveTypeID\":\"8e3f719a-e676-4eb5-8a10-610b8c8645b6\",\"numberOfUnits\":0}],\"leaveEarningsLines\":[],\"payRunID\":\"f20d7d41-bdce-4cca-ac38-fd7d5f8e0ae4\",\"paySlipID\":\"bbfaf352-05a0-4f4a-a7de-36e6cd55d924\",\"paymentLines\":[{\"accountName\":null,\"accountNumber\":null,\"amount\":1323.82,\"paymentLineID\":\"4aca6a47-5191-49c9-b79b-7344fdd7fb2a\",\"sortCode\":null}],\"paymentMethod\":\"Electronically\",\"reimbursementLines\":[],\"timesheetEarningsLines\":[],\"totalBenefits\":43.75,\"totalCourtOrders\":0,\"totalDeductions\":72.92,\"totalEarnings\":1458.33,\"totalEmployeeTaxes\":90.76,\"totalEmployerTaxes\":0,\"totalPay\":1294.65,\"totalReimbursements\":0}],\"problem\":null,\"providerName\":\"Airfoil%20test\"}",
+            "headers": {
+              "cache-control": "max-age=0, no-cache, no-store",
+              "connection": "keep-alive",
+              "content-length": "2270",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 15 Dec 2026 13:25:09 GMT",
+              "expires": "Tue, 15 Dec 2026 13:25:09 GMT",
+              "pragma": "no-cache",
+              "server": "tpzgw-c",
+              "x-appminlimit-remaining": "9995",
+              "x-client-tls-ver": "tls1.3",
+              "x-daylimit-remaining": "912",
+              "x-minlimit-remaining": "23"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://api.xero.com/payroll.xro/2.0/Settings\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.xero.com/payroll.xro/2.0/Settings",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"dateTimeUTC\":\"2026-12-15T13:25:09.9877133\",\"httpStatusCode\":\"OK\",\"id\":\"973a0176-8461-4502-a650-56f88279d478\",\"pagination\":null,\"problem\":null,\"providerName\":\"Airfoil%20test\",\"settings\":{\"accounts\":[{\"accountID\":\"81da553d-c6c6-411e-95df-cc4ac8f7e1c2\",\"code\":\"477\",\"name\":\"Salaries\",\"type\":\"WAGESEXPENSE\"},{\"accountID\":\"bd9e85e0-0478-433d-ae9f-0b3c4f04bfe4\",\"code\":\"090\",\"name\":\"Business Bank Account\",\"type\":\"BANK\"},{\"accountID\":\"9ee28149-32a9-4661-8eab-a28738696983\",\"code\":\"814\",\"name\":\"Wages Payable - Payroll\",\"type\":\"WAGESPAYABLE\"},{\"accountID\":\"43072840-e67b-45df-8b90-f52ebedb2779\",\"code\":\"825\",\"name\":\"PAYE Payable\",\"type\":\"PAYELIABILITY\"},{\"accountID\":\"a2377a9f-f5bd-4327-8f85-e3461b591912\",\"code\":\"826\",\"name\":\"NIC Payable\",\"type\":\"NICLIABILITY\"},{\"accountID\":\"4e24254c-2770-433d-9845-8925ded5e14a\",\"code\":\"479\",\"name\":\"Employers National Insurance\",\"type\":\"EMPLOYERSNIC\"},{\"accountID\":\"9ee28149-32a9-4661-8eab-a28738696983\",\"code\":\"814\",\"name\":\"Wages Payable - Payroll\",\"type\":\"PAYEECONTRIBUTION\"}]}}",
+            "headers": {
+              "cache-control": "max-age=0, no-cache, no-store",
+              "connection": "keep-alive",
+              "content-length": "1012",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 15 Dec 2026 13:25:10 GMT",
+              "expires": "Tue, 15 Dec 2026 13:25:10 GMT",
+              "pragma": "no-cache",
+              "server": "tpzgw-c",
+              "x-appminlimit-remaining": "9994",
+              "x-client-tls-ver": "tls1.3",
+              "x-daylimit-remaining": "911",
+              "x-minlimit-remaining": "22"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://api.xero.com/payroll.xro/2.0/Settings/trackingCategories\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.xero.com/payroll.xro/2.0/Settings/trackingCategories",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"dateTimeUTC\":\"2026-12-15T13:25:10.6999648\",\"httpStatusCode\":\"OK\",\"id\":\"58e26316-9c1b-4600-a63e-a189ca5e1836\",\"pagination\":null,\"problem\":null,\"providerName\":\"Airfoil%20test\",\"trackingCategories\":{\"employeeGroupsTrackingCategoryID\":null,\"timesheetTrackingCategoryID\":null}}",
+            "headers": {
+              "cache-control": "max-age=0, no-cache, no-store",
+              "connection": "keep-alive",
+              "content-length": "274",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 15 Dec 2026 13:25:10 GMT",
+              "expires": "Tue, 15 Dec 2026 13:25:10 GMT",
+              "pragma": "no-cache",
+              "server": "tpzgw-c",
+              "x-appminlimit-remaining": "9993",
+              "x-client-tls-ver": "tls1.3",
+              "x-daylimit-remaining": "910",
+              "x-minlimit-remaining": "21"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://api.xero.com/payroll.xro/2.0/Employees/410280c2-242a-44de-8667-40e531c63151/Tax\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.xero.com/payroll.xro/2.0/Employees/410280c2-242a-44de-8667-40e531c63151/Tax",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"dateTimeUTC\":\"2026-12-15T13:25:11.175538\",\"employeeTax\":{\"directorshipStartDate\":null,\"hasPostGraduateLoans\":false,\"isDirector\":false,\"nicCalculationMethod\":null,\"previousTaxPaid\":200,\"previousTaxablePay\":2000,\"starterDeclaration\":\"B.) This is currently their only job\",\"starterType\":\"New Employee with P45\",\"studentLoanDeduction\":null,\"taxCode\":\"1185L\",\"w1M1\":false},\"httpStatusCode\":\"OK\",\"id\":\"fa55beea-530b-4d34-ac95-80fedbb5932d\",\"pagination\":null,\"problem\":null,\"providerName\":\"Airfoil%20test\"}",
+            "headers": {
+              "cache-control": "max-age=0, no-cache, no-store",
+              "connection": "keep-alive",
+              "content-length": "511",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 15 Dec 2026 13:25:11 GMT",
+              "expires": "Tue, 15 Dec 2026 13:25:11 GMT",
+              "pragma": "no-cache",
+              "server": "tpzgw-c",
+              "x-appminlimit-remaining": "9992",
+              "x-client-tls-ver": "tls1.3",
+              "x-daylimit-remaining": "909",
+              "x-minlimit-remaining": "20"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://api.xero.com/payroll.xro/2.0/Employees/89a3c560-81dc-41f3-951d-018d254b6311/Tax\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.xero.com/payroll.xro/2.0/Employees/89a3c560-81dc-41f3-951d-018d254b6311/Tax",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"dateTimeUTC\":\"2026-12-15T13:25:11.6025881\",\"employeeTax\":{\"directorshipStartDate\":null,\"hasPostGraduateLoans\":false,\"isDirector\":false,\"nicCalculationMethod\":null,\"previousTaxPaid\":130,\"previousTaxablePay\":1300,\"starterDeclaration\":\"C.) They have another job or pension\",\"starterType\":\"New Employee with P45\",\"studentLoanDeduction\":null,\"taxCode\":\"1185L\",\"w1M1\":false},\"httpStatusCode\":\"OK\",\"id\":\"4900178f-80be-4d86-93e7-f2e05b781542\",\"pagination\":null,\"problem\":null,\"providerName\":\"Airfoil%20test\"}",
+            "headers": {
+              "cache-control": "max-age=0, no-cache, no-store",
+              "connection": "keep-alive",
+              "content-length": "512",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 15 Dec 2026 13:25:11 GMT",
+              "expires": "Tue, 15 Dec 2026 13:25:11 GMT",
+              "pragma": "no-cache",
+              "server": "tpzgw-c",
+              "x-appminlimit-remaining": "9991",
+              "x-client-tls-ver": "tls1.3",
+              "x-daylimit-remaining": "908",
+              "x-minlimit-remaining": "19"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://api.xero.com/payroll.xro/2.0/Employees/0c0de95f-4345-4522-9440-8557d213eacd/Tax\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.xero.com/payroll.xro/2.0/Employees/0c0de95f-4345-4522-9440-8557d213eacd/Tax",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"dateTimeUTC\":\"2026-12-15T13:25:12.0806093\",\"employeeTax\":{\"directorshipStartDate\":\"2026-11-04T00:00:00\",\"hasPostGraduateLoans\":false,\"isDirector\":true,\"nicCalculationMethod\":\"Annualized\",\"previousTaxPaid\":600,\"previousTaxablePay\":6000,\"starterDeclaration\":\"B.) This is currently their only job\",\"starterType\":\"New Employee with P45\",\"studentLoanDeduction\":null,\"taxCode\":\"1185L\",\"w1M1\":false},\"httpStatusCode\":\"OK\",\"id\":\"bd250023-7faf-463e-a223-ca12e98cc679\",\"pagination\":null,\"problem\":null,\"providerName\":\"Airfoil%20test\"}",
+            "headers": {
+              "cache-control": "max-age=0, no-cache, no-store",
+              "connection": "keep-alive",
+              "content-length": "536",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 15 Dec 2026 13:25:12 GMT",
+              "expires": "Tue, 15 Dec 2026 13:25:12 GMT",
+              "pragma": "no-cache",
+              "server": "tpzgw-c",
+              "x-appminlimit-remaining": "9990",
+              "x-client-tls-ver": "tls1.3",
+              "x-daylimit-remaining": "907",
+              "x-minlimit-remaining": "18"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://api.xero.com/payroll.xro/2.0/Employees/410280c2-242a-44de-8667-40e531c63151/Leave?page=1\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.xero.com/payroll.xro/2.0/Employees/410280c2-242a-44de-8667-40e531c63151/Leave?page=1",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"dateTimeUTC\":\"2026-12-15T13:25:12.5212411\",\"httpStatusCode\":\"OK\",\"id\":\"8090d1bb-135f-4f8e-9a49-6d60ac5d4dd6\",\"leave\":[{\"description\":\"Vacation to Majorca\",\"endDate\":\"2026-11-22T00:00:00\",\"leaveID\":\"2f778782-1b2d-4444-aa0a-585cf2630e53\",\"leaveTypeID\":\"8e3f719a-e676-4eb5-8a10-610b8c8645b6\",\"periods\":[{\"numberOfUnits\":40,\"periodEndDate\":\"2026-11-24T00:00:00\",\"periodStartDate\":\"2026-11-18T00:00:00\",\"periodStatus\":\"Approved\"}],\"startDate\":\"2026-11-18T00:00:00\",\"updatedDateUTC\":\"2026-12-15T13:19:19\"}],\"pagination\":null,\"problem\":null,\"providerName\":\"Airfoil%20test\"}",
+            "headers": {
+              "cache-control": "max-age=0, no-cache, no-store",
+              "connection": "keep-alive",
+              "content-length": "573",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 15 Dec 2026 13:25:12 GMT",
+              "expires": "Tue, 15 Dec 2026 13:25:12 GMT",
+              "pragma": "no-cache",
+              "server": "tpzgw-c",
+              "x-appminlimit-remaining": "9989",
+              "x-client-tls-ver": "tls1.3",
+              "x-daylimit-remaining": "906",
+              "x-minlimit-remaining": "17"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://api.xero.com/payroll.xro/2.0/Employees/89a3c560-81dc-41f3-951d-018d254b6311/Leave?page=1\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.xero.com/payroll.xro/2.0/Employees/89a3c560-81dc-41f3-951d-018d254b6311/Leave?page=1",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"dateTimeUTC\":\"2026-12-15T13:25:12.9807009\",\"httpStatusCode\":\"OK\",\"id\":\"cece2535-b99d-46a4-a59b-7fcd5a490cbe\",\"leave\":[],\"pagination\":null,\"problem\":null,\"providerName\":\"Airfoil%20test\"}",
+            "headers": {
+              "cache-control": "max-age=0, no-cache, no-store",
+              "connection": "keep-alive",
+              "content-length": "187",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 15 Dec 2026 13:25:13 GMT",
+              "expires": "Tue, 15 Dec 2026 13:25:13 GMT",
+              "pragma": "no-cache",
+              "server": "tpzgw-c",
+              "x-appminlimit-remaining": "9988",
+              "x-client-tls-ver": "tls1.3",
+              "x-daylimit-remaining": "905",
+              "x-minlimit-remaining": "16"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://api.xero.com/payroll.xro/2.0/Employees/0c0de95f-4345-4522-9440-8557d213eacd/Leave?page=1\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.xero.com/payroll.xro/2.0/Employees/0c0de95f-4345-4522-9440-8557d213eacd/Leave?page=1",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"dateTimeUTC\":\"2026-12-15T13:25:13.4040762\",\"httpStatusCode\":\"OK\",\"id\":\"16addf0b-7086-4ce7-8d79-d58d693130c7\",\"leave\":[],\"pagination\":null,\"problem\":null,\"providerName\":\"Airfoil%20test\"}",
+            "headers": {
+              "cache-control": "max-age=0, no-cache, no-store",
+              "connection": "keep-alive",
+              "content-length": "187",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 15 Dec 2026 13:25:13 GMT",
+              "expires": "Tue, 15 Dec 2026 13:25:13 GMT",
+              "pragma": "no-cache",
+              "server": "tpzgw-c",
+              "x-appminlimit-remaining": "9987",
+              "x-client-tls-ver": "tls1.3",
+              "x-daylimit-remaining": "904",
+              "x-minlimit-remaining": "15"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://api.xero.com/payroll.xro/2.0/Employees/410280c2-242a-44de-8667-40e531c63151/LeaveBalances?page=1\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.xero.com/payroll.xro/2.0/Employees/410280c2-242a-44de-8667-40e531c63151/LeaveBalances?page=1",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"dateTimeUTC\":\"2026-12-15T13:25:13.9248404\",\"httpStatusCode\":\"OK\",\"id\":\"1398a7e6-cb7a-48bc-9d4b-e2f2c0149d3a\",\"leaveBalances\":[{\"balance\":32,\"leaveTypeID\":\"8e3f719a-e676-4eb5-8a10-610b8c8645b6\",\"name\":\"Holiday\",\"typeOfUnits\":\"Hours\"}],\"pagination\":{\"itemCount\":1,\"page\":1,\"pageCount\":1,\"pageSize\":100},\"problem\":null,\"providerName\":\"Airfoil%20test\"}",
+            "headers": {
+              "cache-control": "max-age=0, no-cache, no-store",
+              "connection": "keep-alive",
+              "content-length": "355",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 15 Dec 2026 13:25:14 GMT",
+              "expires": "Tue, 15 Dec 2026 13:25:14 GMT",
+              "pragma": "no-cache",
+              "server": "tpzgw-c",
+              "x-appminlimit-remaining": "9986",
+              "x-client-tls-ver": "tls1.3",
+              "x-daylimit-remaining": "903",
+              "x-minlimit-remaining": "14"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://api.xero.com/payroll.xro/2.0/Employees/89a3c560-81dc-41f3-951d-018d254b6311/LeaveBalances?page=1\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.xero.com/payroll.xro/2.0/Employees/89a3c560-81dc-41f3-951d-018d254b6311/LeaveBalances?page=1",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"dateTimeUTC\":\"2026-12-15T13:25:14.3956293\",\"httpStatusCode\":\"OK\",\"id\":\"8f77f8d2-777a-4ade-a7a1-04ecd40c0c07\",\"leaveBalances\":[{\"balance\":120,\"leaveTypeID\":\"8e3f719a-e676-4eb5-8a10-610b8c8645b6\",\"name\":\"Holiday\",\"typeOfUnits\":\"Hours\"}],\"pagination\":{\"itemCount\":1,\"page\":1,\"pageCount\":1,\"pageSize\":100},\"problem\":null,\"providerName\":\"Airfoil%20test\"}",
+            "headers": {
+              "cache-control": "max-age=0, no-cache, no-store",
+              "connection": "keep-alive",
+              "content-length": "356",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 15 Dec 2026 13:25:14 GMT",
+              "expires": "Tue, 15 Dec 2026 13:25:14 GMT",
+              "pragma": "no-cache",
+              "server": "tpzgw-c",
+              "x-appminlimit-remaining": "9985",
+              "x-client-tls-ver": "tls1.3",
+              "x-daylimit-remaining": "902",
+              "x-minlimit-remaining": "13"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://api.xero.com/payroll.xro/2.0/Employees/0c0de95f-4345-4522-9440-8557d213eacd/LeaveBalances?page=1\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.xero.com/payroll.xro/2.0/Employees/0c0de95f-4345-4522-9440-8557d213eacd/LeaveBalances?page=1",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"dateTimeUTC\":\"2026-12-15T13:25:14.8773819\",\"httpStatusCode\":\"OK\",\"id\":\"fd4a3a28-f8fe-4653-8036-86603adb3744\",\"leaveBalances\":[],\"pagination\":{\"itemCount\":0,\"page\":1,\"pageCount\":0,\"pageSize\":100},\"problem\":null,\"providerName\":\"Airfoil%20test\"}",
+            "headers": {
+              "cache-control": "max-age=0, no-cache, no-store",
+              "connection": "keep-alive",
+              "content-length": "244",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 15 Dec 2026 13:25:15 GMT",
+              "expires": "Tue, 15 Dec 2026 13:25:15 GMT",
+              "pragma": "no-cache",
+              "server": "tpzgw-c",
+              "x-appminlimit-remaining": "9984",
+              "x-client-tls-ver": "tls1.3",
+              "x-daylimit-remaining": "901",
+              "x-minlimit-remaining": "12"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://api.xero.com/payroll.xro/2.0/Employees/410280c2-242a-44de-8667-40e531c63151/LeaveTypes?page=1\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.xero.com/payroll.xro/2.0/Employees/410280c2-242a-44de-8667-40e531c63151/LeaveTypes?page=1",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"dateTimeUTC\":\"2026-12-15T13:25:15.3036485\",\"httpStatusCode\":\"OK\",\"id\":\"7e5f7d4d-94e5-469d-a50b-e37344fd8375\",\"leaveTypes\":[{\"hoursAccruedAnnually\":200,\"leaveTypeID\":\"8e3f719a-e676-4eb5-8a10-610b8c8645b6\",\"maximumToAccrue\":0,\"openingBalance\":72,\"rateAccruedHourly\":0,\"scheduleOfAccrual\":\"OnAnniversaryDate\",\"scheduleOfAccrualDate\":null,\"unitsAccruedAnnually\":200}],\"pagination\":null,\"problem\":null,\"providerName\":\"Airfoil%20test\"}",
+            "headers": {
+              "cache-control": "max-age=0, no-cache, no-store",
+              "connection": "keep-alive",
+              "content-length": "450",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 15 Dec 2026 13:25:15 GMT",
+              "expires": "Tue, 15 Dec 2026 13:25:15 GMT",
+              "pragma": "no-cache",
+              "server": "tpzgw-c",
+              "x-appminlimit-remaining": "9983",
+              "x-client-tls-ver": "tls1.3",
+              "x-daylimit-remaining": "900",
+              "x-minlimit-remaining": "11"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://api.xero.com/payroll.xro/2.0/Employees/89a3c560-81dc-41f3-951d-018d254b6311/LeaveTypes?page=1\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.xero.com/payroll.xro/2.0/Employees/89a3c560-81dc-41f3-951d-018d254b6311/LeaveTypes?page=1",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"dateTimeUTC\":\"2026-12-15T13:25:15.8302255\",\"httpStatusCode\":\"OK\",\"id\":\"1172eb1f-27e9-4714-875a-f8181a0702f8\",\"leaveTypes\":[{\"hoursAccruedAnnually\":200,\"leaveTypeID\":\"8e3f719a-e676-4eb5-8a10-610b8c8645b6\",\"maximumToAccrue\":0,\"openingBalance\":120,\"rateAccruedHourly\":0,\"scheduleOfAccrual\":\"OnAnniversaryDate\",\"scheduleOfAccrualDate\":null,\"unitsAccruedAnnually\":200}],\"pagination\":null,\"problem\":null,\"providerName\":\"Airfoil%20test\"}",
+            "headers": {
+              "cache-control": "max-age=0, no-cache, no-store",
+              "connection": "keep-alive",
+              "content-length": "451",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 15 Dec 2026 13:25:15 GMT",
+              "expires": "Tue, 15 Dec 2026 13:25:15 GMT",
+              "pragma": "no-cache",
+              "server": "tpzgw-c",
+              "x-appminlimit-remaining": "9982",
+              "x-client-tls-ver": "tls1.3",
+              "x-daylimit-remaining": "899",
+              "x-minlimit-remaining": "10"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://api.xero.com/payroll.xro/2.0/Employees/0c0de95f-4345-4522-9440-8557d213eacd/LeaveTypes?page=1\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.xero.com/payroll.xro/2.0/Employees/0c0de95f-4345-4522-9440-8557d213eacd/LeaveTypes?page=1",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"dateTimeUTC\":\"2026-12-15T13:25:16.2559097\",\"httpStatusCode\":\"OK\",\"id\":\"b710692d-c0aa-4ca2-8b03-4dd1dbe7644e\",\"leaveTypes\":[],\"pagination\":null,\"problem\":null,\"providerName\":\"Airfoil%20test\"}",
+            "headers": {
+              "cache-control": "max-age=0, no-cache, no-store",
+              "connection": "keep-alive",
+              "content-length": "192",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 15 Dec 2026 13:25:16 GMT",
+              "expires": "Tue, 15 Dec 2026 13:25:16 GMT",
+              "pragma": "no-cache",
+              "server": "tpzgw-c",
+              "x-appminlimit-remaining": "9981",
+              "x-client-tls-ver": "tls1.3",
+              "x-daylimit-remaining": "898",
+              "x-minlimit-remaining": "9"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://api.xero.com/payroll.xro/2.0/Employees/410280c2-242a-44de-8667-40e531c63151/PayTemplates\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.xero.com/payroll.xro/2.0/Employees/410280c2-242a-44de-8667-40e531c63151/PayTemplates",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"dateTimeUTC\":\"2026-12-15T13:25:16.7441762\",\"httpStatusCode\":\"OK\",\"id\":\"82d4c42d-9d52-4df2-a444-58973bd0f8c7\",\"pagination\":{\"itemCount\":0,\"page\":1,\"pageCount\":0,\"pageSize\":100},\"payTemplate\":{\"earningTemplates\":[],\"employeeID\":\"410280c2-242a-44de-8667-40e531c63151\"},\"problem\":null,\"providerName\":\"Airfoil%20test\"}",
+            "headers": {
+              "cache-control": "max-age=0, no-cache, no-store",
+              "connection": "keep-alive",
+              "content-length": "315",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 15 Dec 2026 13:25:16 GMT",
+              "expires": "Tue, 15 Dec 2026 13:25:16 GMT",
+              "pragma": "no-cache",
+              "server": "tpzgw-c",
+              "x-appminlimit-remaining": "9980",
+              "x-client-tls-ver": "tls1.3",
+              "x-daylimit-remaining": "897",
+              "x-minlimit-remaining": "8"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://api.xero.com/payroll.xro/2.0/Employees/89a3c560-81dc-41f3-951d-018d254b6311/PayTemplates\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.xero.com/payroll.xro/2.0/Employees/89a3c560-81dc-41f3-951d-018d254b6311/PayTemplates",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"dateTimeUTC\":\"2026-12-15T13:25:17.186782\",\"httpStatusCode\":\"OK\",\"id\":\"a3960ae7-981c-4fba-a265-2879c2c3120b\",\"pagination\":{\"itemCount\":0,\"page\":1,\"pageCount\":0,\"pageSize\":100},\"payTemplate\":{\"earningTemplates\":[],\"employeeID\":\"89a3c560-81dc-41f3-951d-018d254b6311\"},\"problem\":null,\"providerName\":\"Airfoil%20test\"}",
+            "headers": {
+              "cache-control": "max-age=0, no-cache, no-store",
+              "connection": "keep-alive",
+              "content-length": "314",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 15 Dec 2026 13:25:17 GMT",
+              "expires": "Tue, 15 Dec 2026 13:25:17 GMT",
+              "pragma": "no-cache",
+              "server": "tpzgw-c",
+              "x-appminlimit-remaining": "9979",
+              "x-client-tls-ver": "tls1.3",
+              "x-daylimit-remaining": "896",
+              "x-minlimit-remaining": "7"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://api.xero.com/payroll.xro/2.0/Employees/0c0de95f-4345-4522-9440-8557d213eacd/PayTemplates\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.xero.com/payroll.xro/2.0/Employees/0c0de95f-4345-4522-9440-8557d213eacd/PayTemplates",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"dateTimeUTC\":\"2026-12-15T13:25:17.6615394\",\"httpStatusCode\":\"OK\",\"id\":\"ac2154e5-f1e1-4245-bbb5-bfb1f770970f\",\"pagination\":{\"itemCount\":0,\"page\":1,\"pageCount\":0,\"pageSize\":100},\"payTemplate\":{\"earningTemplates\":[{\"earningsRateID\":\"bb52a820-0227-4613-8814-e6a146a5561a\",\"fixedAmount\":null,\"name\":\"Overtime Hours\",\"numberOfUnits\":4,\"payTemplateEarningID\":\"ae47d4dd-51f4-4a36-9700-ef71905d79e1\",\"ratePerUnit\":21.634615}],\"employeeID\":\"0c0de95f-4345-4522-9440-8557d213eacd\"},\"problem\":null,\"providerName\":\"Airfoil%20test\"}",
+            "headers": {
+              "cache-control": "max-age=0, no-cache, no-store",
+              "connection": "keep-alive",
+              "content-length": "524",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 15 Dec 2026 13:25:17 GMT",
+              "expires": "Tue, 15 Dec 2026 13:25:17 GMT",
+              "pragma": "no-cache",
+              "server": "tpzgw-c",
+              "x-appminlimit-remaining": "9978",
+              "x-client-tls-ver": "tls1.3",
+              "x-daylimit-remaining": "895",
+              "x-minlimit-remaining": "6"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://api.xero.com/payroll.xro/2.0/Employees/410280c2-242a-44de-8667-40e531c63151/SalaryAndWages?page=1\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.xero.com/payroll.xro/2.0/Employees/410280c2-242a-44de-8667-40e531c63151/SalaryAndWages?page=1",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"dateTimeUTC\":\"2026-12-15T13:25:18.0852563\",\"httpStatusCode\":\"OK\",\"id\":\"a557d048-e788-4b43-b234-898f3dbc71b9\",\"pagination\":{\"itemCount\":1,\"page\":1,\"pageCount\":1,\"pageSize\":100},\"problem\":null,\"providerName\":\"Airfoil%20test\",\"salaryAndWages\":[{\"annualSalary\":25000,\"earningsRateID\":\"e944c09b-ceeb-4cc6-a1ad-d4cf6c9a35f7\",\"effectiveFrom\":\"2026-11-04T00:00:00\",\"minimumContractedHoursPerWeek\":null,\"numberOfUnitsPerWeek\":40,\"paymentType\":\"Salary\",\"ratePerUnit\":null,\"salaryAndWagesID\":\"c96431d3-f139-45d4-8549-d15a80675be0\",\"status\":\"Active\"}]}",
+            "headers": {
+              "cache-control": "max-age=0, no-cache, no-store",
+              "connection": "keep-alive",
+              "content-length": "552",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 15 Dec 2026 13:25:18 GMT",
+              "expires": "Tue, 15 Dec 2026 13:25:18 GMT",
+              "pragma": "no-cache",
+              "server": "tpzgw-c",
+              "x-appminlimit-remaining": "9977",
+              "x-client-tls-ver": "tls1.3",
+              "x-daylimit-remaining": "894",
+              "x-minlimit-remaining": "5"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://api.xero.com/payroll.xro/2.0/Employees/89a3c560-81dc-41f3-951d-018d254b6311/SalaryAndWages?page=1\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.xero.com/payroll.xro/2.0/Employees/89a3c560-81dc-41f3-951d-018d254b6311/SalaryAndWages?page=1",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"dateTimeUTC\":\"2026-12-15T13:25:18.5104764\",\"httpStatusCode\":\"OK\",\"id\":\"d17a807f-73d2-49a6-9210-1dadf03e8359\",\"pagination\":{\"itemCount\":1,\"page\":1,\"pageCount\":1,\"pageSize\":100},\"problem\":null,\"providerName\":\"Airfoil%20test\",\"salaryAndWages\":[{\"annualSalary\":25000,\"earningsRateID\":\"e944c09b-ceeb-4cc6-a1ad-d4cf6c9a35f7\",\"effectiveFrom\":\"2026-11-04T00:00:00\",\"minimumContractedHoursPerWeek\":null,\"numberOfUnitsPerWeek\":40,\"paymentType\":\"Salary\",\"ratePerUnit\":null,\"salaryAndWagesID\":\"479417ba-16ad-46ea-b027-383cc20970cc\",\"status\":\"Active\"}]}",
+            "headers": {
+              "cache-control": "max-age=0, no-cache, no-store",
+              "connection": "keep-alive",
+              "content-length": "552",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 15 Dec 2026 13:25:18 GMT",
+              "expires": "Tue, 15 Dec 2026 13:25:18 GMT",
+              "pragma": "no-cache",
+              "server": "tpzgw-c",
+              "x-appminlimit-remaining": "9976",
+              "x-client-tls-ver": "tls1.3",
+              "x-daylimit-remaining": "893",
+              "x-minlimit-remaining": "4"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://api.xero.com/payroll.xro/2.0/Employees/0c0de95f-4345-4522-9440-8557d213eacd/SalaryAndWages?page=1\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.xero.com/payroll.xro/2.0/Employees/0c0de95f-4345-4522-9440-8557d213eacd/SalaryAndWages?page=1",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"dateTimeUTC\":\"2026-12-15T13:25:18.9481208\",\"httpStatusCode\":\"OK\",\"id\":\"ce87c75e-6b67-4bbd-a70b-ee84848fec31\",\"pagination\":{\"itemCount\":1,\"page\":1,\"pageCount\":1,\"pageSize\":100},\"problem\":null,\"providerName\":\"Airfoil%20test\",\"salaryAndWages\":[{\"annualSalary\":30000,\"earningsRateID\":\"e944c09b-ceeb-4cc6-a1ad-d4cf6c9a35f7\",\"effectiveFrom\":\"2026-04-02T00:00:00\",\"minimumContractedHoursPerWeek\":null,\"numberOfUnitsPerWeek\":40,\"paymentType\":\"Salary\",\"ratePerUnit\":null,\"salaryAndWagesID\":\"b721e2b8-7f23-4d31-a352-50802ae1d475\",\"status\":\"Active\"}]}",
+            "headers": {
+              "cache-control": "max-age=0, no-cache, no-store",
+              "connection": "keep-alive",
+              "content-length": "552",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 15 Dec 2026 13:25:19 GMT",
+              "expires": "Tue, 15 Dec 2026 13:25:19 GMT",
+              "pragma": "no-cache",
+              "server": "tpzgw-c",
+              "x-appminlimit-remaining": "9975",
+              "x-client-tls-ver": "tls1.3",
+              "x-daylimit-remaining": "892",
+              "x-minlimit-remaining": "3"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://api.xero.com/payroll.xro/2.0/StatutoryLeaves/Summary/410280c2-242a-44de-8667-40e531c63151?page=1\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.xero.com/payroll.xro/2.0/StatutoryLeaves/Summary/410280c2-242a-44de-8667-40e531c63151?page=1",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"dateTimeUTC\":null,\"httpStatusCode\":\"NotFound\",\"id\":\"4cd60425-a9b2-47f1-8b81-b1fa2798fb66\",\"pagination\":null,\"problem\":{\"detail\":\"Resource was not found\",\"instance\":null,\"invalidFields\":null,\"invalidObjects\":null,\"status\":404,\"title\":\"NotFound\",\"type\":\"about:blank\"},\"providerName\":\"Airfoil%20test\",\"statutoryLeaves\":null}",
+            "headers": {
+              "cache-control": "max-age=0, no-cache, no-store",
+              "connection": "keep-alive",
+              "content-length": "323",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 15 Dec 2026 13:25:19 GMT",
+              "expires": "Tue, 15 Dec 2026 13:25:19 GMT",
+              "pragma": "no-cache",
+              "server": "tpzgw-c",
+              "x-appminlimit-remaining": "9974",
+              "x-client-tls-ver": "tls1.3",
+              "x-daylimit-remaining": "891",
+              "x-minlimit-remaining": "2"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://api.xero.com/payroll.xro/2.0/StatutoryLeaves/Summary/89a3c560-81dc-41f3-951d-018d254b6311?page=1\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.xero.com/payroll.xro/2.0/StatutoryLeaves/Summary/89a3c560-81dc-41f3-951d-018d254b6311?page=1",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"dateTimeUTC\":null,\"httpStatusCode\":\"NotFound\",\"id\":\"ab213358-c26b-4028-91c0-08d094a793c9\",\"pagination\":null,\"problem\":{\"detail\":\"Resource was not found\",\"instance\":null,\"invalidFields\":null,\"invalidObjects\":null,\"status\":404,\"title\":\"NotFound\",\"type\":\"about:blank\"},\"providerName\":\"Airfoil%20test\",\"statutoryLeaves\":null}",
+            "headers": {
+              "cache-control": "max-age=0, no-cache, no-store",
+              "connection": "keep-alive",
+              "content-length": "323",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 15 Dec 2026 13:25:19 GMT",
+              "expires": "Tue, 15 Dec 2026 13:25:19 GMT",
+              "pragma": "no-cache",
+              "server": "tpzgw-c",
+              "x-appminlimit-remaining": "9973",
+              "x-client-tls-ver": "tls1.3",
+              "x-daylimit-remaining": "890",
+              "x-minlimit-remaining": "1"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://api.xero.com/payroll.xro/2.0/StatutoryLeaves/Summary/0c0de95f-4345-4522-9440-8557d213eacd?page=1\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.xero.com/payroll.xro/2.0/StatutoryLeaves/Summary/0c0de95f-4345-4522-9440-8557d213eacd?page=1",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"dateTimeUTC\":null,\"httpStatusCode\":\"NotFound\",\"id\":\"7ec091d0-f123-4dc6-b968-3fad33d35d7d\",\"pagination\":null,\"problem\":{\"detail\":\"Resource was not found\",\"instance\":null,\"invalidFields\":null,\"invalidObjects\":null,\"status\":404,\"title\":\"NotFound\",\"type\":\"about:blank\"},\"providerName\":\"Airfoil%20test\",\"statutoryLeaves\":null}",
+            "headers": {
+              "cache-control": "max-age=0, no-cache, no-store",
+              "connection": "keep-alive",
+              "content-length": "323",
+              "content-type": "application/json; charset=utf-8",
+              "date": "Tue, 15 Dec 2026 13:25:20 GMT",
+              "expires": "Tue, 15 Dec 2026 13:25:20 GMT",
+              "pragma": "no-cache",
+              "server": "tpzgw-c",
+              "x-appminlimit-remaining": "9972",
+              "x-client-tls-ver": "tls1.3",
+              "x-daylimit-remaining": "889",
+              "x-minlimit-remaining": "0"
+            }
+          }
+        }
+      }
+    }
+  }
+}
