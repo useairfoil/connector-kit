@@ -9,7 +9,7 @@ import packageJson from "../package.json";
 import { createTableCommand, setupCommand } from "./create-table";
 import { demoCommand } from "./demo";
 import { sandboxCommand } from "./sandbox";
-import { startCommand, checkCommand, deleteTablesCommand } from "./start";
+import { startCommand, startDemoCommand, checkCommand, deleteTablesCommand } from "./start";
 
 const BootstrapLayer = Layer.mergeAll(FetchHttpClient.layer, NodeServices.layer);
 
@@ -18,6 +18,7 @@ const program = Command.make("producer-meta-ads", {}, () => Effect.void).pipe(
     setupCommand,
     deleteTablesCommand,
     startCommand,
+    startDemoCommand,
     checkCommand,
     sandboxCommand,
     createTableCommand,

@@ -9,6 +9,7 @@ import {
 import { Config, Effect, Layer, Logger, Schema } from "effect";
 import { Command } from "effect/cli";
 
+import { demo } from "./demo";
 import { TemplateConnector } from "./index";
 
 const ConnectorLayer = TemplateConnector.layerConfig(TemplateConnector.TemplateConfigDef.config);
@@ -46,4 +47,9 @@ export const checkCommand = ConnectorApp.makeCheckCommand(
     Effect.map((connector) => connector.resources),
     Effect.provide(ConnectorLayer),
   ),
+);
+
+export const startDemoCommand = ConnectorApp.makeStartDemoCommand(demo).pipe(
+  Command.provide(StateStoreLayer),
+  Command.provide(RuntimeConfig.layerHosted()),
 );

@@ -7,7 +7,7 @@ import packageJson from "../package.json";
 import { createTableCommand, setupCommand } from "./create-table";
 import { demoCommand } from "./demo";
 import { sandboxCommand } from "./sandbox";
-import { checkCommand, startCommand } from "./start";
+import { checkCommand, startCommand, startDemoCommand } from "./start";
 
 const BootstrapLayer = Layer.mergeAll(FetchHttpClient.layer, NodeServices.layer);
 
@@ -16,6 +16,7 @@ const program = Command.make("producer-template", {}, () => Effect.void).pipe(
     setupCommand,
     checkCommand,
     startCommand,
+    startDemoCommand,
     sandboxCommand,
     createTableCommand,
     demoCommand,

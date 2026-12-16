@@ -11,6 +11,7 @@ import { Command } from "effect/cli";
 
 import * as ShopifyAuth from "./api/auth";
 import * as ShopifyApiClient from "./api/client";
+import { demo } from "./demo";
 import { ShopifyConnector } from "./index";
 import { ShopifyConnectionConfigDef, ShopifyWebhookConfigDef } from "./manifest";
 import { tableSchemas } from "./tables";
@@ -63,6 +64,11 @@ export const checkCommand = ConnectorApp.makeCheckCommand(
 );
 
 export const deleteTablesCommand = ConnectorApp.makeDeleteTablesCommand(tableSchemas).pipe(
+  Command.provide(StateStoreLayer),
+  Command.provide(RuntimeConfig.layerHosted()),
+);
+
+export const startDemoCommand = ConnectorApp.makeStartDemoCommand(demo).pipe(
   Command.provide(StateStoreLayer),
   Command.provide(RuntimeConfig.layerHosted()),
 );
