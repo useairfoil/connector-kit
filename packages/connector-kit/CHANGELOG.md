@@ -4,6 +4,12 @@
 
 <!-- Start content -->
 
+## 0.15.0
+
+### Minor Changes
+
+- a8032ea: Add `start-demo` command and `AIRFOIL_DEMO_SIZE` / `AIRFOIL_DEMO_SEED` / `AIRFOIL_DEMO_BATCH_SIZE` environment variable fallbacks across Connector Kit and all producers.
+
 ## 0.14.0
 
 ### Minor Changes
