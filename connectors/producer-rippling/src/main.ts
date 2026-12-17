@@ -1,0 +1,28 @@
+import { NodeRuntime, NodeServices } from "@effect/platform-node";
+import { Effect, Layer } from "effect";
+import { Command } from "effect/cli";
+import { FetchHttpClient } from "effect/http";
+
+import packageJson from "../package.json";
+import { createTableCommand, setupCommand } from "./create-table";
+import { demoCommand } from "./demo";
+import { sandboxCommand } from "./sandbox";
+import { checkCommand, startCommand, startDemoCommand } from "./start";
+
+const BootstrapLayer = Layer.mergeAll(FetchHttpClient.layer, NodeServices.layer);
+
+const program = Command.make("producer-rippling", {}, () => Effect.void).pipe(
+  Command.withSubcommands([
+    setupCommand,
+    checkCommand,
+    startCommand,
+    startDemoCommand,
+    sandboxCommand,
+    createTableCommand,
+    demoCommand,
+  ]),
+);
+
+const cli = Command.run(program, { version: packageJson.version });
+
+NodeRuntime.runMain(cli.pipe(Effect.provide(BootstrapLayer), Effect.scoped));
