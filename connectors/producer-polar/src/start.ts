@@ -10,6 +10,7 @@ import { Config, Effect, Layer, Logger, Schema } from "effect";
 import { Command } from "effect/cli";
 
 import * as PolarApiClient from "./api";
+import { demo } from "./demo";
 import { PolarConnector } from "./index";
 import { PolarConnectionConfigDef, PolarWebhookConfigDef } from "./manifest";
 import { tableSchemas } from "./tables";
@@ -57,6 +58,11 @@ export const checkCommand = ConnectorApp.makeCheckCommand(
 );
 
 export const deleteTablesCommand = ConnectorApp.makeDeleteTablesCommand(tableSchemas).pipe(
+  Command.provide(StateStoreLayer),
+  Command.provide(RuntimeConfig.layerHosted()),
+);
+
+export const startDemoCommand = ConnectorApp.makeStartDemoCommand(demo).pipe(
   Command.provide(StateStoreLayer),
   Command.provide(RuntimeConfig.layerHosted()),
 );

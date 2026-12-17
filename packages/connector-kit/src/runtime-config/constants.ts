@@ -14,6 +14,9 @@ export const PlatformRuntimeKey = {
   engineUri: "ENGINE_URI",
   flightUri: "FLIGHT_URI",
   catalog: "AIRFOIL_CATALOG",
+  demoSize: "AIRFOIL_DEMO_SIZE",
+  demoSeed: "AIRFOIL_DEMO_SEED",
+  demoBatchSize: "AIRFOIL_DEMO_BATCH_SIZE",
   otelEnabled: "OTEL_ENABLED",
   otelExporterOtlpEndpoint: "OTEL_EXPORTER_OTLP_ENDPOINT",
   otelExporterOtlpHeaders: "OTEL_EXPORTER_OTLP_HEADERS",
@@ -26,6 +29,7 @@ export const PlatformRuntimeKey = {
 export const PlatformRuntimeDefault = {
   httpPort: 8080,
   stateTable: "_airfoil_connectors_state",
+  demoSize: "32MiB",
 } as const;
 
 const platformRuntimeKeys = HashSet.fromIterable(Object.values(PlatformRuntimeKey));
