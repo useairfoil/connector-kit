@@ -1,0 +1,1246 @@
+{
+  "exports": {
+    "default": {
+      "meta": {
+        "createdAt": "2026-12-05T05:30:00.000Z",
+        "version": "1"
+      },
+      "entries": {}
+    },
+    "Cal.com API (vcr) > checks every table, then backfills and reads changes": {
+      "meta": {
+        "createdAt": "2026-12-05T05:30:00.000Z",
+        "version": "1"
+      },
+      "entries": {
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\",\"cal-api-version\":\"2026-05-01\"},\"method\":\"GET\",\"url\":\"https://api.cal.com/v2/bookings?limit=1\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.cal.com/v2/bookings?limit=1",
+            "headers": {
+              "cal-api-version": "2026-05-01",
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"data\":[{\"absentHost\":false,\"attendees\":[],\"cancellationReason\":\"\",\"createdAt\":\"2026-12-04T19:54:30.417Z\",\"description\":null,\"duration\":60,\"end\":\"2026-12-15T11:00:00.000Z\",\"eventType\":{\"id\":8178059,\"slug\":\"launch-webinar\"},\"eventTypeId\":8178059,\"eventUuid\":\"01a2429f-1225-715b-95d5-47c347ebd43a\",\"hosts\":[{\"displayEmail\":\"jane.host@example.com\",\"email\":\"jane.host@example.com\",\"id\":3551210,\"name\":\"Jane Host\",\"timeZone\":\"Asia/Kolkata\",\"username\":\"jane-host\",\"uuid\":\"ad4dcbc6-e2a0-469c-88f0-6f62e70bef90\"}],\"icsUid\":\"\",\"id\":30045411,\"location\":\"https://app.cal.com/video/9o5errBwbaMbe8kCXaJ2fK\",\"meetingUrl\":\"https://app.cal.com/video/9o5errBwbaMbe8kCXaJ2fK\",\"rating\":null,\"rescheduledByEmail\":null,\"start\":\"2026-12-15T10:00:00.000Z\",\"status\":\"accepted\",\"title\":\"Launch webinar\",\"uid\":\"9o5errBwbaMbe8kCXaJ2fK\",\"updatedAt\":\"2026-12-04T19:54:30.692Z\"}],\"pagination\":{\"hasMore\":true,\"nextCursor\":\"eyJ2IjoxLCJzb3J0VXVpZCI6IjAxYTI3OTI1LTA5MDAtNzg5NC1hZjNlLWFlYmNiNjZjN2M4NyJ9\"},\"status\":\"success\"}",
+            "headers": {
+              "access-control-allow-origin": "*",
+              "cache-control": "public, max-age=0, must-revalidate",
+              "cf-cache-status": "DYNAMIC",
+              "cf-ray": "a650cfa20e93087a-DEL",
+              "connection": "keep-alive",
+              "content-encoding": "br",
+              "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+              "content-type": "application/json; charset=utf-8",
+              "cross-origin-opener-policy": "same-origin",
+              "cross-origin-resource-policy": "same-origin",
+              "date": "Sat, 05 Dec 2026 05:57:02 GMT",
+              "etag": "W/\"3fb-h1S5RCLIVZ8ej2pNu1cZIeUKyyw\"",
+              "origin-agent-cluster": "?1",
+              "referrer-policy": "no-referrer",
+              "server": "cloudflare",
+              "set-cookie": "__cf_bm=CBnw7HWCFNBpgHRHwJLfmOOPYnVOasHU2LM5lB8ynbQ-1796450222.4066157-1.0.1.1-OX2lDYYZ5qdw1UbifV0XoRIP_.snyB6cX9kww7K8Uqmh7JSwghG8LM7SkRGhEFOuvfpJcqpEfEyxs0K1d.we.ux_TL0nSuhofVylDTD8MCY7pje5MhmYEbb_lv7qh2j8; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=cal.com; Expires=Sat, 05 Dec 2026 06:27:02 GMT",
+              "strict-transport-security": "max-age=15552000; includeSubDomains",
+              "transfer-encoding": "chunked",
+              "vary": "accept-encoding",
+              "x-content-type-options": "nosniff",
+              "x-dns-prefetch-control": "off",
+              "x-download-options": "noopen",
+              "x-frame-options": "SAMEORIGIN",
+              "x-permitted-cross-domain-policies": "none",
+              "x-ratelimit-limit-default": "120",
+              "x-ratelimit-remaining-default": "119",
+              "x-ratelimit-reset-default": "60",
+              "x-request-id": "bom1::t98k2-1796450222447-443225775468",
+              "x-vercel-cache": "BYPASS",
+              "x-vercel-id": "bom1::cle1::t98k2-1796450222447-443225775468",
+              "x-xss-protection": "0"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\",\"cal-api-version\":\"2026-06-12\"},\"method\":\"GET\",\"url\":\"https://api.cal.com/v2/event-types\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.cal.com/v2/event-types",
+            "headers": {
+              "cal-api-version": "2026-06-12",
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"data\":[{\"afterEventBuffer\":0,\"allowReschedulingCancelledBookings\":false,\"allowReschedulingPastBookings\":false,\"beforeEventBuffer\":0,\"bookerActiveBookingsLimit\":{\"disabled\":true},\"bookingFields\":[{\"disableOnPrefill\":false,\"field\":\"name\",\"slug\":\"name\",\"variant\":\"fullName\"},{\"disableOnPrefill\":false,\"field\":\"email\",\"hidden\":false,\"required\":true,\"slug\":\"email\"},{\"disableOnPrefill\":false,\"field\":\"attendeePhoneNumber\",\"hidden\":true,\"required\":false,\"slug\":\"attendeePhoneNumber\"},{\"field\":\"location\",\"slug\":\"location\"},{\"disableOnPrefill\":false,\"field\":\"title\",\"hidden\":true,\"required\":true,\"slug\":\"title\"},{\"disableOnPrefill\":false,\"field\":\"notes\",\"hidden\":false,\"required\":false,\"slug\":\"notes\"},{\"disableOnPrefill\":false,\"field\":\"guests\",\"hidden\":false,\"required\":false,\"slug\":\"guests\"},{\"disableOnPrefill\":false,\"field\":\"rescheduleReason\",\"hidden\":false,\"required\":false,\"slug\":\"rescheduleReason\"}],\"bookingProposalCount\":null,\"bookingRequiresAuthentication\":false,\"bookingUrl\":\"https://cal.com/jane-host/product-demo\",\"bookingWindow\":{\"disabled\":true},\"calVideoSettings\":{\"sendTranscriptionEmails\":true},\"confirmationPolicy\":{\"disabled\":true},\"crm\":{},\"currency\":\"usd\",\"description\":\"Walk through the product.\",\"disableCancelling\":{\"disabled\":false},\"disableGuests\":false,\"disableRescheduling\":{\"disabled\":false},\"forwardParamsSuccessRedirect\":true,\"hidden\":false,\"hideCalendarEventDetails\":false,\"hideCalendarNotes\":false,\"hideOrganizerEmail\":false,\"id\":8178052,\"interfaceLanguage\":null,\"isInstantEvent\":false,\"lengthInMinutes\":45,\"locations\":[{\"integration\":\"cal-video\",\"type\":\"integration\"}],\"lockTimeZoneToggleOnBookingPage\":false,\"metadata\":{},\"minimumBookingNotice\":120,\"offsetStart\":0,\"onlyShowFirstAvailableSlot\":false,\"ownerId\":3551210,\"price\":0,\"privateNoteEnabled\":false,\"privateNoteMode\":null,\"privateNoteTemplate\":null,\"recurrence\":null,\"requiresBookerEmailVerification\":false,\"scheduleId\":null,\"seats\":{\"disabled\":true},\"showOptimizedSlots\":false,\"skipAttendeeEmailDeliverabilityCheck\":false,\"slotInterval\":null,\"slug\":\"product-demo\",\"successRedirectUrl\":null,\"title\":\"Product demo\",\"useDestinationCalendarEmail\":false,\"useIsolatedAvailability\":false,\"users\":[{\"avatarUrl\":null,\"brandColor\":null,\"darkBrandColor\":null,\"id\":3551210,\"metadata\":{\"stripeCustomerId\":\"cus_VkXXBxHU2671j7\"},\"name\":\"Jane Host\",\"username\":\"jane-host\",\"uuid\":\"ad4dcbc6-e2a0-469c-88f0-6f62e70bef90\",\"weekStart\":\"Sunday\"}],\"weekStart\":null},{\"afterEventBuffer\":0,\"allowReschedulingCancelledBookings\":false,\"allowReschedulingPastBookings\":false,\"beforeEventBuffer\":0,\"bookerActiveBookingsLimit\":{\"disabled\":true},\"bookingFields\":[{\"disableOnPrefill\":false,\"field\":\"name\",\"slug\":\"name\",\"variant\":\"fullName\"},{\"disableOnPrefill\":false,\"field\":\"email\",\"hidden\":false,\"required\":true,\"slug\":\"email\"},{\"disableOnPrefill\":false,\"field\":\"attendeePhoneNumber\",\"hidden\":true,\"required\":false,\"slug\":\"attendeePhoneNumber\"},{\"field\":\"location\",\"slug\":\"location\"},{\"disableOnPrefill\":false,\"field\":\"title\",\"hidden\":true,\"required\":true,\"slug\":\"title\"},{\"disableOnPrefill\":false,\"field\":\"notes\",\"hidden\":false,\"required\":false,\"slug\":\"notes\"},{\"disableOnPrefill\":false,\"field\":\"guests\",\"hidden\":false,\"required\":false,\"slug\":\"guests\"},{\"disableOnPrefill\":false,\"field\":\"rescheduleReason\",\"hidden\":false,\"required\":false,\"slug\":\"rescheduleReason\"}],\"bookingProposalCount\":null,\"bookingRequiresAuthentication\":false,\"bookingUrl\":\"https://cal.com/jane-host/intro-call\",\"bookingWindow\":{\"disabled\":true},\"calVideoSettings\":{\"sendTranscriptionEmails\":true},\"confirmationPolicy\":{\"disabled\":true},\"crm\":{},\"currency\":\"usd\",\"description\":\"A short first call.\",\"disableCancelling\":{\"disabled\":false},\"disableGuests\":false,\"disableRescheduling\":{\"disabled\":false},\"forwardParamsSuccessRedirect\":true,\"hidden\":false,\"hideCalendarEventDetails\":false,\"hideCalendarNotes\":false,\"hideOrganizerEmail\":false,\"id\":8178051,\"interfaceLanguage\":null,\"isInstantEvent\":false,\"lengthInMinutes\":30,\"locations\":[{\"integration\":\"cal-video\",\"type\":\"integration\"}],\"lockTimeZoneToggleOnBookingPage\":false,\"metadata\":{},\"minimumBookingNotice\":120,\"offsetStart\":0,\"onlyShowFirstAvailableSlot\":false,\"ownerId\":3551210,\"price\":0,\"privateNoteEnabled\":false,\"privateNoteMode\":null,\"privateNoteTemplate\":null,\"recurrence\":null,\"requiresBookerEmailVerification\":false,\"scheduleId\":null,\"seats\":{\"disabled\":true},\"showOptimizedSlots\":false,\"skipAttendeeEmailDeliverabilityCheck\":false,\"slotInterval\":null,\"slug\":\"intro-call\",\"successRedirectUrl\":null,\"title\":\"Intro call\",\"useDestinationCalendarEmail\":false,\"useIsolatedAvailability\":false,\"users\":[{\"avatarUrl\":null,\"brandColor\":null,\"darkBrandColor\":null,\"id\":3551210,\"metadata\":{\"stripeCustomerId\":\"cus_VkXXBxHU2671j7\"},\"name\":\"Jane Host\",\"username\":\"jane-host\",\"uuid\":\"ad4dcbc6-e2a0-469c-88f0-6f62e70bef90\",\"weekStart\":\"Sunday\"}],\"weekStart\":null}],\"status\":\"success\"}",
+            "headers": {
+              "access-control-allow-origin": "*",
+              "cache-control": "public, max-age=0, must-revalidate",
+              "cf-cache-status": "DYNAMIC",
+              "cf-ray": "a650cfa46c26087a-DEL",
+              "connection": "keep-alive",
+              "content-encoding": "br",
+              "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+              "content-type": "application/json; charset=utf-8",
+              "cross-origin-opener-policy": "same-origin",
+              "cross-origin-resource-policy": "same-origin",
+              "date": "Sat, 05 Dec 2026 05:57:03 GMT",
+              "etag": "W/\"1327-ypa3mLpJ94AWlcL66IwwJ13Vkh0\"",
+              "origin-agent-cluster": "?1",
+              "referrer-policy": "no-referrer",
+              "server": "cloudflare",
+              "set-cookie": "__cf_bm=uwWdCdfYe.d7AOEedcYGExpMsGum_Lv8PAX43PvmDkE-1796450222.7827961-1.0.1.1-FZedn8EE7O.erwq1c3uCuH2Z7kLF6hEFZRjnxX5YPKwVvHwunKJNgXIKX_L_IjsOBUuU0ruP29OIYRbeb5czJz2KrbcjVnHR2Cql4QUdYx1ZKMk2lHSp8uzmA5m3k.Ee; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=cal.com; Expires=Sat, 05 Dec 2026 06:27:03 GMT",
+              "strict-transport-security": "max-age=15552000; includeSubDomains",
+              "transfer-encoding": "chunked",
+              "vary": "accept-encoding",
+              "x-content-type-options": "nosniff",
+              "x-dns-prefetch-control": "off",
+              "x-download-options": "noopen",
+              "x-frame-options": "SAMEORIGIN",
+              "x-permitted-cross-domain-policies": "none",
+              "x-ratelimit-limit-default": "120",
+              "x-ratelimit-remaining-default": "118",
+              "x-ratelimit-reset-default": "60",
+              "x-request-id": "bom1::qt4hw-1796450222820-b0327045a91d",
+              "x-vercel-cache": "BYPASS",
+              "x-vercel-id": "bom1::cle1::qt4hw-1796450222820-b0327045a91d",
+              "x-xss-protection": "0"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://api.cal.com/v2/teams\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.cal.com/v2/teams",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"data\":[],\"status\":\"success\"}",
+            "headers": {
+              "access-control-allow-origin": "*",
+              "cache-control": "public, max-age=0, must-revalidate",
+              "cf-cache-status": "DYNAMIC",
+              "cf-ray": "a650cfa6993e087a-DEL",
+              "connection": "keep-alive",
+              "content-length": "30",
+              "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+              "content-type": "application/json; charset=utf-8",
+              "cross-origin-opener-policy": "same-origin",
+              "cross-origin-resource-policy": "same-origin",
+              "date": "Sat, 05 Dec 2026 05:57:03 GMT",
+              "etag": "W/\"1e-JkPcI+pGj7BBTxOuZTVVIm91zaY\"",
+              "origin-agent-cluster": "?1",
+              "referrer-policy": "no-referrer",
+              "server": "cloudflare",
+              "set-cookie": "__cf_bm=8wj9KJ.el3OG.pdrJLX.7q6IGivu.nbRNfjJD.wEWjc-1796450223.1354358-1.0.1.1-BEYL1.aEn8v28ZxcR2uj_UTbz5zMKN_eIZwidMA4G97uJaQEPuyzB9BM0LnpcRm0gio44wGJYfmfxJeP1MuWX5lhpXYoq9ot5o6VCKxp.sY_7sf9jOEyqa7F_RDO__o2; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=cal.com; Expires=Sat, 05 Dec 2026 06:27:03 GMT",
+              "strict-transport-security": "max-age=15552000; includeSubDomains",
+              "x-content-type-options": "nosniff",
+              "x-dns-prefetch-control": "off",
+              "x-download-options": "noopen",
+              "x-frame-options": "SAMEORIGIN",
+              "x-permitted-cross-domain-policies": "none",
+              "x-ratelimit-limit-default": "120",
+              "x-ratelimit-remaining-default": "117",
+              "x-ratelimit-reset-default": "60",
+              "x-request-id": "bom1::rxvtj-1796450223176-8b2d415005c1",
+              "x-vercel-cache": "BYPASS",
+              "x-vercel-id": "bom1::cle1::rxvtj-1796450223176-8b2d415005c1",
+              "x-xss-protection": "0"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\",\"cal-api-version\":\"2024-06-11\"},\"method\":\"GET\",\"url\":\"https://api.cal.com/v2/schedules\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.cal.com/v2/schedules",
+            "headers": {
+              "cal-api-version": "2024-06-11",
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"data\":[{\"availability\":[{\"days\":[\"Monday\",\"Tuesday\",\"Wednesday\",\"Thursday\",\"Friday\"],\"endTime\":\"17:00\",\"startTime\":\"09:00\"}],\"id\":2726818,\"isDefault\":true,\"name\":\"Working hours\",\"overrides\":[],\"ownerId\":3551210,\"timeZone\":\"Asia/Kolkata\"},{\"availability\":[{\"days\":[\"Tuesday\",\"Thursday\"],\"endTime\":\"21:00\",\"startTime\":\"18:00\"}],\"id\":2726834,\"isDefault\":false,\"name\":\"Evening hours\",\"overrides\":[{\"date\":\"2026-12-17\",\"endTime\":\"20:00\",\"startTime\":\"19:00\"}],\"ownerId\":3551210,\"timeZone\":\"Asia/Kolkata\"}],\"status\":\"success\"}",
+            "headers": {
+              "access-control-allow-origin": "*",
+              "cache-control": "public, max-age=0, must-revalidate",
+              "cf-cache-status": "DYNAMIC",
+              "cf-ray": "a650cfa8deae087a-DEL",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+              "content-type": "application/json; charset=utf-8",
+              "cross-origin-opener-policy": "same-origin",
+              "cross-origin-resource-policy": "same-origin",
+              "date": "Sat, 05 Dec 2026 05:57:03 GMT",
+              "etag": "W/\"209-OagUq+zWopl9zKbWH9S1aUjO6qA\"",
+              "origin-agent-cluster": "?1",
+              "referrer-policy": "no-referrer",
+              "server": "cloudflare",
+              "set-cookie": "__cf_bm=3BBxva6rSeaVwe24A1gtiSMmMTVhBuYqaNwLppGqEZo-1796450223.4929543-1.0.1.1-3s6D7GpX0agYY04ToLzV9eUi9lQR6iHpmSjDOuG4tTm8MBh12lGq1Anznr1vkl7w4pjlctuMU2bUMTu6bZiZ1To95lLPAo3KW_aEA29z2Y6zDAw3_R810xXN_Cf6XKXH; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=cal.com; Expires=Sat, 05 Dec 2026 06:27:03 GMT",
+              "strict-transport-security": "max-age=15552000; includeSubDomains",
+              "transfer-encoding": "chunked",
+              "x-content-type-options": "nosniff",
+              "x-dns-prefetch-control": "off",
+              "x-download-options": "noopen",
+              "x-frame-options": "SAMEORIGIN",
+              "x-permitted-cross-domain-policies": "none",
+              "x-ratelimit-limit-default": "120",
+              "x-ratelimit-remaining-default": "116",
+              "x-ratelimit-reset-default": "59",
+              "x-request-id": "bom1::gzwdz-1796450223532-c770bfd460f0",
+              "x-vercel-cache": "BYPASS",
+              "x-vercel-id": "bom1::cle1::gzwdz-1796450223532-c770bfd460f0",
+              "x-xss-protection": "0"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://api.cal.com/v2/me/ooo?take=250&skip=0\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.cal.com/v2/me/ooo?take=250&skip=0",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"data\":[{\"end\":\"2026-12-31T23:59:59.999Z\",\"id\":118189,\"notes\":\"Year end break\",\"reason\":\"vacation\",\"start\":\"2026-12-24T00:00:00.000Z\",\"toUserId\":null,\"userId\":3551210,\"uuid\":\"97330435-bba2-4e6a-8f88-8bd7f8891639\"}],\"status\":\"success\"}",
+            "headers": {
+              "access-control-allow-origin": "*",
+              "cache-control": "public, max-age=0, must-revalidate",
+              "cf-cache-status": "DYNAMIC",
+              "cf-ray": "a650cfaaeb73087a-DEL",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+              "content-type": "application/json; charset=utf-8",
+              "cross-origin-opener-policy": "same-origin",
+              "cross-origin-resource-policy": "same-origin",
+              "date": "Sat, 05 Dec 2026 05:57:04 GMT",
+              "etag": "W/\"eb-ZH59+5X2hM5q0fZmxnSgjUGvWls\"",
+              "origin-agent-cluster": "?1",
+              "referrer-policy": "no-referrer",
+              "server": "cloudflare",
+              "set-cookie": "__cf_bm=Gi4GqwbTz1.xF29yAy4B3t1bcm6TCUM9dgjt.vMnfHM-1796450223.8306675-1.0.1.1-SJ4vAL5jYTVQ_affQW.7slHplrNhSax8FBeg9Lf3LqBIVMqVeHF8NSCHHAdAtD17QIP2ldSj311Y9be34GJgBtq_D36DYhYxyeavHMmzKyu_JSW.ivlAfq4kU_8lYdYG; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=cal.com; Expires=Sat, 05 Dec 2026 06:27:04 GMT",
+              "strict-transport-security": "max-age=15552000; includeSubDomains",
+              "transfer-encoding": "chunked",
+              "x-content-type-options": "nosniff",
+              "x-dns-prefetch-control": "off",
+              "x-download-options": "noopen",
+              "x-frame-options": "SAMEORIGIN",
+              "x-permitted-cross-domain-policies": "none",
+              "x-ratelimit-limit-default": "120",
+              "x-ratelimit-remaining-default": "115",
+              "x-ratelimit-reset-default": "59",
+              "x-request-id": "bom1::xmwbm-1796450223871-3989340afcad",
+              "x-vercel-cache": "BYPASS",
+              "x-vercel-id": "bom1::cle1::xmwbm-1796450223871-3989340afcad",
+              "x-xss-protection": "0"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://api.cal.com/v2/me\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.cal.com/v2/me",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"data\":{\"avatarUrl\":null,\"bio\":\"\",\"defaultScheduleId\":2726818,\"email\":\"jane.host@example.com\",\"id\":3551210,\"locale\":null,\"name\":\"Jane Host\",\"organizationId\":null,\"timeFormat\":12,\"timeZone\":\"Asia/Kolkata\",\"username\":\"jane-host\",\"uuid\":\"ad4dcbc6-e2a0-469c-88f0-6f62e70bef90\",\"weekStart\":\"Sunday\"},\"status\":\"success\"}",
+            "headers": {
+              "access-control-allow-origin": "*",
+              "cache-control": "public, max-age=0, must-revalidate",
+              "cf-cache-status": "DYNAMIC",
+              "cf-ray": "a650cfacf80e087a-DEL",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+              "content-type": "application/json; charset=utf-8",
+              "cross-origin-opener-policy": "same-origin",
+              "cross-origin-resource-policy": "same-origin",
+              "date": "Sat, 05 Dec 2026 05:57:04 GMT",
+              "etag": "W/\"14f-fFm60JZpbdTCpbYbGGp2Cn30J4U\"",
+              "origin-agent-cluster": "?1",
+              "referrer-policy": "no-referrer",
+              "server": "cloudflare",
+              "set-cookie": "__cf_bm=1V.YT2QVyuXrzG5kGUuy_Du3dW8cmAXjYBAKixiC0DM-1796450224.1558971-1.0.1.1-OHRIAels5s0Sc7ZFurCRRsBRoXrHO2Mbgoss4d.U1JrlKbH8aUcF2EZYXZwQ.64dhSFO.oRsRnNcDqvY7Y.7uHL8k2de_s51ECFDXzsXABHInRemV55NvdDkwFj0JkJO; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=cal.com; Expires=Sat, 05 Dec 2026 06:27:04 GMT",
+              "strict-transport-security": "max-age=15552000; includeSubDomains",
+              "transfer-encoding": "chunked",
+              "x-content-type-options": "nosniff",
+              "x-dns-prefetch-control": "off",
+              "x-download-options": "noopen",
+              "x-frame-options": "SAMEORIGIN",
+              "x-permitted-cross-domain-policies": "none",
+              "x-ratelimit-limit-default": "120",
+              "x-ratelimit-remaining-default": "114",
+              "x-ratelimit-reset-default": "59",
+              "x-request-id": "bom1::vrz9t-1796450224192-d6209f31cdcb",
+              "x-vercel-cache": "BYPASS",
+              "x-vercel-id": "bom1::cle1::vrz9t-1796450224192-d6209f31cdcb",
+              "x-xss-protection": "0"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\",\"cal-api-version\":\"2026-09-22\"},\"method\":\"GET\",\"url\":\"https://api.cal.com/v2/workflows?take=250&skip=0\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.cal.com/v2/workflows?take=250&skip=0",
+            "headers": {
+              "cal-api-version": "2026-09-22",
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"data\":[],\"status\":\"success\"}",
+            "headers": {
+              "access-control-allow-origin": "*",
+              "cache-control": "public, max-age=0, must-revalidate",
+              "cf-cache-status": "DYNAMIC",
+              "cf-ray": "a650cfafff12087a-DEL",
+              "connection": "keep-alive",
+              "content-length": "30",
+              "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+              "content-type": "application/json; charset=utf-8",
+              "cross-origin-opener-policy": "same-origin",
+              "cross-origin-resource-policy": "same-origin",
+              "date": "Sat, 05 Dec 2026 05:57:05 GMT",
+              "etag": "W/\"1e-vLTy5KN0FWXrnEbrLjCruCGSYys\"",
+              "origin-agent-cluster": "?1",
+              "referrer-policy": "no-referrer",
+              "server": "cloudflare",
+              "set-cookie": "__cf_bm=QTuS9JgaqSiWDG6Uj0FEAlb3ySs3jM1FfTisB9KjNN4-1796450224.638896-1.0.1.1-qgj5f230A9hie1AZ54J8z28.P6cvS53SIi67r..gPYfbExC1WYBDw83YAKPVdtfjFDXFcbhqizhfb8eJAjoe3KugNt60gJMWPd9_uS6cFmBvLjyYZWUJ08BFmEZKXfdV; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=cal.com; Expires=Sat, 05 Dec 2026 06:27:05 GMT",
+              "strict-transport-security": "max-age=15552000; includeSubDomains",
+              "x-content-type-options": "nosniff",
+              "x-dns-prefetch-control": "off",
+              "x-download-options": "noopen",
+              "x-frame-options": "SAMEORIGIN",
+              "x-permitted-cross-domain-policies": "none",
+              "x-ratelimit-limit-default": "120",
+              "x-ratelimit-remaining-default": "113",
+              "x-ratelimit-reset-default": "58",
+              "x-request-id": "bom1::x9vbp-1796450224677-ffeecbc4e019",
+              "x-vercel-cache": "BYPASS",
+              "x-vercel-id": "bom1::cle1::x9vbp-1796450224677-ffeecbc4e019",
+              "x-xss-protection": "0"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://api.cal.com/v2/contacts?limit=50\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.cal.com/v2/contacts?limit=50",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"data\":[{\"email\":\"jamie@example.com\",\"id\":\"93ac8cfd-502b-403c-aaf0-3a53e68e21cd\",\"isFavorite\":false,\"name\":\"Jamie Rivera\",\"tags\":[],\"type\":\"nonCalUser\"},{\"email\":\"sam@example.com\",\"id\":\"b3a6f15b-eaa4-49c8-9b0d-00bd00af853d\",\"isFavorite\":false,\"name\":\"Sam Ito\",\"tags\":[],\"type\":\"nonCalUser\"}],\"pagination\":{\"hasMore\":false,\"nextCursor\":null},\"status\":\"success\"}",
+            "headers": {
+              "access-control-allow-origin": "*",
+              "cache-control": "public, max-age=0, must-revalidate",
+              "cf-cache-status": "DYNAMIC",
+              "cf-ray": "a650cfb2dd6b087a-DEL",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+              "content-type": "application/json; charset=utf-8",
+              "cross-origin-opener-policy": "same-origin",
+              "cross-origin-resource-policy": "same-origin",
+              "date": "Sat, 05 Dec 2026 05:57:05 GMT",
+              "etag": "W/\"18b-6Niu/go/8xfK3WnJ/zi1jCryKPE\"",
+              "origin-agent-cluster": "?1",
+              "referrer-policy": "no-referrer",
+              "server": "cloudflare",
+              "set-cookie": "__cf_bm=90RINLlUm_1QifnWNwxawClJAWC.7cDEAZwmee02tHI-1796450225.0934687-1.0.1.1-cIYOqM4MlSTKzz7jID8Y_AWY1n55oL3iUGscArqPy12lcUQ4JU7IXnje_EIrBydSvt1JsjCO05KkSHRFbS1ZgAh1jyJCuhh0lZYp1VmnYX2i5JaKNVbXmKT.h3kIcwsz; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=cal.com; Expires=Sat, 05 Dec 2026 06:27:05 GMT",
+              "strict-transport-security": "max-age=15552000; includeSubDomains",
+              "transfer-encoding": "chunked",
+              "x-content-type-options": "nosniff",
+              "x-dns-prefetch-control": "off",
+              "x-download-options": "noopen",
+              "x-frame-options": "SAMEORIGIN",
+              "x-permitted-cross-domain-policies": "none",
+              "x-ratelimit-limit-default": "120",
+              "x-ratelimit-remaining-default": "112",
+              "x-ratelimit-reset-default": "58",
+              "x-request-id": "bom1::djhnr-1796450225134-585c58f8650b",
+              "x-vercel-cache": "BYPASS",
+              "x-vercel-id": "bom1::cle1::djhnr-1796450225134-585c58f8650b",
+              "x-xss-protection": "0"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://api.cal.com/v2/contacts/tags?limit=50\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.cal.com/v2/contacts/tags?limit=50",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"data\":[{\"contactCount\":0,\"id\":\"01a2429f-0b36-7e5b-b5eb-97d12e9d055a\",\"name\":\"Leads\"}],\"pagination\":{\"hasMore\":false,\"nextCursor\":null},\"status\":\"success\"}",
+            "headers": {
+              "access-control-allow-origin": "*",
+              "cache-control": "public, max-age=0, must-revalidate",
+              "cf-cache-status": "DYNAMIC",
+              "cf-ray": "a650cfb55b54087a-DEL",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+              "content-type": "application/json; charset=utf-8",
+              "cross-origin-opener-policy": "same-origin",
+              "cross-origin-resource-policy": "same-origin",
+              "date": "Sat, 05 Dec 2026 05:57:05 GMT",
+              "etag": "W/\"9c-FsEXi62+NdRelc3CUA976KWQkkk\"",
+              "origin-agent-cluster": "?1",
+              "referrer-policy": "no-referrer",
+              "server": "cloudflare",
+              "set-cookie": "__cf_bm=RxU3TVl15W1CR2VVWv_HGHmjOYyZm_HRJd21Q0pLheM-1796450225.4931326-1.0.1.1-grz0VUtioLW5053UQMXr7VEv1BxpE1Ap9tpBP5JMcNN3vxd39HCvFBq3IL8QbHmtvTttoLDHhXWz2_MV2Qw_U44H3no95wzVxHNoh16X1PZ31jGyFiaEYB.gyKpsVZ_l; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=cal.com; Expires=Sat, 05 Dec 2026 06:27:05 GMT",
+              "strict-transport-security": "max-age=15552000; includeSubDomains",
+              "transfer-encoding": "chunked",
+              "x-content-type-options": "nosniff",
+              "x-dns-prefetch-control": "off",
+              "x-download-options": "noopen",
+              "x-frame-options": "SAMEORIGIN",
+              "x-permitted-cross-domain-policies": "none",
+              "x-ratelimit-limit-default": "120",
+              "x-ratelimit-remaining-default": "111",
+              "x-ratelimit-reset-default": "57",
+              "x-request-id": "bom1::dpv5q-1796450225530-85d10ea7765f",
+              "x-vercel-cache": "BYPASS",
+              "x-vercel-id": "bom1::cle1::dpv5q-1796450225530-85d10ea7765f",
+              "x-xss-protection": "0"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://api.cal.com/v2/calendars\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.cal.com/v2/calendars",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"data\":{\"connectedCalendars\":[],\"destinationCalendar\":{}},\"status\":\"success\"}",
+            "headers": {
+              "access-control-allow-origin": "*",
+              "cache-control": "public, max-age=0, must-revalidate",
+              "cf-cache-status": "DYNAMIC",
+              "cf-ray": "a650cfb7c8fd087a-DEL",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+              "content-type": "application/json; charset=utf-8",
+              "cross-origin-opener-policy": "same-origin",
+              "cross-origin-resource-policy": "same-origin",
+              "date": "Sat, 05 Dec 2026 05:57:06 GMT",
+              "etag": "W/\"4e-9FTl6y+Kg8vf2FOmj8VxMaNaXvI\"",
+              "origin-agent-cluster": "?1",
+              "referrer-policy": "no-referrer",
+              "server": "cloudflare",
+              "set-cookie": "__cf_bm=fEjIc3dI2lBrf0mjpibK.4jEZUl3G7abnFdZz.elJ0k-1796450225.8827093-1.0.1.1-VBhqNmG6dIqSvmMHJnNTZ_KLRKXH3XkiaUHj_wq9puDdOXRkeyIaR0XbaTp4e7.N8g6ka.7CQo.bERIpMfDhksYjltdp0w56BI064_a3VF4rgrThJar_xIV_noU2PdVo; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=cal.com; Expires=Sat, 05 Dec 2026 06:27:06 GMT",
+              "strict-transport-security": "max-age=15552000; includeSubDomains",
+              "transfer-encoding": "chunked",
+              "x-content-type-options": "nosniff",
+              "x-dns-prefetch-control": "off",
+              "x-download-options": "noopen",
+              "x-frame-options": "SAMEORIGIN",
+              "x-permitted-cross-domain-policies": "none",
+              "x-ratelimit-limit-default": "120",
+              "x-ratelimit-remaining-default": "110",
+              "x-ratelimit-reset-default": "57",
+              "x-request-id": "bom1::zdx57-1796450225921-90ee8cec280e",
+              "x-vercel-cache": "BYPASS",
+              "x-vercel-id": "bom1::cle1::zdx57-1796450225921-90ee8cec280e",
+              "x-xss-protection": "0"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://api.cal.com/v2/conferencing\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.cal.com/v2/conferencing",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"data\":[],\"status\":\"success\"}",
+            "headers": {
+              "access-control-allow-origin": "*",
+              "cache-control": "public, max-age=0, must-revalidate",
+              "cf-cache-status": "DYNAMIC",
+              "cf-ray": "a650cfb9ee18087a-DEL",
+              "connection": "keep-alive",
+              "content-length": "30",
+              "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+              "content-type": "application/json; charset=utf-8",
+              "cross-origin-opener-policy": "same-origin",
+              "cross-origin-resource-policy": "same-origin",
+              "date": "Sat, 05 Dec 2026 05:57:06 GMT",
+              "etag": "W/\"1e-JkPcI+pGj7BBTxOuZTVVIm91zaY\"",
+              "origin-agent-cluster": "?1",
+              "referrer-policy": "no-referrer",
+              "server": "cloudflare",
+              "set-cookie": "__cf_bm=4H1cY2qLgVTezEr.plVxb_3eneNV3Va5A1fALE22eME-1796450226.2235901-1.0.1.1-sJOpLGU4xdlrVOHGCsf3aVF4LCEfLfl.maib1kawGf0z.UmONJYjbQYPH.TDWJ7csLipFJbmGiT68E5Hy6Xduh1s5Gqj4QXVOaEJnquqQ1ptJn1Ys87_Etemiuyn43sP; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=cal.com; Expires=Sat, 05 Dec 2026 06:27:06 GMT",
+              "strict-transport-security": "max-age=15552000; includeSubDomains",
+              "x-content-type-options": "nosniff",
+              "x-dns-prefetch-control": "off",
+              "x-download-options": "noopen",
+              "x-frame-options": "SAMEORIGIN",
+              "x-permitted-cross-domain-policies": "none",
+              "x-ratelimit-limit-default": "120",
+              "x-ratelimit-remaining-default": "109",
+              "x-ratelimit-reset-default": "57",
+              "x-request-id": "bom1::zdx57-1796450226263-4b91f7e926c1",
+              "x-vercel-cache": "BYPASS",
+              "x-vercel-id": "bom1::cle1::zdx57-1796450226263-4b91f7e926c1",
+              "x-xss-protection": "0"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\",\"cal-api-version\":\"2026-05-01\"},\"method\":\"GET\",\"url\":\"https://api.cal.com/v2/events?limit=250\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.cal.com/v2/events?limit=250",
+            "headers": {
+              "cal-api-version": "2026-05-01",
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"data\":[{\"background\":null,\"cancellationReason\":null,\"cancelledAt\":null,\"capacity\":50,\"category\":\"meetup\",\"checkInClosesAt\":\"2026-12-15T23:00:00.000Z\",\"checkInOpensAt\":\"2026-12-14T22:00:00.000Z\",\"confirmedCount\":0,\"coverImageUrl\":null,\"currency\":null,\"description\":null,\"endTime\":\"2026-12-15T11:00:00.000Z\",\"guestList\":\"names\",\"hidden\":false,\"hosts\":[{\"avatarUrl\":\"\",\"name\":\"Jane Host\",\"userId\":3551210,\"username\":\"jane-host\"}],\"kind\":\"single\",\"liveStreams\":[],\"locations\":[{\"currency\":null,\"id\":\"a1ca10dd-39e5-448b-904a-61179b6ef6ac\",\"integration\":\"cal-video\",\"price\":null,\"type\":\"integration\"}],\"paymentTimeoutMinutes\":null,\"paymentsEnabled\":true,\"poster\":{\"headline\":null,\"layout\":\"waves\",\"palette\":{\"accent\":\"#C2A1EB\",\"background\":\"#372D45\",\"foreground\":\"#F5EBDA\"},\"seed\":553304573},\"price\":null,\"publishedAt\":\"2026-12-04T19:54:30.410Z\",\"registrationClosesAt\":null,\"registrationFields\":[{\"disableOnPrefill\":false,\"field\":\"name\",\"slug\":\"name\",\"variant\":\"fullName\"},{\"disableOnPrefill\":false,\"field\":\"email\",\"hidden\":false,\"required\":true,\"slug\":\"email\"}],\"registrationOpensAt\":null,\"requiresApproval\":false,\"showOrganizerEmail\":true,\"showPresentedBy\":true,\"slug\":\"launch-webinar\",\"startTime\":\"2026-12-15T10:00:00.000Z\",\"status\":\"published\",\"teamId\":null,\"theme\":null,\"timeZone\":\"Asia/Kolkata\",\"title\":\"Launch webinar\",\"userId\":3551210,\"uuid\":\"01a2429f-1225-715b-95d5-47c347ebd43a\",\"visibility\":\"PUBLIC\",\"waitlistEnabled\":false},{\"background\":null,\"cancellationReason\":null,\"cancelledAt\":null,\"capacity\":null,\"category\":\"meetup\",\"checkInClosesAt\":\"2026-12-05T23:00:00.000Z\",\"checkInOpensAt\":\"2026-12-04T22:00:00.000Z\",\"confirmedCount\":0,\"coverImageUrl\":null,\"currency\":null,\"description\":\"Open Q and A.\",\"endTime\":\"2026-12-05T11:00:00.000Z\",\"guestList\":\"names\",\"hidden\":false,\"hosts\":[{\"avatarUrl\":\"\",\"name\":\"Jane Host\",\"userId\":3551210,\"username\":\"jane-host\"}],\"kind\":\"single\",\"liveStreams\":[],\"locations\":[{\"currency\":null,\"id\":\"b712231b-61c2-44f3-96d7-b3d5a1d385a2\",\"integration\":\"cal-video\",\"price\":null,\"type\":\"integration\"}],\"paymentTimeoutMinutes\":null,\"paymentsEnabled\":true,\"poster\":{\"headline\":null,\"layout\":\"halftone\",\"palette\":{\"accent\":\"#9463CB\",\"background\":\"#F3DE91\",\"foreground\":\"#433158\"},\"seed\":367860907},\"price\":null,\"publishedAt\":\"2026-12-04T19:54:31.232Z\",\"registrationClosesAt\":null,\"registrationFields\":[{\"disableOnPrefill\":false,\"field\":\"name\",\"slug\":\"name\",\"variant\":\"fullName\"},{\"disableOnPrefill\":false,\"field\":\"email\",\"hidden\":false,\"required\":true,\"slug\":\"email\"}],\"registrationOpensAt\":null,\"requiresApproval\":false,\"showOrganizerEmail\":true,\"showPresentedBy\":true,\"slug\":\"office-hours-dec\",\"startTime\":\"2026-12-05T10:00:00.000Z\",\"status\":\"published\",\"teamId\":null,\"theme\":null,\"timeZone\":\"Asia/Kolkata\",\"title\":\"Office hours\",\"userId\":3551210,\"uuid\":\"01a2429f-59e9-7121-b138-59068ccb89c6\",\"visibility\":\"PUBLIC\",\"waitlistEnabled\":false}],\"pagination\":{\"hasMore\":false,\"nextCursor\":null},\"status\":\"success\"}",
+            "headers": {
+              "access-control-allow-origin": "*",
+              "cache-control": "public, max-age=0, must-revalidate",
+              "cf-cache-status": "DYNAMIC",
+              "cf-ray": "a650cfbbea94087a-DEL",
+              "connection": "keep-alive",
+              "content-encoding": "br",
+              "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+              "content-type": "application/json; charset=utf-8",
+              "cross-origin-opener-policy": "same-origin",
+              "cross-origin-resource-policy": "same-origin",
+              "date": "Sat, 05 Dec 2026 05:57:07 GMT",
+              "etag": "W/\"b96-6Bc/ipktlqALJ7L8PAnujP1LOO8\"",
+              "origin-agent-cluster": "?1",
+              "referrer-policy": "no-referrer",
+              "server": "cloudflare",
+              "set-cookie": "__cf_bm=.D_Vs1_mryJ8bi1acxgUn3xriRTx92NXEUR4qB6Pr4g-1796450226.5436597-1.0.1.1-VfwPRAnjI93ApRP8qjZs9XrAmOhHT1JoV4oM.3ZDRRDz9A1d_osvG27i9iqNaZghAAwNGiRh7HxRBEZ6K7cqxeA83TrXdwAcjKaAR2irJQ.95_hmsUaBU.JGH9fNqnM9; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=cal.com; Expires=Sat, 05 Dec 2026 06:27:07 GMT",
+              "strict-transport-security": "max-age=15552000; includeSubDomains",
+              "transfer-encoding": "chunked",
+              "vary": "accept-encoding",
+              "x-content-type-options": "nosniff",
+              "x-dns-prefetch-control": "off",
+              "x-download-options": "noopen",
+              "x-frame-options": "SAMEORIGIN",
+              "x-permitted-cross-domain-policies": "none",
+              "x-ratelimit-limit-default": "120",
+              "x-ratelimit-remaining-default": "108",
+              "x-ratelimit-reset-default": "56",
+              "x-request-id": "bom1::627tj-1796450226581-ee4d15629fea",
+              "x-vercel-cache": "BYPASS",
+              "x-vercel-id": "bom1::cle1::627tj-1796450226581-ee4d15629fea",
+              "x-xss-protection": "0"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://api.cal.com/v2/events/01a2429f-1225-715b-95d5-47c347ebd43a/bookings?status=PENDING_APPROVAL%2CWAITLISTED%2CPENDING_PAYMENT%2CPENDING_CONFIRMATION%2COFFER_EXPIRED%2CCONFIRMED%2CDECLINED%2CCANCELLED%2CRESERVED&limit=250\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.cal.com/v2/events/01a2429f-1225-715b-95d5-47c347ebd43a/bookings?status=PENDING_APPROVAL%2CWAITLISTED%2CPENDING_PAYMENT%2CPENDING_CONFIRMATION%2COFFER_EXPIRED%2CCONFIRMED%2CDECLINED%2CCANCELLED%2CRESERVED&limit=250",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"data\":[],\"pagination\":{\"hasMore\":false,\"nextCursor\":null},\"status\":\"success\"}",
+            "headers": {
+              "access-control-allow-origin": "*",
+              "cache-control": "public, max-age=0, must-revalidate",
+              "cf-cache-status": "DYNAMIC",
+              "cf-ray": "a650cfbf2a4d087a-DEL",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+              "content-type": "application/json; charset=utf-8",
+              "cross-origin-opener-policy": "same-origin",
+              "cross-origin-resource-policy": "same-origin",
+              "date": "Sat, 05 Dec 2026 05:57:07 GMT",
+              "etag": "W/\"4f-0h5C4UoXq07Unnvm7IKMtWgOUrY\"",
+              "origin-agent-cluster": "?1",
+              "referrer-policy": "no-referrer",
+              "server": "cloudflare",
+              "set-cookie": "__cf_bm=Vgw1UzBhMP4_wAzaz9y8mhDL33Wf2SSBdsATQs0b.04-1796450227.0661185-1.0.1.1-aZjR7Xvb4Mg6ReWcgrgCYqNqMRYUOn2agZVPvZZE7ozwaYEz1_NAOAY3uzRCGiFwAWJ8YHztGVjqK3GxbvprkRVbdShPYQ55JS20pW0ic9T6RMoF.H4KpwBLtg5oSU.j; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=cal.com; Expires=Sat, 05 Dec 2026 06:27:07 GMT",
+              "strict-transport-security": "max-age=15552000; includeSubDomains",
+              "transfer-encoding": "chunked",
+              "x-content-type-options": "nosniff",
+              "x-dns-prefetch-control": "off",
+              "x-download-options": "noopen",
+              "x-frame-options": "SAMEORIGIN",
+              "x-permitted-cross-domain-policies": "none",
+              "x-ratelimit-limit-default": "120",
+              "x-ratelimit-remaining-default": "107",
+              "x-ratelimit-reset-default": "56",
+              "x-request-id": "bom1::dpw48-1796450227105-dcc007cb9ff4",
+              "x-vercel-cache": "BYPASS",
+              "x-vercel-id": "bom1::cle1::dpw48-1796450227105-dcc007cb9ff4",
+              "x-xss-protection": "0"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://api.cal.com/v2/events/01a2429f-59e9-7121-b138-59068ccb89c6/bookings?status=PENDING_APPROVAL%2CWAITLISTED%2CPENDING_PAYMENT%2CPENDING_CONFIRMATION%2COFFER_EXPIRED%2CCONFIRMED%2CDECLINED%2CCANCELLED%2CRESERVED&limit=250\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.cal.com/v2/events/01a2429f-59e9-7121-b138-59068ccb89c6/bookings?status=PENDING_APPROVAL%2CWAITLISTED%2CPENDING_PAYMENT%2CPENDING_CONFIRMATION%2COFFER_EXPIRED%2CCONFIRMED%2CDECLINED%2CCANCELLED%2CRESERVED&limit=250",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"data\":[],\"pagination\":{\"hasMore\":false,\"nextCursor\":null},\"status\":\"success\"}",
+            "headers": {
+              "access-control-allow-origin": "*",
+              "cache-control": "public, max-age=0, must-revalidate",
+              "cf-cache-status": "DYNAMIC",
+              "cf-ray": "a650cfc1a88d087a-DEL",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+              "content-type": "application/json; charset=utf-8",
+              "cross-origin-opener-policy": "same-origin",
+              "cross-origin-resource-policy": "same-origin",
+              "date": "Sat, 05 Dec 2026 05:57:07 GMT",
+              "etag": "W/\"4f-0h5C4UoXq07Unnvm7IKMtWgOUrY\"",
+              "origin-agent-cluster": "?1",
+              "referrer-policy": "no-referrer",
+              "server": "cloudflare",
+              "set-cookie": "__cf_bm=CvKxZ07tPRnxIISLN6NweVkGcSEv8T_Ngt6_1DKmN0Q-1796450227.465232-1.0.1.1-l_9dNXUV.sF6PbWSp2x.h0Bba_pBkNHbguRLIphfvRATkmmQhdteewgG54BL6WwfInRRnHOSKME1HsgUYj.4wyqdCjoNgiZYIPHfyoyq.msIgSHdQs8pioL4OF46pX6g; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=cal.com; Expires=Sat, 05 Dec 2026 06:27:07 GMT",
+              "strict-transport-security": "max-age=15552000; includeSubDomains",
+              "transfer-encoding": "chunked",
+              "x-content-type-options": "nosniff",
+              "x-dns-prefetch-control": "off",
+              "x-download-options": "noopen",
+              "x-frame-options": "SAMEORIGIN",
+              "x-permitted-cross-domain-policies": "none",
+              "x-ratelimit-limit-default": "120",
+              "x-ratelimit-remaining-default": "106",
+              "x-ratelimit-reset-default": "55",
+              "x-request-id": "bom1::8dbj5-1796450227502-847b9b8a5315",
+              "x-vercel-cache": "BYPASS",
+              "x-vercel-id": "bom1::cle1::8dbj5-1796450227502-847b9b8a5315",
+              "x-xss-protection": "0"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\",\"cal-api-version\":\"2026-06-12\"},\"method\":\"GET\",\"url\":\"https://api.cal.com/v2/event-types/8178052/history?limit=50\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.cal.com/v2/event-types/8178052/history?limit=50",
+            "headers": {
+              "cal-api-version": "2026-06-12",
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"data\":{\"auditLogs\":[{\"action\":\"EVENT_TYPE_MODIFIED\",\"actionDisplayTitle\":\"Jane Host modified the event type\",\"actor\":{\"displayAvatar\":null,\"displayEmail\":\"jane.host@example.com\",\"displayName\":\"Jane Host\",\"type\":\"USER\"},\"displayFields\":[{\"fieldValue\":{\"type\":\"rawValue\",\"value\":\"{\\n  \\\"changedFields\\\": [],\\n  \\\"changes\\\": [],\\n  \\\"version\\\": 1\\n}\"},\"label\":\"No field changes detected\"}],\"displayJson\":{\"changedFields\":[],\"changes\":[],\"version\":1},\"id\":\"01a2429d-dd6b-73d1-9a3e-d5490e7e4946\",\"impersonatedBy\":null,\"source\":\"WEBAPP\",\"timestamp\":\"2026-12-04T19:52:51.817Z\",\"type\":\"RECORD_MODIFIED\"}],\"eventTypeId\":8178052},\"pagination\":{\"hasMore\":false,\"nextCursor\":null},\"status\":\"success\"}",
+            "headers": {
+              "access-control-allow-origin": "*",
+              "cache-control": "public, max-age=0, must-revalidate",
+              "cf-cache-status": "DYNAMIC",
+              "cf-ray": "a650cfc45f73087a-DEL",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+              "content-type": "application/json; charset=utf-8",
+              "cross-origin-opener-policy": "same-origin",
+              "cross-origin-resource-policy": "same-origin",
+              "date": "Sat, 05 Dec 2026 05:57:08 GMT",
+              "etag": "W/\"2c3-MLjloz9AvKpkUqDIwfW0fU/Dc04\"",
+              "origin-agent-cluster": "?1",
+              "referrer-policy": "no-referrer",
+              "server": "cloudflare",
+              "set-cookie": "__cf_bm=HRfW94wLXwpqCv2bipB5swjfKVDzMagD6JvMtjLDX0U-1796450227.9006398-1.0.1.1-NwNILNhjOrEm442D2c13OBWgzblOCQuORFwJj0LV9MLu4092PWpUKUMEvV6rR3eaxgTwVef0uJdsMq58vfdm5LWAXdrkV3drHK30trLgHPZBhbwlrcMF9oou7hxusIR2; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=cal.com; Expires=Sat, 05 Dec 2026 06:27:08 GMT",
+              "strict-transport-security": "max-age=15552000; includeSubDomains",
+              "transfer-encoding": "chunked",
+              "x-content-type-options": "nosniff",
+              "x-dns-prefetch-control": "off",
+              "x-download-options": "noopen",
+              "x-frame-options": "SAMEORIGIN",
+              "x-permitted-cross-domain-policies": "none",
+              "x-ratelimit-limit-default": "120",
+              "x-ratelimit-remaining-default": "105",
+              "x-ratelimit-reset-default": "55",
+              "x-request-id": "bom1::vchwk-1796450227940-d70d03fa6c09",
+              "x-vercel-cache": "BYPASS",
+              "x-vercel-id": "bom1::cle1::vchwk-1796450227940-d70d03fa6c09",
+              "x-xss-protection": "0"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\",\"cal-api-version\":\"2026-06-12\"},\"method\":\"GET\",\"url\":\"https://api.cal.com/v2/event-types/8178051/history?limit=50\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.cal.com/v2/event-types/8178051/history?limit=50",
+            "headers": {
+              "cal-api-version": "2026-06-12",
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"data\":{\"auditLogs\":[{\"action\":\"EVENT_TYPE_MODIFIED\",\"actionDisplayTitle\":\"Jane Host modified the event type\",\"actor\":{\"displayAvatar\":null,\"displayEmail\":\"jane.host@example.com\",\"displayName\":\"Jane Host\",\"type\":\"USER\"},\"displayFields\":[{\"fieldValue\":{\"type\":\"rawValue\",\"value\":\"{\\n  \\\"changedFields\\\": [],\\n  \\\"changes\\\": [],\\n  \\\"version\\\": 1\\n}\"},\"label\":\"No field changes detected\"}],\"displayJson\":{\"changedFields\":[],\"changes\":[],\"version\":1},\"id\":\"01a2429d-daee-7139-85f5-22ad12add750\",\"impersonatedBy\":null,\"source\":\"WEBAPP\",\"timestamp\":\"2026-12-04T19:52:51.179Z\",\"type\":\"RECORD_MODIFIED\"}],\"eventTypeId\":8178051},\"pagination\":{\"hasMore\":false,\"nextCursor\":null},\"status\":\"success\"}",
+            "headers": {
+              "access-control-allow-origin": "*",
+              "cache-control": "public, max-age=0, must-revalidate",
+              "cf-cache-status": "DYNAMIC",
+              "cf-ray": "a650cfc71d9e087a-DEL",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+              "content-type": "application/json; charset=utf-8",
+              "cross-origin-opener-policy": "same-origin",
+              "cross-origin-resource-policy": "same-origin",
+              "date": "Sat, 05 Dec 2026 05:57:08 GMT",
+              "etag": "W/\"2c3-ufwjfcb+rM6ByjXRrxXjvqGYIQE\"",
+              "origin-agent-cluster": "?1",
+              "referrer-policy": "no-referrer",
+              "server": "cloudflare",
+              "set-cookie": "__cf_bm=usJgSubaYNPBLbanlViQvsGOKGy.ZIVyIvYWcn.I3RM-1796450228.3366408-1.0.1.1-BG2GBrITDs6Cdumuh5tl21p29Ld6NPsaEMiRO9rryCV38U4y8f17472ei356oR3KWczjYO84vzZQgnek0jkkWFXlvL2aozUkFfp2VMVT3c2YlQ_vSB3vFDzW8ZHWlI2Q; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=cal.com; Expires=Sat, 05 Dec 2026 06:27:08 GMT",
+              "strict-transport-security": "max-age=15552000; includeSubDomains",
+              "transfer-encoding": "chunked",
+              "x-content-type-options": "nosniff",
+              "x-dns-prefetch-control": "off",
+              "x-download-options": "noopen",
+              "x-frame-options": "SAMEORIGIN",
+              "x-permitted-cross-domain-policies": "none",
+              "x-ratelimit-limit-default": "120",
+              "x-ratelimit-remaining-default": "104",
+              "x-ratelimit-reset-default": "54",
+              "x-request-id": "bom1::hblfq-1796450228375-edcd8cf11ad8",
+              "x-vercel-cache": "BYPASS",
+              "x-vercel-id": "bom1::cle1::hblfq-1796450228375-edcd8cf11ad8",
+              "x-xss-protection": "0"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://api.cal.com/v2/webhooks?take=250&skip=0\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.cal.com/v2/webhooks?take=250&skip=0",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"data\":[{\"active\":false,\"customHeaders\":[],\"id\":\"68edcd55-e135-4ee0-9c9e-e1e1c37b5946\",\"payloadTemplate\":null,\"subscriberUrl\":\"https://example.com/calcom-hook\",\"time\":null,\"timeUnit\":null,\"triggers\":[\"BOOKING_CREATED\",\"BOOKING_CANCELLED\"],\"userId\":3551210,\"version\":\"2021-10-20\"}],\"status\":\"success\"}",
+            "headers": {
+              "access-control-allow-origin": "*",
+              "cache-control": "public, max-age=0, must-revalidate",
+              "cf-cache-status": "DYNAMIC",
+              "cf-ray": "a650cfc9ec28087a-DEL",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+              "content-type": "application/json; charset=utf-8",
+              "cross-origin-opener-policy": "same-origin",
+              "cross-origin-resource-policy": "same-origin",
+              "date": "Sat, 05 Dec 2026 05:57:09 GMT",
+              "etag": "W/\"14d-6kxaWMLd4xg9EqrcdhmrmtMl14g\"",
+              "origin-agent-cluster": "?1",
+              "referrer-policy": "no-referrer",
+              "server": "cloudflare",
+              "set-cookie": "__cf_bm=VUXEsfY9.aoCsb3_lzkOY5oeEku8bEAfdq2cew7rqs8-1796450228.7824104-1.0.1.1-ti43ItE1VFxKdSlA1GQnJL7..MD4iiBq5Rje2H61PF9UIy_.hMXaJgyBrO6spyvhj7etHzI6NwVvysqCEiAa8bF4Pf35dgr3Jl1XYQ6e85Et2NhUJBfj0A0dDO7Qw2Zd; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=cal.com; Expires=Sat, 05 Dec 2026 06:27:09 GMT",
+              "strict-transport-security": "max-age=15552000; includeSubDomains",
+              "transfer-encoding": "chunked",
+              "x-content-type-options": "nosniff",
+              "x-dns-prefetch-control": "off",
+              "x-download-options": "noopen",
+              "x-frame-options": "SAMEORIGIN",
+              "x-permitted-cross-domain-policies": "none",
+              "x-ratelimit-limit-default": "120",
+              "x-ratelimit-remaining-default": "103",
+              "x-ratelimit-reset-default": "54",
+              "x-request-id": "bom1::dpw48-1796450228821-f26264ca7af8",
+              "x-vercel-cache": "BYPASS",
+              "x-vercel-id": "bom1::cle1::dpw48-1796450228821-f26264ca7af8",
+              "x-xss-protection": "0"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\",\"cal-api-version\":\"2026-05-01\"},\"method\":\"GET\",\"url\":\"https://api.cal.com/v2/bookings?beforeCreatedAt=2026-12-05T05%3A30%3A00.000Z&limit=100\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.cal.com/v2/bookings?beforeCreatedAt=2026-12-05T05%3A30%3A00.000Z&limit=100",
+            "headers": {
+              "cal-api-version": "2026-05-01",
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"data\":[{\"absentHost\":false,\"attendees\":[],\"cancellationReason\":\"\",\"createdAt\":\"2026-12-04T19:54:30.417Z\",\"description\":null,\"duration\":60,\"end\":\"2026-12-15T11:00:00.000Z\",\"eventType\":{\"id\":8178059,\"slug\":\"launch-webinar\"},\"eventTypeId\":8178059,\"eventUuid\":\"01a2429f-1225-715b-95d5-47c347ebd43a\",\"hosts\":[{\"displayEmail\":\"jane.host@example.com\",\"email\":\"jane.host@example.com\",\"id\":3551210,\"name\":\"Jane Host\",\"timeZone\":\"Asia/Kolkata\",\"username\":\"jane-host\",\"uuid\":\"ad4dcbc6-e2a0-469c-88f0-6f62e70bef90\"}],\"icsUid\":\"\",\"id\":30045411,\"location\":\"https://app.cal.com/video/9o5errBwbaMbe8kCXaJ2fK\",\"meetingUrl\":\"https://app.cal.com/video/9o5errBwbaMbe8kCXaJ2fK\",\"rating\":null,\"rescheduledByEmail\":null,\"start\":\"2026-12-15T10:00:00.000Z\",\"status\":\"accepted\",\"title\":\"Launch webinar\",\"uid\":\"9o5errBwbaMbe8kCXaJ2fK\",\"updatedAt\":\"2026-12-04T19:54:30.692Z\"},{\"absentHost\":false,\"attendees\":[{\"absent\":false,\"displayEmail\":\"chloe@example.com\",\"email\":\"chloe@example.com\",\"language\":\"en\",\"name\":\"Chloe Park\",\"timeZone\":\"Europe/London\"}],\"bookingFieldsResponses\":{\"displayEmail\":\"chloe@example.com\",\"email\":\"chloe@example.com\",\"location\":{\"optionValue\":\"\",\"value\":\"integrations:daily\"},\"name\":\"Chloe Park\",\"notes\":\"Moving from spreadsheets\",\"rescheduleReason\":\"Asked for a later day\"},\"cancellationReason\":\"Asked for a later day\",\"cancelledByEmail\":\"\",\"createdAt\":\"2026-12-04T19:54:07.441Z\",\"description\":\"Moving from spreadsheets\",\"duration\":30,\"end\":\"2026-12-10T06:00:00.000Z\",\"eventType\":{\"id\":8178051,\"slug\":\"intro-call\"},\"eventTypeId\":8178051,\"eventUuid\":null,\"hosts\":[{\"displayEmail\":\"jane.host@example.com\",\"email\":\"jane.host@example.com\",\"id\":3551210,\"name\":\"Jane Host\",\"timeZone\":\"Asia/Kolkata\",\"username\":\"jane-host\",\"uuid\":\"ad4dcbc6-e2a0-469c-88f0-6f62e70bef90\"}],\"icsUid\":\"xfGZSWJsTk4Kp1ZeDSHRV8@Cal.com\",\"id\":30045393,\"location\":\"https://app.cal.com/video/6wpYxXZcB758TXxq6AmrFm\",\"meetingUrl\":\"https://app.cal.com/video/6wpYxXZcB758TXxq6AmrFm\",\"metadata\":{},\"rating\":null,\"rescheduledByEmail\":null,\"rescheduledFromUid\":\"xfGZSWJsTk4Kp1ZeDSHRV8\",\"reschedulingReason\":\"Asked for a later day\",\"start\":\"2026-12-10T05:30:00.000Z\",\"status\":\"accepted\",\"title\":\"Intro call between Jane Host and Chloe Park\",\"uid\":\"6wpYxXZcB758TXxq6AmrFm\",\"updatedAt\":\"2026-12-04T19:54:07.545Z\"},{\"absentHost\":false,\"attendees\":[{\"absent\":false,\"displayEmail\":\"dev@example.com\",\"email\":\"dev@example.com\",\"language\":\"en\",\"name\":\"Dev Raman\",\"timeZone\":\"Europe/London\"}],\"bookingFieldsResponses\":{\"displayEmail\":\"dev@example.com\",\"email\":\"dev@example.com\",\"location\":{\"optionValue\":\"\",\"value\":\"integrations:daily\"},\"name\":\"Dev Raman\",\"notes\":\"Need API access\"},\"cancellationReason\":\"\",\"cancelledByEmail\":\"\",\"createdAt\":\"2026-12-04T19:53:27.605Z\",\"description\":\"Need API access\",\"duration\":45,\"end\":\"2026-12-09T09:15:00.000Z\",\"eventType\":{\"id\":8178052,\"slug\":\"product-demo\"},\"eventTypeId\":8178052,\"eventUuid\":null,\"hosts\":[{\"displayEmail\":\"jane.host@example.com\",\"email\":\"jane.host@example.com\",\"id\":3551210,\"name\":\"Jane Host\",\"timeZone\":\"Asia/Kolkata\",\"username\":\"jane-host\",\"uuid\":\"ad4dcbc6-e2a0-469c-88f0-6f62e70bef90\"}],\"icsUid\":\"6doL2mbapqg2j93TXMeVbj@Cal.com\",\"id\":30045354,\"location\":\"https://app.cal.com/video/6doL2mbapqg2j93TXMeVbj\",\"meetingUrl\":\"https://app.cal.com/video/6doL2mbapqg2j93TXMeVbj\",\"metadata\":{},\"rating\":null,\"rescheduledByEmail\":null,\"start\":\"2026-12-09T08:30:00.000Z\",\"status\":\"accepted\",\"title\":\"Product demo between Jane Host and Dev Raman\",\"uid\":\"6doL2mbapqg2j93TXMeVbj\",\"updatedAt\":\"2026-12-04T19:53:27.650Z\"},{\"absentHost\":false,\"attendees\":[{\"absent\":false,\"displayEmail\":\"chloe@example.com\",\"email\":\"chloe@example.com\",\"language\":\"en\",\"name\":\"Chloe Park\",\"timeZone\":\"Europe/London\"}],\"bookingFieldsResponses\":{\"displayEmail\":\"chloe@example.com\",\"email\":\"chloe@example.com\",\"location\":{\"optionValue\":\"\",\"value\":\"integrations:daily\"},\"name\":\"Chloe Park\",\"notes\":\"Moving from spreadsheets\"},\"cancellationReason\":\"\",\"cancelledByEmail\":\"\",\"createdAt\":\"2026-12-04T19:53:26.362Z\",\"description\":\"Moving from spreadsheets\",\"duration\":30,\"end\":\"2026-12-08T05:30:00.000Z\",\"eventType\":{\"id\":8178051,\"slug\":\"intro-call\"},\"eventTypeId\":8178051,\"eventUuid\":null,\"hosts\":[{\"displayEmail\":\"jane.host@example.com\",\"email\":\"jane.host@example.com\",\"id\":3551210,\"name\":\"Jane Host\",\"timeZone\":\"Asia/Kolkata\",\"username\":\"jane-host\",\"uuid\":\"ad4dcbc6-e2a0-469c-88f0-6f62e70bef90\"}],\"icsUid\":\"xfGZSWJsTk4Kp1ZeDSHRV8@Cal.com\",\"id\":30045349,\"location\":\"https://app.cal.com/video/xfGZSWJsTk4Kp1ZeDSHRV8\",\"meetingUrl\":\"https://app.cal.com/video/xfGZSWJsTk4Kp1ZeDSHRV8\",\"metadata\":{},\"rating\":null,\"rescheduledByEmail\":null,\"rescheduledToUid\":\"6wpYxXZcB758TXxq6AmrFm\",\"start\":\"2026-12-08T05:00:00.000Z\",\"status\":\"cancelled\",\"title\":\"Intro call between Jane Host and Chloe Park\",\"uid\":\"xfGZSWJsTk4Kp1ZeDSHRV8\",\"updatedAt\":\"2026-12-04T19:54:07.432Z\"},{\"absentHost\":false,\"attendees\":[{\"absent\":false,\"displayEmail\":\"ben@example.com\",\"email\":\"ben@example.com\",\"language\":\"en\",\"name\":\"Ben Okafor\",\"timeZone\":\"Europe/London\"}],\"bookingFieldsResponses\":{\"displayEmail\":\"ben@example.com\",\"email\":\"ben@example.com\",\"location\":{\"optionValue\":\"\",\"value\":\"integrations:daily\"},\"name\":\"Ben Okafor\",\"notes\":\"\"},\"cancellationReason\":\"Schedule conflict\",\"cancelledByEmail\":\"\",\"createdAt\":\"2026-12-04T19:53:24.655Z\",\"description\":\"\",\"duration\":45,\"end\":\"2026-12-07T06:45:00.000Z\",\"eventType\":{\"id\":8178052,\"slug\":\"product-demo\"},\"eventTypeId\":8178052,\"eventUuid\":null,\"hosts\":[{\"displayEmail\":\"jane.host@example.com\",\"email\":\"jane.host@example.com\",\"id\":3551210,\"name\":\"Jane Host\",\"timeZone\":\"Asia/Kolkata\",\"username\":\"jane-host\",\"uuid\":\"ad4dcbc6-e2a0-469c-88f0-6f62e70bef90\"}],\"icsUid\":\"6taiEhvPhkTuAimFCSooaR@Cal.com\",\"id\":30045346,\"location\":\"https://app.cal.com/video/6taiEhvPhkTuAimFCSooaR\",\"meetingUrl\":\"https://app.cal.com/video/6taiEhvPhkTuAimFCSooaR\",\"metadata\":{},\"rating\":null,\"rescheduledByEmail\":null,\"start\":\"2026-12-07T06:00:00.000Z\",\"status\":\"cancelled\",\"title\":\"Product demo between Jane Host and Ben Okafor\",\"uid\":\"6taiEhvPhkTuAimFCSooaR\",\"updatedAt\":\"2026-12-04T19:53:35.774Z\"},{\"absentHost\":false,\"attendees\":[{\"absent\":false,\"displayEmail\":\"ada@example.com\",\"email\":\"ada@example.com\",\"language\":\"en\",\"name\":\"Ada Lane\",\"timeZone\":\"Europe/London\"}],\"bookingFieldsResponses\":{\"displayEmail\":\"ada@example.com\",\"email\":\"ada@example.com\",\"location\":{\"optionValue\":\"\",\"value\":\"integrations:daily\"},\"name\":\"Ada Lane\",\"notes\":\"Interested in the team plan\"},\"cancellationReason\":\"\",\"cancelledByEmail\":\"\",\"createdAt\":\"2026-12-04T19:53:23.226Z\",\"description\":\"Interested in the team plan\",\"duration\":30,\"end\":\"2026-12-07T04:30:00.000Z\",\"eventType\":{\"id\":8178051,\"slug\":\"intro-call\"},\"eventTypeId\":8178051,\"eventUuid\":null,\"hosts\":[{\"displayEmail\":\"jane.host@example.com\",\"email\":\"jane.host@example.com\",\"id\":3551210,\"name\":\"Jane Host\",\"timeZone\":\"Asia/Kolkata\",\"username\":\"jane-host\",\"uuid\":\"ad4dcbc6-e2a0-469c-88f0-6f62e70bef90\"}],\"icsUid\":\"61ZHrALNHqCPV8dWECTuQ1@Cal.com\",\"id\":30045342,\"location\":\"https://app.cal.com/video/61ZHrALNHqCPV8dWECTuQ1\",\"meetingUrl\":\"https://app.cal.com/video/61ZHrALNHqCPV8dWECTuQ1\",\"metadata\":{},\"rating\":null,\"rescheduledByEmail\":null,\"start\":\"2026-12-07T04:00:00.000Z\",\"status\":\"accepted\",\"title\":\"Intro call between Jane Host and Ada Lane\",\"uid\":\"61ZHrALNHqCPV8dWECTuQ1\",\"updatedAt\":\"2026-12-04T19:53:23.315Z\"},{\"absentHost\":false,\"attendees\":[],\"cancellationReason\":\"\",\"createdAt\":\"2026-12-04T19:54:31.242Z\",\"description\":null,\"duration\":60,\"end\":\"2026-12-05T11:00:00.000Z\",\"eventType\":{\"id\":8178070,\"slug\":\"office-hours-dec\"},\"eventTypeId\":8178070,\"eventUuid\":\"01a2429f-59e9-7121-b138-59068ccb89c6\",\"hosts\":[{\"displayEmail\":\"jane.host@example.com\",\"email\":\"jane.host@example.com\",\"id\":3551210,\"name\":\"Jane Host\",\"timeZone\":\"Asia/Kolkata\",\"username\":\"jane-host\",\"uuid\":\"ad4dcbc6-e2a0-469c-88f0-6f62e70bef90\"}],\"icsUid\":\"\",\"id\":30045412,\"location\":\"https://app.cal.com/video/k6KtKog7apycQynDusvm3m\",\"meetingUrl\":\"https://app.cal.com/video/k6KtKog7apycQynDusvm3m\",\"rating\":null,\"rescheduledByEmail\":null,\"start\":\"2026-12-05T10:00:00.000Z\",\"status\":\"accepted\",\"title\":\"Office hours\",\"uid\":\"k6KtKog7apycQynDusvm3m\",\"updatedAt\":\"2026-12-04T19:54:31.507Z\"}],\"pagination\":{\"hasMore\":false,\"nextCursor\":null},\"status\":\"success\"}",
+            "headers": {
+              "access-control-allow-origin": "*",
+              "cache-control": "public, max-age=0, must-revalidate",
+              "cf-cache-status": "DYNAMIC",
+              "cf-ray": "a650cfcbe8b3087a-DEL",
+              "connection": "keep-alive",
+              "content-encoding": "br",
+              "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+              "content-type": "application/json; charset=utf-8",
+              "cross-origin-opener-policy": "same-origin",
+              "cross-origin-resource-policy": "same-origin",
+              "date": "Sat, 05 Dec 2026 05:57:09 GMT",
+              "etag": "W/\"2249-w5mUtAO3bebb3jABvGNAd1ubhVU\"",
+              "origin-agent-cluster": "?1",
+              "referrer-policy": "no-referrer",
+              "server": "cloudflare",
+              "set-cookie": "__cf_bm=FxuCdVFz_ShDUoj8BH65Hwx2WJHBoQBJpD1CyiO.ijY-1796450229.102259-1.0.1.1-Gjxl3n_fygMHKzX3XnlPmT.acqqmDFeaVKl52EHUsk.6uZL8Kt7aFNAbEL8w.D4aUfYegKbLdW8O.w4y7TnJrDTsVG8frnEQgiNb5vP.iMQvPwmafLImTaPLQEFoBBKn; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=cal.com; Expires=Sat, 05 Dec 2026 06:27:09 GMT",
+              "strict-transport-security": "max-age=15552000; includeSubDomains",
+              "transfer-encoding": "chunked",
+              "vary": "accept-encoding",
+              "x-content-type-options": "nosniff",
+              "x-dns-prefetch-control": "off",
+              "x-download-options": "noopen",
+              "x-frame-options": "SAMEORIGIN",
+              "x-permitted-cross-domain-policies": "none",
+              "x-ratelimit-limit-default": "120",
+              "x-ratelimit-remaining-default": "102",
+              "x-ratelimit-reset-default": "54",
+              "x-request-id": "bom1::4qqxw-1796450229140-829dc65326bc",
+              "x-vercel-cache": "BYPASS",
+              "x-vercel-id": "bom1::cle1::4qqxw-1796450229140-829dc65326bc",
+              "x-xss-protection": "0"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\",\"cal-api-version\":\"2026-05-01\"},\"method\":\"GET\",\"url\":\"https://api.cal.com/v2/bookings?afterUpdatedAt=2026-12-04T19%3A48%3A30.000Z&limit=100\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.cal.com/v2/bookings?afterUpdatedAt=2026-12-04T19%3A48%3A30.000Z&limit=100",
+            "headers": {
+              "cal-api-version": "2026-05-01",
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"data\":[{\"absentHost\":false,\"attendees\":[],\"cancellationReason\":\"\",\"createdAt\":\"2026-12-04T19:54:30.417Z\",\"description\":null,\"duration\":60,\"end\":\"2026-12-15T11:00:00.000Z\",\"eventType\":{\"id\":8178059,\"slug\":\"launch-webinar\"},\"eventTypeId\":8178059,\"eventUuid\":\"01a2429f-1225-715b-95d5-47c347ebd43a\",\"hosts\":[{\"displayEmail\":\"jane.host@example.com\",\"email\":\"jane.host@example.com\",\"id\":3551210,\"name\":\"Jane Host\",\"timeZone\":\"Asia/Kolkata\",\"username\":\"jane-host\",\"uuid\":\"ad4dcbc6-e2a0-469c-88f0-6f62e70bef90\"}],\"icsUid\":\"\",\"id\":30045411,\"location\":\"https://app.cal.com/video/9o5errBwbaMbe8kCXaJ2fK\",\"meetingUrl\":\"https://app.cal.com/video/9o5errBwbaMbe8kCXaJ2fK\",\"rating\":null,\"rescheduledByEmail\":null,\"start\":\"2026-12-15T10:00:00.000Z\",\"status\":\"accepted\",\"title\":\"Launch webinar\",\"uid\":\"9o5errBwbaMbe8kCXaJ2fK\",\"updatedAt\":\"2026-12-04T19:54:30.692Z\"},{\"absentHost\":false,\"attendees\":[{\"absent\":false,\"displayEmail\":\"chloe@example.com\",\"email\":\"chloe@example.com\",\"language\":\"en\",\"name\":\"Chloe Park\",\"timeZone\":\"Europe/London\"}],\"bookingFieldsResponses\":{\"displayEmail\":\"chloe@example.com\",\"email\":\"chloe@example.com\",\"location\":{\"optionValue\":\"\",\"value\":\"integrations:daily\"},\"name\":\"Chloe Park\",\"notes\":\"Moving from spreadsheets\",\"rescheduleReason\":\"Asked for a later day\"},\"cancellationReason\":\"Asked for a later day\",\"cancelledByEmail\":\"\",\"createdAt\":\"2026-12-04T19:54:07.441Z\",\"description\":\"Moving from spreadsheets\",\"duration\":30,\"end\":\"2026-12-10T06:00:00.000Z\",\"eventType\":{\"id\":8178051,\"slug\":\"intro-call\"},\"eventTypeId\":8178051,\"eventUuid\":null,\"hosts\":[{\"displayEmail\":\"jane.host@example.com\",\"email\":\"jane.host@example.com\",\"id\":3551210,\"name\":\"Jane Host\",\"timeZone\":\"Asia/Kolkata\",\"username\":\"jane-host\",\"uuid\":\"ad4dcbc6-e2a0-469c-88f0-6f62e70bef90\"}],\"icsUid\":\"xfGZSWJsTk4Kp1ZeDSHRV8@Cal.com\",\"id\":30045393,\"location\":\"https://app.cal.com/video/6wpYxXZcB758TXxq6AmrFm\",\"meetingUrl\":\"https://app.cal.com/video/6wpYxXZcB758TXxq6AmrFm\",\"metadata\":{},\"rating\":null,\"rescheduledByEmail\":null,\"rescheduledFromUid\":\"xfGZSWJsTk4Kp1ZeDSHRV8\",\"reschedulingReason\":\"Asked for a later day\",\"start\":\"2026-12-10T05:30:00.000Z\",\"status\":\"accepted\",\"title\":\"Intro call between Jane Host and Chloe Park\",\"uid\":\"6wpYxXZcB758TXxq6AmrFm\",\"updatedAt\":\"2026-12-04T19:54:07.545Z\"},{\"absentHost\":false,\"attendees\":[{\"absent\":false,\"displayEmail\":\"dev@example.com\",\"email\":\"dev@example.com\",\"language\":\"en\",\"name\":\"Dev Raman\",\"timeZone\":\"Europe/London\"}],\"bookingFieldsResponses\":{\"displayEmail\":\"dev@example.com\",\"email\":\"dev@example.com\",\"location\":{\"optionValue\":\"\",\"value\":\"integrations:daily\"},\"name\":\"Dev Raman\",\"notes\":\"Need API access\"},\"cancellationReason\":\"\",\"cancelledByEmail\":\"\",\"createdAt\":\"2026-12-04T19:53:27.605Z\",\"description\":\"Need API access\",\"duration\":45,\"end\":\"2026-12-09T09:15:00.000Z\",\"eventType\":{\"id\":8178052,\"slug\":\"product-demo\"},\"eventTypeId\":8178052,\"eventUuid\":null,\"hosts\":[{\"displayEmail\":\"jane.host@example.com\",\"email\":\"jane.host@example.com\",\"id\":3551210,\"name\":\"Jane Host\",\"timeZone\":\"Asia/Kolkata\",\"username\":\"jane-host\",\"uuid\":\"ad4dcbc6-e2a0-469c-88f0-6f62e70bef90\"}],\"icsUid\":\"6doL2mbapqg2j93TXMeVbj@Cal.com\",\"id\":30045354,\"location\":\"https://app.cal.com/video/6doL2mbapqg2j93TXMeVbj\",\"meetingUrl\":\"https://app.cal.com/video/6doL2mbapqg2j93TXMeVbj\",\"metadata\":{},\"rating\":null,\"rescheduledByEmail\":null,\"start\":\"2026-12-09T08:30:00.000Z\",\"status\":\"accepted\",\"title\":\"Product demo between Jane Host and Dev Raman\",\"uid\":\"6doL2mbapqg2j93TXMeVbj\",\"updatedAt\":\"2026-12-04T19:53:27.650Z\"},{\"absentHost\":false,\"attendees\":[{\"absent\":false,\"displayEmail\":\"chloe@example.com\",\"email\":\"chloe@example.com\",\"language\":\"en\",\"name\":\"Chloe Park\",\"timeZone\":\"Europe/London\"}],\"bookingFieldsResponses\":{\"displayEmail\":\"chloe@example.com\",\"email\":\"chloe@example.com\",\"location\":{\"optionValue\":\"\",\"value\":\"integrations:daily\"},\"name\":\"Chloe Park\",\"notes\":\"Moving from spreadsheets\"},\"cancellationReason\":\"\",\"cancelledByEmail\":\"\",\"createdAt\":\"2026-12-04T19:53:26.362Z\",\"description\":\"Moving from spreadsheets\",\"duration\":30,\"end\":\"2026-12-08T05:30:00.000Z\",\"eventType\":{\"id\":8178051,\"slug\":\"intro-call\"},\"eventTypeId\":8178051,\"eventUuid\":null,\"hosts\":[{\"displayEmail\":\"jane.host@example.com\",\"email\":\"jane.host@example.com\",\"id\":3551210,\"name\":\"Jane Host\",\"timeZone\":\"Asia/Kolkata\",\"username\":\"jane-host\",\"uuid\":\"ad4dcbc6-e2a0-469c-88f0-6f62e70bef90\"}],\"icsUid\":\"xfGZSWJsTk4Kp1ZeDSHRV8@Cal.com\",\"id\":30045349,\"location\":\"https://app.cal.com/video/xfGZSWJsTk4Kp1ZeDSHRV8\",\"meetingUrl\":\"https://app.cal.com/video/xfGZSWJsTk4Kp1ZeDSHRV8\",\"metadata\":{},\"rating\":null,\"rescheduledByEmail\":null,\"rescheduledToUid\":\"6wpYxXZcB758TXxq6AmrFm\",\"start\":\"2026-12-08T05:00:00.000Z\",\"status\":\"cancelled\",\"title\":\"Intro call between Jane Host and Chloe Park\",\"uid\":\"xfGZSWJsTk4Kp1ZeDSHRV8\",\"updatedAt\":\"2026-12-04T19:54:07.432Z\"},{\"absentHost\":false,\"attendees\":[{\"absent\":false,\"displayEmail\":\"ben@example.com\",\"email\":\"ben@example.com\",\"language\":\"en\",\"name\":\"Ben Okafor\",\"timeZone\":\"Europe/London\"}],\"bookingFieldsResponses\":{\"displayEmail\":\"ben@example.com\",\"email\":\"ben@example.com\",\"location\":{\"optionValue\":\"\",\"value\":\"integrations:daily\"},\"name\":\"Ben Okafor\",\"notes\":\"\"},\"cancellationReason\":\"Schedule conflict\",\"cancelledByEmail\":\"\",\"createdAt\":\"2026-12-04T19:53:24.655Z\",\"description\":\"\",\"duration\":45,\"end\":\"2026-12-07T06:45:00.000Z\",\"eventType\":{\"id\":8178052,\"slug\":\"product-demo\"},\"eventTypeId\":8178052,\"eventUuid\":null,\"hosts\":[{\"displayEmail\":\"jane.host@example.com\",\"email\":\"jane.host@example.com\",\"id\":3551210,\"name\":\"Jane Host\",\"timeZone\":\"Asia/Kolkata\",\"username\":\"jane-host\",\"uuid\":\"ad4dcbc6-e2a0-469c-88f0-6f62e70bef90\"}],\"icsUid\":\"6taiEhvPhkTuAimFCSooaR@Cal.com\",\"id\":30045346,\"location\":\"https://app.cal.com/video/6taiEhvPhkTuAimFCSooaR\",\"meetingUrl\":\"https://app.cal.com/video/6taiEhvPhkTuAimFCSooaR\",\"metadata\":{},\"rating\":null,\"rescheduledByEmail\":null,\"start\":\"2026-12-07T06:00:00.000Z\",\"status\":\"cancelled\",\"title\":\"Product demo between Jane Host and Ben Okafor\",\"uid\":\"6taiEhvPhkTuAimFCSooaR\",\"updatedAt\":\"2026-12-04T19:53:35.774Z\"},{\"absentHost\":false,\"attendees\":[{\"absent\":false,\"displayEmail\":\"ada@example.com\",\"email\":\"ada@example.com\",\"language\":\"en\",\"name\":\"Ada Lane\",\"timeZone\":\"Europe/London\"}],\"bookingFieldsResponses\":{\"displayEmail\":\"ada@example.com\",\"email\":\"ada@example.com\",\"location\":{\"optionValue\":\"\",\"value\":\"integrations:daily\"},\"name\":\"Ada Lane\",\"notes\":\"Interested in the team plan\"},\"cancellationReason\":\"\",\"cancelledByEmail\":\"\",\"createdAt\":\"2026-12-04T19:53:23.226Z\",\"description\":\"Interested in the team plan\",\"duration\":30,\"end\":\"2026-12-07T04:30:00.000Z\",\"eventType\":{\"id\":8178051,\"slug\":\"intro-call\"},\"eventTypeId\":8178051,\"eventUuid\":null,\"hosts\":[{\"displayEmail\":\"jane.host@example.com\",\"email\":\"jane.host@example.com\",\"id\":3551210,\"name\":\"Jane Host\",\"timeZone\":\"Asia/Kolkata\",\"username\":\"jane-host\",\"uuid\":\"ad4dcbc6-e2a0-469c-88f0-6f62e70bef90\"}],\"icsUid\":\"61ZHrALNHqCPV8dWECTuQ1@Cal.com\",\"id\":30045342,\"location\":\"https://app.cal.com/video/61ZHrALNHqCPV8dWECTuQ1\",\"meetingUrl\":\"https://app.cal.com/video/61ZHrALNHqCPV8dWECTuQ1\",\"metadata\":{},\"rating\":null,\"rescheduledByEmail\":null,\"start\":\"2026-12-07T04:00:00.000Z\",\"status\":\"accepted\",\"title\":\"Intro call between Jane Host and Ada Lane\",\"uid\":\"61ZHrALNHqCPV8dWECTuQ1\",\"updatedAt\":\"2026-12-04T19:53:23.315Z\"},{\"absentHost\":false,\"attendees\":[],\"cancellationReason\":\"\",\"createdAt\":\"2026-12-04T19:54:31.242Z\",\"description\":null,\"duration\":60,\"end\":\"2026-12-05T11:00:00.000Z\",\"eventType\":{\"id\":8178070,\"slug\":\"office-hours-dec\"},\"eventTypeId\":8178070,\"eventUuid\":\"01a2429f-59e9-7121-b138-59068ccb89c6\",\"hosts\":[{\"displayEmail\":\"jane.host@example.com\",\"email\":\"jane.host@example.com\",\"id\":3551210,\"name\":\"Jane Host\",\"timeZone\":\"Asia/Kolkata\",\"username\":\"jane-host\",\"uuid\":\"ad4dcbc6-e2a0-469c-88f0-6f62e70bef90\"}],\"icsUid\":\"\",\"id\":30045412,\"location\":\"https://app.cal.com/video/k6KtKog7apycQynDusvm3m\",\"meetingUrl\":\"https://app.cal.com/video/k6KtKog7apycQynDusvm3m\",\"rating\":null,\"rescheduledByEmail\":null,\"start\":\"2026-12-05T10:00:00.000Z\",\"status\":\"accepted\",\"title\":\"Office hours\",\"uid\":\"k6KtKog7apycQynDusvm3m\",\"updatedAt\":\"2026-12-04T19:54:31.507Z\"}],\"pagination\":{\"hasMore\":false,\"nextCursor\":null},\"status\":\"success\"}",
+            "headers": {
+              "access-control-allow-origin": "*",
+              "cache-control": "public, max-age=0, must-revalidate",
+              "cf-cache-status": "DYNAMIC",
+              "cf-ray": "a650cfceb85c087a-DEL",
+              "connection": "keep-alive",
+              "content-encoding": "br",
+              "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+              "content-type": "application/json; charset=utf-8",
+              "cross-origin-opener-policy": "same-origin",
+              "cross-origin-resource-policy": "same-origin",
+              "date": "Sat, 05 Dec 2026 05:57:09 GMT",
+              "etag": "W/\"2249-w5mUtAO3bebb3jABvGNAd1ubhVU\"",
+              "origin-agent-cluster": "?1",
+              "referrer-policy": "no-referrer",
+              "server": "cloudflare",
+              "set-cookie": "__cf_bm=KiVHQCs4qLXQUD52hnqAt3G.hChpn6dPSvfGv56hDJs-1796450229.551774-1.0.1.1-igwDJKry_PVsyBx46dKa_Hx09VAq_s77CK5LuKPGutmvh49RDiP_nTnAaD7V9OKWS7EkodXw_K9Q0rwSAkrlg4WFVnxb00m0sXrmS8BVY6KoRoRQhniszheb1pNrK1fQ; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=cal.com; Expires=Sat, 05 Dec 2026 06:27:09 GMT",
+              "strict-transport-security": "max-age=15552000; includeSubDomains",
+              "transfer-encoding": "chunked",
+              "vary": "accept-encoding",
+              "x-content-type-options": "nosniff",
+              "x-dns-prefetch-control": "off",
+              "x-download-options": "noopen",
+              "x-frame-options": "SAMEORIGIN",
+              "x-permitted-cross-domain-policies": "none",
+              "x-ratelimit-limit-default": "120",
+              "x-ratelimit-remaining-default": "101",
+              "x-ratelimit-reset-default": "53",
+              "x-request-id": "bom1::4qqxw-1796450229591-575e623ec495",
+              "x-vercel-cache": "BYPASS",
+              "x-vercel-id": "bom1::cle1::4qqxw-1796450229591-575e623ec495",
+              "x-xss-protection": "0"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\",\"cal-api-version\":\"2026-02-25\"},\"method\":\"GET\",\"url\":\"https://api.cal.com/v2/bookings/9o5errBwbaMbe8kCXaJ2fK/references\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.cal.com/v2/bookings/9o5errBwbaMbe8kCXaJ2fK/references",
+            "headers": {
+              "cal-api-version": "2026-02-25",
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"data\":[],\"status\":\"success\"}",
+            "headers": {
+              "access-control-allow-origin": "*",
+              "cache-control": "public, max-age=0, must-revalidate",
+              "cf-cache-status": "DYNAMIC",
+              "cf-ray": "a650cfd13fa3087a-DEL",
+              "connection": "keep-alive",
+              "content-length": "30",
+              "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+              "content-type": "application/json; charset=utf-8",
+              "cross-origin-opener-policy": "same-origin",
+              "cross-origin-resource-policy": "same-origin",
+              "date": "Sat, 05 Dec 2026 05:57:10 GMT",
+              "etag": "W/\"1e-JkPcI+pGj7BBTxOuZTVVIm91zaY\"",
+              "origin-agent-cluster": "?1",
+              "referrer-policy": "no-referrer",
+              "server": "cloudflare",
+              "set-cookie": "__cf_bm=BTXk0aEg2Rh2ylFExB3TgSQfi1P2f.YN3jUQ6KDw8gQ-1796450229.953559-1.0.1.1-RscnzrYqKgO4vCVoJVryWbGWlphkDn_207rFTzwjMKgmuhb4UtQp9FGOS7_pnrAPZCcCregxGymkxzpPMCWDeWcCcZWZbKYf63h8P.ZL9.g4dhnMngBaSaKHigIpiW99; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=cal.com; Expires=Sat, 05 Dec 2026 06:27:10 GMT",
+              "strict-transport-security": "max-age=15552000; includeSubDomains",
+              "x-content-type-options": "nosniff",
+              "x-dns-prefetch-control": "off",
+              "x-download-options": "noopen",
+              "x-frame-options": "SAMEORIGIN",
+              "x-permitted-cross-domain-policies": "none",
+              "x-ratelimit-limit-default": "120",
+              "x-ratelimit-remaining-default": "100",
+              "x-ratelimit-reset-default": "53",
+              "x-request-id": "bom1::2n49x-1796450229991-4e7c54ef8a81",
+              "x-vercel-cache": "BYPASS",
+              "x-vercel-id": "bom1::cle1::2n49x-1796450229991-4e7c54ef8a81",
+              "x-xss-protection": "0"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\",\"cal-api-version\":\"2026-02-25\"},\"method\":\"GET\",\"url\":\"https://api.cal.com/v2/bookings/6wpYxXZcB758TXxq6AmrFm/references\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.cal.com/v2/bookings/6wpYxXZcB758TXxq6AmrFm/references",
+            "headers": {
+              "cal-api-version": "2026-02-25",
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"data\":[],\"status\":\"success\"}",
+            "headers": {
+              "access-control-allow-origin": "*",
+              "cache-control": "public, max-age=0, must-revalidate",
+              "cf-cache-status": "DYNAMIC",
+              "cf-ray": "a650cfd35d7f087a-DEL",
+              "connection": "keep-alive",
+              "content-length": "30",
+              "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+              "content-type": "application/json; charset=utf-8",
+              "cross-origin-opener-policy": "same-origin",
+              "cross-origin-resource-policy": "same-origin",
+              "date": "Sat, 05 Dec 2026 05:57:10 GMT",
+              "etag": "W/\"1e-JkPcI+pGj7BBTxOuZTVVIm91zaY\"",
+              "origin-agent-cluster": "?1",
+              "referrer-policy": "no-referrer",
+              "server": "cloudflare",
+              "set-cookie": "__cf_bm=nOPzizq0sOtXXuiEpWJBrrelowTujwc88Px7VK_h4B4-1796450230.292398-1.0.1.1-USf9vZrS3x.2D1IzWW1_ftwugTuRtWhS0WG6GC27NCMT18UNk0tgIdJteEhaoId_Vmyu2YmOpvJmB5pVwup8axriTrf95eXVbrZCuH70ko2p9NRp6O3pCqF0Q_8yGG_5; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=cal.com; Expires=Sat, 05 Dec 2026 06:27:10 GMT",
+              "strict-transport-security": "max-age=15552000; includeSubDomains",
+              "x-content-type-options": "nosniff",
+              "x-dns-prefetch-control": "off",
+              "x-download-options": "noopen",
+              "x-frame-options": "SAMEORIGIN",
+              "x-permitted-cross-domain-policies": "none",
+              "x-ratelimit-limit-default": "120",
+              "x-ratelimit-remaining-default": "99",
+              "x-ratelimit-reset-default": "53",
+              "x-request-id": "bom1::97hng-1796450230329-b8eb01decb1a",
+              "x-vercel-cache": "BYPASS",
+              "x-vercel-id": "bom1::cle1::97hng-1796450230329-b8eb01decb1a",
+              "x-xss-protection": "0"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\",\"cal-api-version\":\"2026-02-25\"},\"method\":\"GET\",\"url\":\"https://api.cal.com/v2/bookings/6doL2mbapqg2j93TXMeVbj/references\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.cal.com/v2/bookings/6doL2mbapqg2j93TXMeVbj/references",
+            "headers": {
+              "cal-api-version": "2026-02-25",
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"data\":[],\"status\":\"success\"}",
+            "headers": {
+              "access-control-allow-origin": "*",
+              "cache-control": "public, max-age=0, must-revalidate",
+              "cf-cache-status": "DYNAMIC",
+              "cf-ray": "a650cfd5cbd8087a-DEL",
+              "connection": "keep-alive",
+              "content-length": "30",
+              "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+              "content-type": "application/json; charset=utf-8",
+              "cross-origin-opener-policy": "same-origin",
+              "cross-origin-resource-policy": "same-origin",
+              "date": "Sat, 05 Dec 2026 05:57:10 GMT",
+              "etag": "W/\"1e-JkPcI+pGj7BBTxOuZTVVIm91zaY\"",
+              "origin-agent-cluster": "?1",
+              "referrer-policy": "no-referrer",
+              "server": "cloudflare",
+              "set-cookie": "__cf_bm=ZNQ7QgSYjR.25K3U5.jyCbCGI_8U_Y814GA7c25z2EE-1796450230.6880317-1.0.1.1-bGv1uGcvQVITB9aIKOxP5b7lRQRLk8DIWiO.dfvcGQuD0ALXGMZwYdoTKRBAahus9pKIBvC8HYHmPzXW_rzhiiAC0ekW1.ZT5twab8.vzqVezsdj1MqmzCHuylr8EIc6; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=cal.com; Expires=Sat, 05 Dec 2026 06:27:10 GMT",
+              "strict-transport-security": "max-age=15552000; includeSubDomains",
+              "x-content-type-options": "nosniff",
+              "x-dns-prefetch-control": "off",
+              "x-download-options": "noopen",
+              "x-frame-options": "SAMEORIGIN",
+              "x-permitted-cross-domain-policies": "none",
+              "x-ratelimit-limit-default": "120",
+              "x-ratelimit-remaining-default": "98",
+              "x-ratelimit-reset-default": "52",
+              "x-request-id": "bom1::ftmb7-1796450230725-9311786e97e6",
+              "x-vercel-cache": "BYPASS",
+              "x-vercel-id": "bom1::cle1::ftmb7-1796450230725-9311786e97e6",
+              "x-xss-protection": "0"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\",\"cal-api-version\":\"2026-02-25\"},\"method\":\"GET\",\"url\":\"https://api.cal.com/v2/bookings/xfGZSWJsTk4Kp1ZeDSHRV8/references\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.cal.com/v2/bookings/xfGZSWJsTk4Kp1ZeDSHRV8/references",
+            "headers": {
+              "cal-api-version": "2026-02-25",
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"data\":[],\"status\":\"success\"}",
+            "headers": {
+              "access-control-allow-origin": "*",
+              "cache-control": "public, max-age=0, must-revalidate",
+              "cf-cache-status": "DYNAMIC",
+              "cf-ray": "a650cfd7d877087a-DEL",
+              "connection": "keep-alive",
+              "content-length": "30",
+              "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+              "content-type": "application/json; charset=utf-8",
+              "cross-origin-opener-policy": "same-origin",
+              "cross-origin-resource-policy": "same-origin",
+              "date": "Sat, 05 Dec 2026 05:57:11 GMT",
+              "etag": "W/\"1e-JkPcI+pGj7BBTxOuZTVVIm91zaY\"",
+              "origin-agent-cluster": "?1",
+              "referrer-policy": "no-referrer",
+              "server": "cloudflare",
+              "set-cookie": "__cf_bm=eBCCkPgnUsL30L4IzkcRbprTi_cxJcmo1MWMhkd_FBg-1796450231.0155027-1.0.1.1-T47WO.uxBJgMcODH1SyogeMTnnB3iP8qsDXIT4VnVmVespNGmqDNB0Ruh4KsptZfr4LYKmkUNUMK2cpl3V8Cq8OTyeY6_Ie8lQ.ybCGOLdspoiqwndKktK54LI652pDR; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=cal.com; Expires=Sat, 05 Dec 2026 06:27:11 GMT",
+              "strict-transport-security": "max-age=15552000; includeSubDomains",
+              "x-content-type-options": "nosniff",
+              "x-dns-prefetch-control": "off",
+              "x-download-options": "noopen",
+              "x-frame-options": "SAMEORIGIN",
+              "x-permitted-cross-domain-policies": "none",
+              "x-ratelimit-limit-default": "120",
+              "x-ratelimit-remaining-default": "97",
+              "x-ratelimit-reset-default": "52",
+              "x-request-id": "bom1::76p5f-1796450231054-7e59e7bea135",
+              "x-vercel-cache": "BYPASS",
+              "x-vercel-id": "bom1::cle1::76p5f-1796450231054-7e59e7bea135",
+              "x-xss-protection": "0"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\",\"cal-api-version\":\"2026-02-25\"},\"method\":\"GET\",\"url\":\"https://api.cal.com/v2/bookings/6taiEhvPhkTuAimFCSooaR/references\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.cal.com/v2/bookings/6taiEhvPhkTuAimFCSooaR/references",
+            "headers": {
+              "cal-api-version": "2026-02-25",
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"data\":[],\"status\":\"success\"}",
+            "headers": {
+              "access-control-allow-origin": "*",
+              "cache-control": "public, max-age=0, must-revalidate",
+              "cf-cache-status": "DYNAMIC",
+              "cf-ray": "a650cfd9dd12087a-DEL",
+              "connection": "keep-alive",
+              "content-length": "30",
+              "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+              "content-type": "application/json; charset=utf-8",
+              "cross-origin-opener-policy": "same-origin",
+              "cross-origin-resource-policy": "same-origin",
+              "date": "Sat, 05 Dec 2026 05:57:11 GMT",
+              "etag": "W/\"1e-JkPcI+pGj7BBTxOuZTVVIm91zaY\"",
+              "origin-agent-cluster": "?1",
+              "referrer-policy": "no-referrer",
+              "server": "cloudflare",
+              "set-cookie": "__cf_bm=h0Lx6Ie95VJKR9PGQobKBSxgWK2ecPI2fyRX0Y_WY84-1796450231.3389883-1.0.1.1-HBxhYRflLbrVByho.6OoW.PYeIHubIOs.xh8Bdkx_AAnZ472QFqcJNbdxNYmHRuZCaGx3GU5tUlkBzXHCcXEb1pmVI74n5hYd03Q9Ga96rZ3xYUVqV_kk5q0PG1aMZTt; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=cal.com; Expires=Sat, 05 Dec 2026 06:27:11 GMT",
+              "strict-transport-security": "max-age=15552000; includeSubDomains",
+              "x-content-type-options": "nosniff",
+              "x-dns-prefetch-control": "off",
+              "x-download-options": "noopen",
+              "x-frame-options": "SAMEORIGIN",
+              "x-permitted-cross-domain-policies": "none",
+              "x-ratelimit-limit-default": "120",
+              "x-ratelimit-remaining-default": "96",
+              "x-ratelimit-reset-default": "52",
+              "x-request-id": "bom1::trd7v-1796450231378-9d27a2294343",
+              "x-vercel-cache": "BYPASS",
+              "x-vercel-id": "bom1::cle1::trd7v-1796450231378-9d27a2294343",
+              "x-xss-protection": "0"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\",\"cal-api-version\":\"2026-02-25\"},\"method\":\"GET\",\"url\":\"https://api.cal.com/v2/bookings/61ZHrALNHqCPV8dWECTuQ1/references\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.cal.com/v2/bookings/61ZHrALNHqCPV8dWECTuQ1/references",
+            "headers": {
+              "cal-api-version": "2026-02-25",
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"data\":[],\"status\":\"success\"}",
+            "headers": {
+              "access-control-allow-origin": "*",
+              "cache-control": "public, max-age=0, must-revalidate",
+              "cf-cache-status": "DYNAMIC",
+              "cf-ray": "a650cfdbe9ae087a-DEL",
+              "connection": "keep-alive",
+              "content-length": "30",
+              "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+              "content-type": "application/json; charset=utf-8",
+              "cross-origin-opener-policy": "same-origin",
+              "cross-origin-resource-policy": "same-origin",
+              "date": "Sat, 05 Dec 2026 05:57:12 GMT",
+              "etag": "W/\"1e-JkPcI+pGj7BBTxOuZTVVIm91zaY\"",
+              "origin-agent-cluster": "?1",
+              "referrer-policy": "no-referrer",
+              "server": "cloudflare",
+              "set-cookie": "__cf_bm=GvEn6ScJtQiHmX.e.TXI9FTrCQvIrv60CnKLbn8tS9c-1796450231.66235-1.0.1.1-.dDBC1pTo98kO1ZMiEJL6tR_Zeqh3duSuC3AWRK2UcvZl8zy9zT0sgI5TEBwfju8c5GlG9h8pkh6oc3g9ZYIWxn8A1UX84xR_lTf8ovXhm7_pCvlcUcFSggKLPEObIq5; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=cal.com; Expires=Sat, 05 Dec 2026 06:27:12 GMT",
+              "strict-transport-security": "max-age=15552000; includeSubDomains",
+              "x-content-type-options": "nosniff",
+              "x-dns-prefetch-control": "off",
+              "x-download-options": "noopen",
+              "x-frame-options": "SAMEORIGIN",
+              "x-permitted-cross-domain-policies": "none",
+              "x-ratelimit-limit-default": "120",
+              "x-ratelimit-remaining-default": "95",
+              "x-ratelimit-reset-default": "51",
+              "x-request-id": "bom1::rk5mv-1796450231699-d90d422dbbcc",
+              "x-vercel-cache": "BYPASS",
+              "x-vercel-id": "bom1::cle1::rk5mv-1796450231699-d90d422dbbcc",
+              "x-xss-protection": "0"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\",\"cal-api-version\":\"2026-02-25\"},\"method\":\"GET\",\"url\":\"https://api.cal.com/v2/bookings/k6KtKog7apycQynDusvm3m/references\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.cal.com/v2/bookings/k6KtKog7apycQynDusvm3m/references",
+            "headers": {
+              "cal-api-version": "2026-02-25",
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"data\":[],\"status\":\"success\"}",
+            "headers": {
+              "access-control-allow-origin": "*",
+              "cache-control": "public, max-age=0, must-revalidate",
+              "cf-cache-status": "DYNAMIC",
+              "cf-ray": "a650cfde5fc5087a-DEL",
+              "connection": "keep-alive",
+              "content-length": "30",
+              "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+              "content-type": "application/json; charset=utf-8",
+              "cross-origin-opener-policy": "same-origin",
+              "cross-origin-resource-policy": "same-origin",
+              "date": "Sat, 05 Dec 2026 05:57:12 GMT",
+              "etag": "W/\"1e-JkPcI+pGj7BBTxOuZTVVIm91zaY\"",
+              "origin-agent-cluster": "?1",
+              "referrer-policy": "no-referrer",
+              "server": "cloudflare",
+              "set-cookie": "__cf_bm=qkkRKHY6auwmXwCDiOsqHQC6ohvPLp76hx6ZVv_4hZE-1796450232.0521405-1.0.1.1-glSBnjm30S2EYU2n_ALls_xomrf62h43Y3K3Fx.mMkP0ZRW3VJ9ZzUZwPCIlFazTV2zfjrZ5nFo3MK50IgyESVMsTlaJt03kdIhqNQ6xAxHBIub6WXaMQgcPNPwk7vXp; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=cal.com; Expires=Sat, 05 Dec 2026 06:27:12 GMT",
+              "strict-transport-security": "max-age=15552000; includeSubDomains",
+              "x-content-type-options": "nosniff",
+              "x-dns-prefetch-control": "off",
+              "x-download-options": "noopen",
+              "x-frame-options": "SAMEORIGIN",
+              "x-permitted-cross-domain-policies": "none",
+              "x-ratelimit-limit-default": "120",
+              "x-ratelimit-remaining-default": "94",
+              "x-ratelimit-reset-default": "51",
+              "x-request-id": "bom1::8dbj5-1796450232091-d669e0c57c17",
+              "x-vercel-cache": "BYPASS",
+              "x-vercel-id": "bom1::cle1::8dbj5-1796450232091-d669e0c57c17",
+              "x-xss-protection": "0"
+            }
+          }
+        },
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\",\"cal-api-version\":\"2026-05-01\"},\"method\":\"GET\",\"url\":\"https://api.cal.com/v2/bookings?afterStart=2026-12-04T13%3A53%3A30.000Z&beforeEnd=2026-12-05T05%3A30%3A00.000Z&limit=100\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.cal.com/v2/bookings?afterStart=2026-12-04T13%3A53%3A30.000Z&beforeEnd=2026-12-05T05%3A30%3A00.000Z&limit=100",
+            "headers": {
+              "cal-api-version": "2026-05-01",
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"data\":[],\"pagination\":{\"hasMore\":false,\"nextCursor\":null},\"status\":\"success\"}",
+            "headers": {
+              "access-control-allow-origin": "*",
+              "cache-control": "public, max-age=0, must-revalidate",
+              "cf-cache-status": "DYNAMIC",
+              "cf-ray": "a650cfe08cf2087a-DEL",
+              "connection": "keep-alive",
+              "content-encoding": "gzip",
+              "content-security-policy": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests",
+              "content-type": "application/json; charset=utf-8",
+              "cross-origin-opener-policy": "same-origin",
+              "cross-origin-resource-policy": "same-origin",
+              "date": "Sat, 05 Dec 2026 05:57:12 GMT",
+              "etag": "W/\"4f-0h5C4UoXq07Unnvm7IKMtWgOUrY\"",
+              "origin-agent-cluster": "?1",
+              "referrer-policy": "no-referrer",
+              "server": "cloudflare",
+              "set-cookie": "__cf_bm=t0EnNyXDy_Wkxmta7Umo.iTxGPMlRb5U3jbZ8wejFq8-1796450232.404763-1.0.1.1-EdEJtX30i3W3Ibub4ib317nl8poDv9J4HUyNwygVDrDnaMhcjEemIv4qHFhoebKGIxJPyOWIk3t.pk1kPLV5awInAP15T246DN5ROiqBAbSG32ZB8S8ySv_7cdB1Y31Y; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=cal.com; Expires=Sat, 05 Dec 2026 06:27:12 GMT",
+              "strict-transport-security": "max-age=15552000; includeSubDomains",
+              "transfer-encoding": "chunked",
+              "x-content-type-options": "nosniff",
+              "x-dns-prefetch-control": "off",
+              "x-download-options": "noopen",
+              "x-frame-options": "SAMEORIGIN",
+              "x-permitted-cross-domain-policies": "none",
+              "x-ratelimit-limit-default": "120",
+              "x-ratelimit-remaining-default": "93",
+              "x-ratelimit-reset-default": "50",
+              "x-request-id": "bom1::p2z7s-1796450232442-73983fb97c2a",
+              "x-vercel-cache": "BYPASS",
+              "x-vercel-id": "bom1::cle1::p2z7s-1796450232442-73983fb97c2a",
+              "x-xss-protection": "0"
+            }
+          }
+        }
+      }
+    }
+  }
+}
