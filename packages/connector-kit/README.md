@@ -24,8 +24,8 @@ import { Connector, Cursor, Fetch, Iceberg, Resource } from "@useairfoil/connect
 import { Effect, Schema } from "effect";
 
 const PostSchema = Schema.Struct({
-  id: Schema.String.pipe(Iceberg.field(1)),
-  updatedAt: Schema.String.pipe(Iceberg.field(2)),
+  id: Schema.String,
+  updatedAt: Schema.String,
 }).pipe(Iceberg.identifier("id"));
 
 const Posts = Resource.entity({

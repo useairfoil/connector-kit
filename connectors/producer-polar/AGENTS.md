@@ -1,5 +1,7 @@
 # Polar producer
 
+- Auth: organization access token as a bearer token. `POLAR_ORGANIZATION_ID`
+  is optional and filters the list endpoints.
 - Webhooks: `POST /webhooks/polar`. Endpoints pick their own API version, set
   it to `POLAR_API_VERSION`.
 - API version: `Polar-Version` header. New version every quarter, old one

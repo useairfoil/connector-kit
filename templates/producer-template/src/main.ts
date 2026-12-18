@@ -7,16 +7,24 @@ import packageJson from "../package.json";
 import { createTableCommand, setupCommand } from "./create-table";
 import { demoCommand } from "./demo";
 import { sandboxCommand } from "./sandbox";
-import { checkCommand, startCommand, startDemoCommand } from "./start";
+import {
+  checkCommand,
+  deleteTablesCommand,
+  startCommand,
+  startDemoCommand,
+  webhookCommand,
+} from "./start";
 
 const BootstrapLayer = Layer.mergeAll(FetchHttpClient.layer, NodeServices.layer);
 
 const program = Command.make("producer-template", {}, () => Effect.void).pipe(
   Command.withSubcommands([
     setupCommand,
-    checkCommand,
+    deleteTablesCommand,
     startCommand,
     startDemoCommand,
+    webhookCommand,
+    checkCommand,
     sandboxCommand,
     createTableCommand,
     demoCommand,
