@@ -1,0 +1,147 @@
+import { Demo } from "@useairfoil/connector-kit";
+
+import {
+  AbuseReportSchema,
+  GrowthHistorySchema,
+  InterestCategorySchema,
+  InterestSchema,
+  ListActivitySchema,
+  ListEmailClientSchema,
+  ListLocationSchema,
+  ListSchema,
+  MemberSchema,
+  MergeFieldSchema,
+  SegmentMemberSchema,
+  SegmentSchema,
+  SignupFormSchema,
+  WebhookSchema,
+} from "../schemas/audiences";
+import {
+  AutomationEmailSchema,
+  AutomationQueueSchema,
+  AutomationSchema,
+  RemovedSubscriberSchema,
+} from "../schemas/automations";
+import {
+  CampaignFeedbackSchema,
+  CampaignFolderSchema,
+  CampaignReportSchema,
+  CampaignSchema,
+} from "../schemas/campaigns";
+import {
+  FileFolderSchema,
+  FileSchema,
+  LandingPageReportSchema,
+  LandingPageSchema,
+  SmsCampaignSchema,
+  SurveyAnswerSchema,
+  SurveyQuestionSchema,
+  SurveySchema,
+  TemplateFolderSchema,
+  TemplateSchema,
+  VerifiedDomainSchema,
+} from "../schemas/content";
+import {
+  CartLineSchema,
+  CartSchema,
+  ConnectedSiteSchema,
+  CustomerSchema,
+  ImageSchema,
+  OrderLineSchema,
+  OrderSchema,
+  ProductSchema,
+  PromoCodeSchema,
+  PromoRuleSchema,
+  StoreSchema,
+  VariantSchema,
+} from "../schemas/ecommerce";
+import {
+  CampaignLocationSchema,
+  DomainPerformanceSchema,
+  EmailActivitySchema,
+  LinkSchema,
+  ProductActivitySchema,
+  RecipientSchema,
+  UnsubscribeSchema,
+} from "../schemas/reports";
+
+export const setupTables = [
+  Demo.table({ name: "lists", rowSchema: ListSchema, version: "readAt" }),
+  Demo.table({ name: "merge_fields", rowSchema: MergeFieldSchema, version: "readAt" }),
+  Demo.table({ name: "interest_categories", rowSchema: InterestCategorySchema, version: "readAt" }),
+  Demo.table({ name: "interests", rowSchema: InterestSchema, version: "readAt" }),
+  Demo.table({ name: "segments", rowSchema: SegmentSchema, version: "readAt" }),
+  Demo.table({ name: "signup_forms", rowSchema: SignupFormSchema, version: "readAt" }),
+  Demo.table({ name: "list_webhooks", rowSchema: WebhookSchema, version: "readAt" }),
+  Demo.table({ name: "list_growth_history", rowSchema: GrowthHistorySchema, version: "readAt" }),
+  Demo.table({ name: "list_activity", rowSchema: ListActivitySchema, version: "readAt" }),
+  Demo.table({ name: "list_locations", rowSchema: ListLocationSchema, version: "readAt" }),
+  Demo.table({ name: "list_email_clients", rowSchema: ListEmailClientSchema, version: "readAt" }),
+  Demo.table({ name: "campaign_folders", rowSchema: CampaignFolderSchema, version: "readAt" }),
+  Demo.table({ name: "automations", rowSchema: AutomationSchema, version: "readAt" }),
+  Demo.table({ name: "automation_emails", rowSchema: AutomationEmailSchema, version: "readAt" }),
+  Demo.table({ name: "templates", rowSchema: TemplateSchema, version: "readAt" }),
+  Demo.table({ name: "template_folders", rowSchema: TemplateFolderSchema, version: "readAt" }),
+  Demo.table({ name: "files", rowSchema: FileSchema, version: "readAt" }),
+  Demo.table({ name: "file_folders", rowSchema: FileFolderSchema, version: "readAt" }),
+  Demo.table({ name: "landing_pages", rowSchema: LandingPageSchema, version: "readAt" }),
+  Demo.table({
+    name: "landing_page_reports",
+    rowSchema: LandingPageReportSchema,
+    version: "readAt",
+  }),
+  Demo.table({ name: "surveys", rowSchema: SurveySchema, version: "readAt" }),
+  Demo.table({ name: "survey_questions", rowSchema: SurveyQuestionSchema, version: "readAt" }),
+  Demo.table({ name: "sms_campaigns", rowSchema: SmsCampaignSchema, version: "readAt" }),
+  Demo.table({ name: "verified_domains", rowSchema: VerifiedDomainSchema, version: "readAt" }),
+  Demo.table({ name: "stores", rowSchema: StoreSchema, version: "readAt" }),
+  Demo.table({ name: "connected_sites", rowSchema: ConnectedSiteSchema, version: "readAt" }),
+  Demo.table({ name: "products", rowSchema: ProductSchema, version: "readAt" }),
+  Demo.table({ name: "product_variants", rowSchema: VariantSchema, version: "readAt" }),
+  Demo.table({ name: "product_images", rowSchema: ImageSchema, version: "readAt" }),
+  Demo.table({ name: "promo_rules", rowSchema: PromoRuleSchema, version: "readAt" }),
+  Demo.table({ name: "promo_codes", rowSchema: PromoCodeSchema, version: "readAt" }),
+] as const;
+
+export const groupTables = [
+  Demo.table({ name: "list_members", rowSchema: MemberSchema, version: "last_changed" }),
+  Demo.table({ name: "segment_members", rowSchema: SegmentMemberSchema, version: "readAt" }),
+  Demo.table({ name: "abuse_reports", rowSchema: AbuseReportSchema, version: "readAt" }),
+  Demo.table({ name: "campaigns", rowSchema: CampaignSchema, version: "readAt" }),
+  Demo.table({ name: "campaign_feedback", rowSchema: CampaignFeedbackSchema, version: "readAt" }),
+  Demo.table({ name: "campaign_reports", rowSchema: CampaignReportSchema, version: "readAt" }),
+  Demo.table({
+    name: "campaign_email_activity",
+    rowSchema: EmailActivitySchema,
+    version: "timestamp",
+  }),
+  Demo.table({ name: "campaign_recipients", rowSchema: RecipientSchema, version: "readAt" }),
+  Demo.table({ name: "campaign_unsubscribes", rowSchema: UnsubscribeSchema, version: "readAt" }),
+  Demo.table({ name: "campaign_links", rowSchema: LinkSchema, version: "readAt" }),
+  Demo.table({
+    name: "campaign_domain_performance",
+    rowSchema: DomainPerformanceSchema,
+    version: "readAt",
+  }),
+  Demo.table({ name: "campaign_locations", rowSchema: CampaignLocationSchema, version: "readAt" }),
+  Demo.table({
+    name: "campaign_product_activity",
+    rowSchema: ProductActivitySchema,
+    version: "readAt",
+  }),
+  Demo.table({ name: "automation_queue", rowSchema: AutomationQueueSchema, version: "readAt" }),
+  Demo.table({
+    name: "automation_removed_subscribers",
+    rowSchema: RemovedSubscriberSchema,
+    version: "readAt",
+  }),
+  Demo.table({ name: "survey_answers", rowSchema: SurveyAnswerSchema, version: "readAt" }),
+  Demo.table({ name: "customers", rowSchema: CustomerSchema, version: "readAt" }),
+  Demo.table({ name: "orders", rowSchema: OrderSchema, version: "readAt" }),
+  Demo.table({ name: "order_lines", rowSchema: OrderLineSchema, version: "readAt" }),
+  Demo.table({ name: "carts", rowSchema: CartSchema, version: "readAt" }),
+  Demo.table({ name: "cart_lines", rowSchema: CartLineSchema, version: "readAt" }),
+] as const;
+
+export type SetupRows = Demo.DemoRows<typeof setupTables>;
+export type GroupRows = Demo.DemoRows<typeof groupTables>;
