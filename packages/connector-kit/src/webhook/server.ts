@@ -258,5 +258,14 @@ const makeHandler = (route: WebhookRoute, options: RouterOptions) =>
 
 export const router = (routes: ReadonlyArray<WebhookRoute>, options: RouterOptions) =>
   HttpRouter.addAll(
-    routes.map((route) => HttpRouter.route("POST", route.path, makeHandler(route, options))),
+    routes.flatMap((route) => [
+      HttpRouter.route("POST", route.path, makeHandler(route, options)),
+      // Some providers, such as Intercom, check the URL with `HEAD` before they
+      // save it. The router answers `HEAD` with the `GET` route.
+      HttpRouter.route(
+        "GET",
+        route.path,
+        Effect.succeed(HttpServerResponse.empty({ status: 200 })),
+      ),
+    ]),
   );
