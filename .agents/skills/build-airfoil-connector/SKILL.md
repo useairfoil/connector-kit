@@ -52,7 +52,7 @@ Things you can't see in the code:
 - Rows must match the Iceberg types: `Date` for `timestamptz`, `bigint` for
   `long`, `ReadonlyMap` for `map`. Extra fields fail. See
   `packages/connector-kit/src/ingestor/arrow.ts` for the rest.
-- One bad row stops its resource until restart.
+- One bad row stops its resource. It tries again every 5 minutes.
 - Call APIs with Effect `HttpClient`, so VCR can record them. Use a provider
   SDK only when it does signing or a protocol we shouldn't maintain.
 - If reading everything is slow or expensive, and the API can't give only
