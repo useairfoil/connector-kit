@@ -1,0 +1,751 @@
+{
+  "exports": {
+    "default": {
+      "meta": {
+        "createdAt": "2026-12-03T10:44:00.000Z",
+        "version": "1"
+      },
+      "entries": {}
+    },
+    "Databuddy API (vcr) > checks, backfills, and reads changes for every resource": {
+      "meta": {
+        "createdAt": "2026-12-03T10:44:00.000Z",
+        "version": "1"
+      },
+      "entries": {
+        "{\"body\":\"\",\"headers\":{\"accept\":\"application/json\"},\"method\":\"GET\",\"url\":\"https://api.databuddy.cc/v1/query/websites\"}": {
+          "request": {
+            "method": "GET",
+            "url": "https://api.databuddy.cc/v1/query/websites",
+            "headers": {
+              "accept": "application/json"
+            }
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"requestId\":\"req_fbeb840086924bef\",\"success\":true,\"total\":1,\"websites\":[{\"createdAt\":\"2026-12-03T10:39:31.247Z\",\"domain\":\"example.com\",\"id\":\"6b1b9719-7ca4-49bb-b636-7de42d99f162\",\"isPublic\":false,\"name\":\"Airfoil Test Site\",\"organizationId\":\"f9cc222a-b195-433a-afd4-da8f33a4c02a\",\"organizationName\":\"Acme Organization\",\"reportingTimezone\":null}]}",
+            "headers": {
+              "access-control-allow-credentials": "true",
+              "access-control-allow-headers": "host, user-agent, accept, accept-encoding, accept-language, sec-fetch-mode, b3, traceparent, x-api-key, x-forwarded-for, x-forwarded-host, x-forwarded-proto, x-unkey-frontline-id, x-unkey-region, x-unkey-request-id",
+              "access-control-allow-methods": "GET",
+              "access-control-expose-headers": "X-Request-ID, Retry-After",
+              "content-length": "354",
+              "content-type": "application/json;charset=utf-8",
+              "date": "Thu, 03 Dec 2026 10:43:49 GMT",
+              "server-timing": "request.0.anon;dur=0.09791899472475052,request.1.anon;dur=0.004440002143383026,request.2.VCa;dur=0.0028599947690963745,request.3.anon;dur=0.011950001120567322,request.4.anon;dur=0.005640000104904175,request;dur=0.1522189974784851,transform.0.anon;dur=0.00535999983549118,transform.1.anon;dur=1.8333709985017776,transform;dur=1.8568600043654442,beforeHandle.0.anon;dur=0.015759997069835663,beforeHandle.1.anon;dur=0.022749997675418854,beforeHandle.2.anon;dur=1.6142410039901733,beforeHandle.3.anon;dur=2.2032690048217773,beforeHandle;dur=3.8875200003385544,handle.anonymous;dur=2.986984007060528,afterHandle.0.WCn;dur=0.008579999208450317,afterHandle;dur=0.014400005340576172,mapResponse.0.anon;dur=0.005630001425743103,mapResponse;dur=0.010179996490478516,total;dur=8.971932999789715",
+              "vary": "Origin",
+              "x-ratelimit-limit": "300",
+              "x-ratelimit-remaining": "266",
+              "x-ratelimit-reset": "1796294640000",
+              "x-request-id": "req_fbeb840086924bef",
+              "x-robots-tag": "noindex",
+              "x-unkey-frontline-id": "frontline-7d5cb9c-x4qmh,frontline-db684dd8b-n49dn",
+              "x-unkey-region": "aws::ap-southeast-1,aws::eu-central-1",
+              "x-unkey-request-id": "req_yJy6itO4i"
+            }
+          }
+        },
+        "{\"body\":\"{\\\"limit\\\":1,\\\"params\\\":{\\\"end\\\":1796294640000,\\\"start\\\":1796208240000},\\\"sql\\\":\\\"SELECT client_id AS website_id, toUnixTimestamp64Milli(time) AS version,\\\\nevent_name, anonymous_id, session_id, profile_id, path, referrer, browser_name, os_name, device_type, country, region, city, utm_source, utm_medium, utm_campaign, utm_term, utm_content, time_on_page, scroll_depth, property_keys, groups,\\\\nsipHash64(tuple(client_id, time, event_name, anonymous_id, session_id, profile_id, path, referrer, browser_name, os_name, device_type, country, region, city, utm_source, utm_medium, utm_campaign, utm_term, utm_content, time_on_page, scroll_depth)) AS row_id\\\\nFROM analytics.events\\\\nWHERE time >= fromUnixTimestamp64Milli({start:Int64}, 'UTC') AND time < fromUnixTimestamp64Milli({end:Int64}, 'UTC')\\\\nORDER BY time, row_id\\\",\\\"websiteIds\\\":[\\\"6b1b9719-7ca4-49bb-b636-7de42d99f162\\\"]}\",\"headers\":{\"accept\":\"application/json\",\"content-length\":\"860\",\"content-type\":\"application/json\"},\"method\":\"POST\",\"url\":\"https://api.databuddy.cc/sql/query\"}": {
+          "request": {
+            "method": "POST",
+            "url": "https://api.databuddy.cc/sql/query",
+            "headers": {
+              "content-type": "application/json",
+              "content-length": "860",
+              "accept": "application/json"
+            },
+            "body": "{\"limit\":1,\"params\":{\"end\":1796294640000,\"start\":1796208240000},\"sql\":\"SELECT client_id AS website_id, toUnixTimestamp64Milli(time) AS version,\\nevent_name, anonymous_id, session_id, profile_id, path, referrer, browser_name, os_name, device_type, country, region, city, utm_source, utm_medium, utm_campaign, utm_term, utm_content, time_on_page, scroll_depth, property_keys, groups,\\nsipHash64(tuple(client_id, time, event_name, anonymous_id, session_id, profile_id, path, referrer, browser_name, os_name, device_type, country, region, city, utm_source, utm_medium, utm_campaign, utm_term, utm_content, time_on_page, scroll_depth)) AS row_id\\nFROM analytics.events\\nWHERE time >= fromUnixTimestamp64Milli({start:Int64}, 'UTC') AND time < fromUnixTimestamp64Milli({end:Int64}, 'UTC')\\nORDER BY time, row_id\",\"websiteIds\":[\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"]}"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"columns\":[{\"name\":\"website_id\",\"type\":\"String\"},{\"name\":\"version\",\"type\":\"Int64\"},{\"name\":\"event_name\",\"type\":\"LowCardinality(String)\"},{\"name\":\"anonymous_id\",\"type\":\"String\"},{\"name\":\"session_id\",\"type\":\"String\"},{\"name\":\"profile_id\",\"type\":\"String\"},{\"name\":\"path\",\"type\":\"String\"},{\"name\":\"referrer\",\"type\":\"Nullable(String)\"},{\"name\":\"browser_name\",\"type\":\"LowCardinality(Nullable(String))\"},{\"name\":\"os_name\",\"type\":\"LowCardinality(Nullable(String))\"},{\"name\":\"device_type\",\"type\":\"LowCardinality(Nullable(String))\"},{\"name\":\"country\",\"type\":\"LowCardinality(Nullable(String))\"},{\"name\":\"region\",\"type\":\"LowCardinality(Nullable(String))\"},{\"name\":\"city\",\"type\":\"Nullable(String)\"},{\"name\":\"utm_source\",\"type\":\"Nullable(String)\"},{\"name\":\"utm_medium\",\"type\":\"Nullable(String)\"},{\"name\":\"utm_campaign\",\"type\":\"Nullable(String)\"},{\"name\":\"utm_term\",\"type\":\"Nullable(String)\"},{\"name\":\"utm_content\",\"type\":\"Nullable(String)\"},{\"name\":\"time_on_page\",\"type\":\"Nullable(Float32)\"},{\"name\":\"scroll_depth\",\"type\":\"Nullable(Float32)\"},{\"name\":\"property_keys\",\"type\":\"Array(String)\"},{\"name\":\"groups\",\"type\":\"Map(String, String)\"},{\"name\":\"row_id\",\"type\":\"UInt64\"}],\"elapsedMs\":129,\"rows\":[{\"anonymous_id\":\"5293c005dcaa973ca7d3a7bba5b60ca618b1dad6a8ec7834d187f2590c9263b6\",\"browser_name\":\"Chrome\",\"city\":\"San Francisco\",\"country\":\"United States\",\"device_type\":\"\",\"event_name\":\"screen_view\",\"groups\":{},\"os_name\":\"macOS\",\"path\":\"https://example.com/\",\"profile_id\":\"\",\"property_keys\":[],\"referrer\":\"\",\"region\":\"California\",\"row_id\":\"17215139489804501297\",\"scroll_depth\":null,\"session_id\":\"sess_92fefe0f-9952-4e43-912d-eb4376a0778a\",\"time_on_page\":null,\"utm_campaign\":null,\"utm_content\":null,\"utm_medium\":null,\"utm_source\":null,\"utm_term\":null,\"version\":\"1796294413162\",\"website_id\":\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"}],\"truncated\":true}",
+            "headers": {
+              "access-control-allow-credentials": "true",
+              "access-control-allow-headers": "host, user-agent, content-length, accept, accept-encoding, accept-language, content-type, sec-fetch-mode, b3, traceparent, x-api-key, x-forwarded-for, x-forwarded-host, x-forwarded-proto, x-unkey-frontline-id, x-unkey-region, x-unkey-request-id",
+              "access-control-allow-methods": "POST",
+              "access-control-expose-headers": "X-Request-ID, Retry-After",
+              "content-length": "1816",
+              "content-type": "application/json",
+              "date": "Thu, 03 Dec 2026 10:43:49 GMT",
+              "server-timing": "request.0.anon;dur=0.11385900527238846,request.1.anon;dur=0.004069998860359192,request.2.VCa;dur=0.0026400014758110046,request.3.anon;dur=0.012749999761581421,request.4.anon;dur=0.008079998195171356,request;dur=0.15964899957180023,parse;dur=0.00263899564743042,transform.0.anon;dur=0.005280002951622009,transform;dur=0.014109998941421509,beforeHandle.0.anon;dur=0.007579997181892395,beforeHandle.1.anon;dur=0.01866000145673752,beforeHandle.2.anon;dur=2.005780003964901,beforeHandle.3.anon;dur=2.460407003760338,beforeHandle;dur=4.52377700060606,handle.jqa;dur=133.19890699535608,afterHandle.0.WCn;dur=0.00682000070810318,afterHandle;dur=0.020399995148181915,mapResponse.0.anon;dur=0.01349000632762909,mapResponse;dur=0.018679998815059662,total;dur=138.00119199603796",
+              "vary": "Origin",
+              "x-ratelimit-limit": "300",
+              "x-ratelimit-remaining": "265",
+              "x-ratelimit-reset": "1796294640000",
+              "x-request-id": "req_de41858a86064196",
+              "x-robots-tag": "noindex",
+              "x-unkey-frontline-id": "frontline-7d5cb9c-x4qmh,frontline-db684dd8b-n49dn",
+              "x-unkey-region": "aws::ap-southeast-1,aws::eu-central-1",
+              "x-unkey-request-id": "req_TAyYoeIuL"
+            }
+          }
+        },
+        "{\"body\":\"{\\\"limit\\\":1,\\\"params\\\":{\\\"end\\\":1796294640000,\\\"start\\\":1796208240000},\\\"sql\\\":\\\"SELECT website_id, toUnixTimestamp64Milli(timestamp) AS version,\\\\nevent_name, anonymous_id, session_id, profile_id, flag_key, flag_variant, flag_value, property_keys, groups,\\\\nsipHash64(tuple(website_id, timestamp, event_name, anonymous_id, session_id, profile_id, flag_key, flag_variant, flag_value)) AS row_id\\\\nFROM analytics.custom_events\\\\nWHERE timestamp >= fromUnixTimestamp64Milli({start:Int64}, 'UTC') AND timestamp < fromUnixTimestamp64Milli({end:Int64}, 'UTC')\\\\nORDER BY timestamp, row_id\\\",\\\"websiteIds\\\":[\\\"6b1b9719-7ca4-49bb-b636-7de42d99f162\\\"]}\",\"headers\":{\"accept\":\"application/json\",\"content-length\":\"624\",\"content-type\":\"application/json\"},\"method\":\"POST\",\"url\":\"https://api.databuddy.cc/sql/query\"}": {
+          "request": {
+            "method": "POST",
+            "url": "https://api.databuddy.cc/sql/query",
+            "headers": {
+              "content-type": "application/json",
+              "content-length": "624",
+              "accept": "application/json"
+            },
+            "body": "{\"limit\":1,\"params\":{\"end\":1796294640000,\"start\":1796208240000},\"sql\":\"SELECT website_id, toUnixTimestamp64Milli(timestamp) AS version,\\nevent_name, anonymous_id, session_id, profile_id, flag_key, flag_variant, flag_value, property_keys, groups,\\nsipHash64(tuple(website_id, timestamp, event_name, anonymous_id, session_id, profile_id, flag_key, flag_variant, flag_value)) AS row_id\\nFROM analytics.custom_events\\nWHERE timestamp >= fromUnixTimestamp64Milli({start:Int64}, 'UTC') AND timestamp < fromUnixTimestamp64Milli({end:Int64}, 'UTC')\\nORDER BY timestamp, row_id\",\"websiteIds\":[\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"]}"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"columns\":[{\"name\":\"website_id\",\"type\":\"LowCardinality(Nullable(String))\"},{\"name\":\"version\",\"type\":\"Int64\"},{\"name\":\"event_name\",\"type\":\"LowCardinality(String)\"},{\"name\":\"anonymous_id\",\"type\":\"Nullable(String)\"},{\"name\":\"session_id\",\"type\":\"Nullable(String)\"},{\"name\":\"profile_id\",\"type\":\"String\"},{\"name\":\"flag_key\",\"type\":\"Nullable(String)\"},{\"name\":\"flag_variant\",\"type\":\"Nullable(String)\"},{\"name\":\"flag_value\",\"type\":\"Nullable(String)\"},{\"name\":\"property_keys\",\"type\":\"Array(String)\"},{\"name\":\"groups\",\"type\":\"Map(String, String)\"},{\"name\":\"row_id\",\"type\":\"UInt64\"}],\"elapsedMs\":97,\"rows\":[{\"anonymous_id\":\"5293c005dcaa973ca7d3a7bba5b60ca618b1dad6a8ec7834d187f2590c9263b6\",\"event_name\":\"feature_used\",\"flag_key\":null,\"flag_value\":null,\"flag_variant\":null,\"groups\":{},\"profile_id\":\"\",\"property_keys\":[\"feature\"],\"row_id\":\"7790706584272406290\",\"session_id\":\"sess_92fefe0f-9952-4e43-912d-eb4376a0778a\",\"version\":\"1796294428124\",\"website_id\":\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"}],\"truncated\":true}",
+            "headers": {
+              "access-control-allow-credentials": "true",
+              "access-control-allow-headers": "host, user-agent, content-length, accept, accept-encoding, accept-language, content-type, sec-fetch-mode, b3, traceparent, x-api-key, x-forwarded-for, x-forwarded-host, x-forwarded-proto, x-unkey-frontline-id, x-unkey-region, x-unkey-request-id",
+              "access-control-allow-methods": "POST",
+              "access-control-expose-headers": "X-Request-ID, Retry-After",
+              "content-length": "1003",
+              "content-type": "application/json",
+              "date": "Thu, 03 Dec 2026 10:43:49 GMT",
+              "server-timing": "request.0.anon;dur=0.08711999654769897,request.1.anon;dur=0.0041299983859062195,request.2.VCa;dur=0.0024399980902671814,request.3.anon;dur=0.012319996953010559,request.4.anon;dur=0.009000003337860107,request;dur=0.15713000297546387,parse;dur=0.0021900013089179993,transform.0.anon;dur=0.0063299983739852905,transform;dur=0.0123400017619133,beforeHandle.0.anon;dur=0.008529998362064362,beforeHandle.1.anon;dur=0.0195700004696846,beforeHandle.2.anon;dur=1.7452310025691986,beforeHandle.3.anon;dur=2.1432490050792694,beforeHandle;dur=3.9371999949216843,handle.jqa;dur=101.79352500289679,afterHandle.0.WCn;dur=0.01031000167131424,afterHandle;dur=0.02053999900817871,mapResponse.0.anon;dur=0.012809999287128448,mapResponse;dur=0.020499996840953827,total;dur=106.01127400249243",
+              "vary": "Origin",
+              "x-ratelimit-limit": "300",
+              "x-ratelimit-remaining": "264",
+              "x-ratelimit-reset": "1796294640000",
+              "x-request-id": "req_5c0759948fba4205",
+              "x-robots-tag": "noindex",
+              "x-unkey-frontline-id": "frontline-7d5cb9c-x4qmh,frontline-db684dd8b-n49dn",
+              "x-unkey-region": "aws::ap-southeast-1,aws::eu-central-1",
+              "x-unkey-request-id": "req_NwIsrZwjh"
+            }
+          }
+        },
+        "{\"body\":\"{\\\"limit\\\":1,\\\"params\\\":{\\\"end\\\":1796294640000,\\\"start\\\":1796208240000},\\\"sql\\\":\\\"SELECT client_id AS website_id, toUnixTimestamp64Milli(timestamp) AS version,\\\\nanonymous_id, session_id, path, device_type, browser_name, country, page_index, exit_type, time_on_page, active_time, time_to_first_interaction, max_scroll_depth, scroll_count, click_count, key_count, interaction_count, copy_count, rage_click_count, dead_click_count, rage_click_target, dead_click_target, form_field_count, form_submit_count, last_form_field, form_abandoned, error_count,\\\\nsipHash64(tuple(client_id, timestamp, anonymous_id, session_id, path, device_type, browser_name, country, page_index, exit_type, time_on_page, active_time, time_to_first_interaction, max_scroll_depth, scroll_count, click_count, key_count, interaction_count, copy_count, rage_click_count, dead_click_count, rage_click_target, dead_click_target, form_field_count, form_submit_count, last_form_field, form_abandoned, error_count)) AS row_id\\\\nFROM analytics.engagement_spans\\\\nWHERE timestamp >= fromUnixTimestamp64Milli({start:Int64}, 'UTC') AND timestamp < fromUnixTimestamp64Milli({end:Int64}, 'UTC')\\\\nORDER BY timestamp, row_id\\\",\\\"websiteIds\\\":[\\\"6b1b9719-7ca4-49bb-b636-7de42d99f162\\\"]}\",\"headers\":{\"accept\":\"application/json\",\"content-length\":\"1222\",\"content-type\":\"application/json\"},\"method\":\"POST\",\"url\":\"https://api.databuddy.cc/sql/query\"}": {
+          "request": {
+            "method": "POST",
+            "url": "https://api.databuddy.cc/sql/query",
+            "headers": {
+              "content-type": "application/json",
+              "content-length": "1222",
+              "accept": "application/json"
+            },
+            "body": "{\"limit\":1,\"params\":{\"end\":1796294640000,\"start\":1796208240000},\"sql\":\"SELECT client_id AS website_id, toUnixTimestamp64Milli(timestamp) AS version,\\nanonymous_id, session_id, path, device_type, browser_name, country, page_index, exit_type, time_on_page, active_time, time_to_first_interaction, max_scroll_depth, scroll_count, click_count, key_count, interaction_count, copy_count, rage_click_count, dead_click_count, rage_click_target, dead_click_target, form_field_count, form_submit_count, last_form_field, form_abandoned, error_count,\\nsipHash64(tuple(client_id, timestamp, anonymous_id, session_id, path, device_type, browser_name, country, page_index, exit_type, time_on_page, active_time, time_to_first_interaction, max_scroll_depth, scroll_count, click_count, key_count, interaction_count, copy_count, rage_click_count, dead_click_count, rage_click_target, dead_click_target, form_field_count, form_submit_count, last_form_field, form_abandoned, error_count)) AS row_id\\nFROM analytics.engagement_spans\\nWHERE timestamp >= fromUnixTimestamp64Milli({start:Int64}, 'UTC') AND timestamp < fromUnixTimestamp64Milli({end:Int64}, 'UTC')\\nORDER BY timestamp, row_id\",\"websiteIds\":[\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"]}"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"columns\":[{\"name\":\"website_id\",\"type\":\"String\"},{\"name\":\"version\",\"type\":\"Int64\"},{\"name\":\"anonymous_id\",\"type\":\"String\"},{\"name\":\"session_id\",\"type\":\"String\"},{\"name\":\"path\",\"type\":\"String\"},{\"name\":\"device_type\",\"type\":\"LowCardinality(String)\"},{\"name\":\"browser_name\",\"type\":\"LowCardinality(String)\"},{\"name\":\"country\",\"type\":\"LowCardinality(String)\"},{\"name\":\"page_index\",\"type\":\"UInt16\"},{\"name\":\"exit_type\",\"type\":\"LowCardinality(String)\"},{\"name\":\"time_on_page\",\"type\":\"UInt32\"},{\"name\":\"active_time\",\"type\":\"UInt32\"},{\"name\":\"time_to_first_interaction\",\"type\":\"UInt32\"},{\"name\":\"max_scroll_depth\",\"type\":\"UInt8\"},{\"name\":\"scroll_count\",\"type\":\"UInt16\"},{\"name\":\"click_count\",\"type\":\"UInt16\"},{\"name\":\"key_count\",\"type\":\"UInt16\"},{\"name\":\"interaction_count\",\"type\":\"UInt16\"},{\"name\":\"copy_count\",\"type\":\"UInt16\"},{\"name\":\"rage_click_count\",\"type\":\"UInt16\"},{\"name\":\"dead_click_count\",\"type\":\"UInt16\"},{\"name\":\"rage_click_target\",\"type\":\"LowCardinality(String)\"},{\"name\":\"dead_click_target\",\"type\":\"LowCardinality(String)\"},{\"name\":\"form_field_count\",\"type\":\"UInt16\"},{\"name\":\"form_submit_count\",\"type\":\"UInt16\"},{\"name\":\"last_form_field\",\"type\":\"LowCardinality(String)\"},{\"name\":\"form_abandoned\",\"type\":\"UInt8\"},{\"name\":\"error_count\",\"type\":\"UInt16\"},{\"name\":\"row_id\",\"type\":\"UInt64\"}],\"elapsedMs\":110,\"rows\":[{\"active_time\":35,\"anonymous_id\":\"5293c005dcaa973ca7d3a7bba5b60ca618b1dad6a8ec7834d187f2590c9263b6\",\"browser_name\":\"Chrome\",\"click_count\":0,\"copy_count\":0,\"country\":\"United States\",\"dead_click_count\":0,\"dead_click_target\":\"\",\"device_type\":\"\",\"error_count\":2,\"exit_type\":\"spa\",\"form_abandoned\":0,\"form_field_count\":0,\"form_submit_count\":0,\"interaction_count\":0,\"key_count\":0,\"last_form_field\":\"\",\"max_scroll_depth\":0,\"page_index\":1,\"path\":\"/\",\"rage_click_count\":0,\"rage_click_target\":\"\",\"row_id\":\"16046699244790678840\",\"scroll_count\":0,\"session_id\":\"sess_92fefe0f-9952-4e43-912d-eb4376a0778a\",\"time_on_page\":35,\"time_to_first_interaction\":0,\"version\":\"1796294448530\",\"website_id\":\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"}],\"truncated\":true}",
+            "headers": {
+              "access-control-allow-credentials": "true",
+              "access-control-allow-headers": "host, user-agent, content-length, accept, accept-encoding, accept-language, content-type, sec-fetch-mode, b3, traceparent, x-api-key, x-forwarded-for, x-forwarded-host, x-forwarded-proto, x-unkey-frontline-id, x-unkey-region, x-unkey-request-id",
+              "access-control-allow-methods": "POST",
+              "access-control-expose-headers": "X-Request-ID, Retry-After",
+              "content-length": "2047",
+              "content-type": "application/json",
+              "date": "Thu, 03 Dec 2026 10:43:50 GMT",
+              "server-timing": "request.0.anon;dur=0.08152999728918076,request.1.anon;dur=0.004280000925064087,request.2.VCa;dur=0.004569999873638153,request.3.anon;dur=0.011890001595020294,request.4.anon;dur=0.006519004702568054,request;dur=0.1332089975476265,parse;dur=0.0026500001549720764,transform.0.anon;dur=0.00606999546289444,transform;dur=0.011989995837211609,beforeHandle.0.anon;dur=0.010269999504089355,beforeHandle.1.anon;dur=0.020739994943141937,beforeHandle.2.anon;dur=2.029679998755455,beforeHandle.3.anon;dur=2.53455800563097,beforeHandle;dur=4.620088003575802,handle.jqa;dur=114.60205300152302,afterHandle.0.WCn;dur=0.006389997899532318,afterHandle;dur=0.015890002250671387,mapResponse.0.anon;dur=0.015720002353191376,mapResponse;dur=0.025190003216266632,total;dur=119.47478000074625",
+              "vary": "Origin",
+              "x-ratelimit-limit": "300",
+              "x-ratelimit-remaining": "264",
+              "x-ratelimit-reset": "1796294640000",
+              "x-request-id": "req_05ea3ff1941249dd",
+              "x-robots-tag": "noindex",
+              "x-unkey-frontline-id": "frontline-7d5cb9c-x4qmh,frontline-db684dd8b-n49dn",
+              "x-unkey-region": "aws::ap-southeast-1,aws::eu-central-1",
+              "x-unkey-request-id": "req_qUma0Qwta"
+            }
+          }
+        },
+        "{\"body\":\"{\\\"limit\\\":1,\\\"params\\\":{\\\"end\\\":1796294640000,\\\"start\\\":1796208240000},\\\"sql\\\":\\\"SELECT client_id AS website_id, toUnixTimestamp64Milli(timestamp) AS version,\\\\nanonymous_id, session_id, path, error_type, message, filename, lineno, colno, stack,\\\\nsipHash64(tuple(client_id, timestamp, anonymous_id, session_id, path, error_type, message, filename, lineno, colno, stack)) AS row_id\\\\nFROM analytics.error_spans\\\\nWHERE timestamp >= fromUnixTimestamp64Milli({start:Int64}, 'UTC') AND timestamp < fromUnixTimestamp64Milli({end:Int64}, 'UTC')\\\\nORDER BY timestamp, row_id\\\",\\\"websiteIds\\\":[\\\"6b1b9719-7ca4-49bb-b636-7de42d99f162\\\"]}\",\"headers\":{\"accept\":\"application/json\",\"content-length\":\"609\",\"content-type\":\"application/json\"},\"method\":\"POST\",\"url\":\"https://api.databuddy.cc/sql/query\"}": {
+          "request": {
+            "method": "POST",
+            "url": "https://api.databuddy.cc/sql/query",
+            "headers": {
+              "content-type": "application/json",
+              "content-length": "609",
+              "accept": "application/json"
+            },
+            "body": "{\"limit\":1,\"params\":{\"end\":1796294640000,\"start\":1796208240000},\"sql\":\"SELECT client_id AS website_id, toUnixTimestamp64Milli(timestamp) AS version,\\nanonymous_id, session_id, path, error_type, message, filename, lineno, colno, stack,\\nsipHash64(tuple(client_id, timestamp, anonymous_id, session_id, path, error_type, message, filename, lineno, colno, stack)) AS row_id\\nFROM analytics.error_spans\\nWHERE timestamp >= fromUnixTimestamp64Milli({start:Int64}, 'UTC') AND timestamp < fromUnixTimestamp64Milli({end:Int64}, 'UTC')\\nORDER BY timestamp, row_id\",\"websiteIds\":[\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"]}"
+          },
+          "response": {
+            "status": 402,
+            "body": "{\"code\":\"FEATURE_UNAVAILABLE\",\"data\":{\"feature\":\"error_tracking\",\"requiredPlan\":\"hobby\"},\"defined\":true,\"message\":\"Error tracking is not available on your plan. Upgrade to Hobby to unlock it.\",\"status\":402}",
+            "headers": {
+              "access-control-allow-credentials": "true",
+              "access-control-allow-headers": "host, user-agent, content-length, accept, accept-encoding, accept-language, content-type, sec-fetch-mode, b3, traceparent, x-api-key, x-forwarded-for, x-forwarded-host, x-forwarded-proto, x-unkey-frontline-id, x-unkey-region, x-unkey-request-id",
+              "access-control-allow-methods": "POST",
+              "access-control-expose-headers": "X-Request-ID, Retry-After",
+              "content-length": "206",
+              "content-type": "application/json",
+              "date": "Thu, 03 Dec 2026 10:43:50 GMT",
+              "server-timing": "request.0.anon;dur=0.09633000195026398,request.1.anon;dur=0.00407000258564949,request.2.VCa;dur=0.002659998834133148,request.3.anon;dur=0.017960000783205032,request.4.anon;dur=0.005649998784065247,request;dur=0.1438400000333786,parse;dur=0.0017499998211860657,transform.0.anon;dur=0.006340000778436661,transform;dur=0.011420000344514847,beforeHandle.0.anon;dur=0.006719999015331268,beforeHandle.1.anon;dur=0.018330000340938568,beforeHandle.2.anon;dur=2.3931609988212585,beforeHandle.3.anon;dur=2.0637699998915195,beforeHandle;dur=4.503471001982689,handle.jqa;dur=9.724003002047539,afterHandle.0.WCn;dur=0.0070900022983551025,afterHandle;dur=0.015299998223781586,mapResponse.0.anon;dur=0.011629998683929443,mapResponse;dur=0.01988999918103218,total;dur=14.489424001425505",
+              "vary": "Origin",
+              "x-ratelimit-limit": "300",
+              "x-ratelimit-remaining": "263",
+              "x-ratelimit-reset": "1796294640000",
+              "x-request-id": "req_a1969067b88e4c35",
+              "x-robots-tag": "noindex",
+              "x-unkey-frontline-id": "frontline-7d5cb9c-x4qmh,frontline-db684dd8b-n49dn",
+              "x-unkey-region": "aws::ap-southeast-1,aws::eu-central-1",
+              "x-unkey-request-id": "req_oLKoun5zr"
+            }
+          }
+        },
+        "{\"body\":\"{\\\"limit\\\":1,\\\"params\\\":{\\\"end\\\":1796294640000,\\\"start\\\":1796208240000},\\\"sql\\\":\\\"SELECT client_id AS website_id, toUnixTimestamp64Milli(timestamp) AS version,\\\\nanonymous_id, session_id, path, metric_name, metric_value,\\\\nsipHash64(tuple(client_id, timestamp, anonymous_id, session_id, path, metric_name, metric_value)) AS row_id\\\\nFROM analytics.web_vitals_spans\\\\nWHERE timestamp >= fromUnixTimestamp64Milli({start:Int64}, 'UTC') AND timestamp < fromUnixTimestamp64Milli({end:Int64}, 'UTC')\\\\nORDER BY timestamp, row_id\\\",\\\"websiteIds\\\":[\\\"6b1b9719-7ca4-49bb-b636-7de42d99f162\\\"]}\",\"headers\":{\"accept\":\"application/json\",\"content-length\":\"562\",\"content-type\":\"application/json\"},\"method\":\"POST\",\"url\":\"https://api.databuddy.cc/sql/query\"}": {
+          "request": {
+            "method": "POST",
+            "url": "https://api.databuddy.cc/sql/query",
+            "headers": {
+              "content-type": "application/json",
+              "content-length": "562",
+              "accept": "application/json"
+            },
+            "body": "{\"limit\":1,\"params\":{\"end\":1796294640000,\"start\":1796208240000},\"sql\":\"SELECT client_id AS website_id, toUnixTimestamp64Milli(timestamp) AS version,\\nanonymous_id, session_id, path, metric_name, metric_value,\\nsipHash64(tuple(client_id, timestamp, anonymous_id, session_id, path, metric_name, metric_value)) AS row_id\\nFROM analytics.web_vitals_spans\\nWHERE timestamp >= fromUnixTimestamp64Milli({start:Int64}, 'UTC') AND timestamp < fromUnixTimestamp64Milli({end:Int64}, 'UTC')\\nORDER BY timestamp, row_id\",\"websiteIds\":[\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"]}"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"columns\":[{\"name\":\"website_id\",\"type\":\"String\"},{\"name\":\"version\",\"type\":\"Int64\"},{\"name\":\"anonymous_id\",\"type\":\"String\"},{\"name\":\"session_id\",\"type\":\"String\"},{\"name\":\"path\",\"type\":\"String\"},{\"name\":\"metric_name\",\"type\":\"LowCardinality(String)\"},{\"name\":\"metric_value\",\"type\":\"Float64\"},{\"name\":\"row_id\",\"type\":\"UInt64\"}],\"elapsedMs\":93,\"rows\":[{\"anonymous_id\":\"5293c005dcaa973ca7d3a7bba5b60ca618b1dad6a8ec7834d187f2590c9263b6\",\"metric_name\":\"FCP\",\"metric_value\":356,\"path\":\"/\",\"row_id\":\"3236568416026731655\",\"session_id\":\"sess_92fefe0f-9952-4e43-912d-eb4376a0778a\",\"version\":\"1796294413161\",\"website_id\":\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"}],\"truncated\":true}",
+            "headers": {
+              "access-control-allow-credentials": "true",
+              "access-control-allow-headers": "host, user-agent, content-length, accept, accept-encoding, accept-language, content-type, sec-fetch-mode, b3, traceparent, x-api-key, x-forwarded-for, x-forwarded-host, x-forwarded-proto, x-unkey-frontline-id, x-unkey-region, x-unkey-request-id",
+              "access-control-allow-methods": "POST",
+              "access-control-expose-headers": "X-Request-ID, Retry-After",
+              "content-length": "666",
+              "content-type": "application/json",
+              "date": "Thu, 03 Dec 2026 10:43:50 GMT",
+              "server-timing": "request.0.anon;dur=0.09080000221729279,request.1.anon;dur=0.0039599984884262085,request.2.VCa;dur=0.0024800002574920654,request.3.anon;dur=0.012240000069141388,request.4.anon;dur=0.006070002913475037,request;dur=0.1349800005555153,parse;dur=0.002499997615814209,transform.0.anon;dur=0.006059996783733368,transform;dur=0.012429997324943542,beforeHandle.0.anon;dur=0.00861000269651413,beforeHandle.1.anon;dur=0.01775999367237091,beforeHandle.2.anon;dur=1.8302410021424294,beforeHandle.3.anon;dur=2.21815899759531,beforeHandle;dur=4.100990004837513,handle.jqa;dur=97.72976600378752,afterHandle.0.WCn;dur=0.0064599961042404175,afterHandle;dur=0.01827000081539154,mapResponse.0.anon;dur=0.011840000748634338,mapResponse;dur=0.016210004687309265,total;dur=102.0825350061059",
+              "vary": "Origin",
+              "x-ratelimit-limit": "300",
+              "x-ratelimit-remaining": "262",
+              "x-ratelimit-reset": "1796294640000",
+              "x-request-id": "req_a44385d6243b4de1",
+              "x-robots-tag": "noindex",
+              "x-unkey-frontline-id": "frontline-7d5cb9c-x4qmh,frontline-db684dd8b-n49dn",
+              "x-unkey-region": "aws::ap-southeast-1,aws::eu-central-1",
+              "x-unkey-request-id": "req_XXnFeTTSl"
+            }
+          }
+        },
+        "{\"body\":\"{\\\"limit\\\":1,\\\"params\\\":{\\\"end\\\":1796294640000,\\\"start\\\":1796208240000},\\\"sql\\\":\\\"SELECT client_id AS website_id, toUnixTimestamp64Milli(timestamp) AS version,\\\\nanonymous_id, session_id, href, text,\\\\nsipHash64(tuple(client_id, timestamp, anonymous_id, session_id, href, text)) AS row_id\\\\nFROM analytics.outgoing_links\\\\nWHERE timestamp >= fromUnixTimestamp64Milli({start:Int64}, 'UTC') AND timestamp < fromUnixTimestamp64Milli({end:Int64}, 'UTC')\\\\nORDER BY timestamp, row_id\\\",\\\"websiteIds\\\":[\\\"6b1b9719-7ca4-49bb-b636-7de42d99f162\\\"]}\",\"headers\":{\"accept\":\"application/json\",\"content-length\":\"518\",\"content-type\":\"application/json\"},\"method\":\"POST\",\"url\":\"https://api.databuddy.cc/sql/query\"}": {
+          "request": {
+            "method": "POST",
+            "url": "https://api.databuddy.cc/sql/query",
+            "headers": {
+              "content-type": "application/json",
+              "content-length": "518",
+              "accept": "application/json"
+            },
+            "body": "{\"limit\":1,\"params\":{\"end\":1796294640000,\"start\":1796208240000},\"sql\":\"SELECT client_id AS website_id, toUnixTimestamp64Milli(timestamp) AS version,\\nanonymous_id, session_id, href, text,\\nsipHash64(tuple(client_id, timestamp, anonymous_id, session_id, href, text)) AS row_id\\nFROM analytics.outgoing_links\\nWHERE timestamp >= fromUnixTimestamp64Milli({start:Int64}, 'UTC') AND timestamp < fromUnixTimestamp64Milli({end:Int64}, 'UTC')\\nORDER BY timestamp, row_id\",\"websiteIds\":[\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"]}"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"columns\":[{\"name\":\"website_id\",\"type\":\"String\"},{\"name\":\"version\",\"type\":\"Int64\"},{\"name\":\"anonymous_id\",\"type\":\"String\"},{\"name\":\"session_id\",\"type\":\"String\"},{\"name\":\"href\",\"type\":\"String\"},{\"name\":\"text\",\"type\":\"Nullable(String)\"},{\"name\":\"row_id\",\"type\":\"UInt64\"}],\"elapsedMs\":137,\"rows\":[{\"anonymous_id\":\"5293c005dcaa973ca7d3a7bba5b60ca618b1dad6a8ec7834d187f2590c9263b6\",\"href\":\"https://iana.org/help/example-domains\",\"row_id\":\"10903656248783199067\",\"session_id\":\"sess_92fefe0f-9952-4e43-912d-eb4376a0778a\",\"text\":\"Learn more\",\"version\":\"1796294458990\",\"website_id\":\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"}],\"truncated\":false}",
+            "headers": {
+              "access-control-allow-credentials": "true",
+              "access-control-allow-headers": "host, user-agent, content-length, accept, accept-encoding, accept-language, content-type, sec-fetch-mode, b3, traceparent, x-api-key, x-forwarded-for, x-forwarded-host, x-forwarded-proto, x-unkey-frontline-id, x-unkey-region, x-unkey-request-id",
+              "access-control-allow-methods": "POST",
+              "access-control-expose-headers": "X-Request-ID, Retry-After",
+              "content-length": "632",
+              "content-type": "application/json",
+              "date": "Thu, 03 Dec 2026 10:43:51 GMT",
+              "server-timing": "request.0.anon;dur=0.06392000243067741,request.1.anon;dur=0.003990001976490021,request.2.VCa;dur=0.0023600012063980103,request.3.anon;dur=0.011639997363090515,request.4.anon;dur=0.005389999598264694,request;dur=0.10071000084280968,parse;dur=0.00552000105381012,transform.0.anon;dur=0.006029997020959854,transform;dur=0.013450000435113907,beforeHandle.0.anon;dur=0.005810000002384186,beforeHandle.1.anon;dur=0.017990000545978546,beforeHandle.2.anon;dur=2.135591000318527,beforeHandle.3.anon;dur=1.7845399975776672,beforeHandle;dur=3.958331000059843,handle.jqa;dur=141.5436649993062,afterHandle.0.WCn;dur=0.0075399987399578094,afterHandle;dur=0.01688000187277794,mapResponse.0.anon;dur=0.01128000020980835,mapResponse;dur=0.02151999995112419,total;dur=145.71569599956274",
+              "vary": "Origin",
+              "x-ratelimit-limit": "300",
+              "x-ratelimit-remaining": "262",
+              "x-ratelimit-reset": "1796294640000",
+              "x-request-id": "req_a9800f481f5447ad",
+              "x-robots-tag": "noindex",
+              "x-unkey-frontline-id": "frontline-7d5cb9c-x4qmh,frontline-db684dd8b-n49dn",
+              "x-unkey-region": "aws::ap-southeast-1,aws::eu-central-1",
+              "x-unkey-request-id": "req_LFKFU9cyN"
+            }
+          }
+        },
+        "{\"body\":\"{\\\"limit\\\":1,\\\"params\\\":{\\\"end\\\":1796294430000,\\\"start\\\":1793491200000},\\\"sql\\\":\\\"SELECT toUnixTimestamp64Milli(minOrNull(time)) AS first\\\\nFROM analytics.events\\\\nWHERE time >= fromUnixTimestamp64Milli({start:Int64}, 'UTC') AND time < fromUnixTimestamp64Milli({end:Int64}, 'UTC')\\\",\\\"websiteIds\\\":[\\\"6b1b9719-7ca4-49bb-b636-7de42d99f162\\\"]}\",\"headers\":{\"accept\":\"application/json\",\"content-length\":\"323\",\"content-type\":\"application/json\"},\"method\":\"POST\",\"url\":\"https://api.databuddy.cc/sql/query\"}": {
+          "request": {
+            "method": "POST",
+            "url": "https://api.databuddy.cc/sql/query",
+            "headers": {
+              "content-type": "application/json",
+              "content-length": "323",
+              "accept": "application/json"
+            },
+            "body": "{\"limit\":1,\"params\":{\"end\":1796294430000,\"start\":1793491200000},\"sql\":\"SELECT toUnixTimestamp64Milli(minOrNull(time)) AS first\\nFROM analytics.events\\nWHERE time >= fromUnixTimestamp64Milli({start:Int64}, 'UTC') AND time < fromUnixTimestamp64Milli({end:Int64}, 'UTC')\",\"websiteIds\":[\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"]}"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"columns\":[{\"name\":\"first\",\"type\":\"Nullable(Int64)\"}],\"elapsedMs\":106,\"rows\":[{\"first\":\"1796294413162\"}],\"truncated\":false}",
+            "headers": {
+              "access-control-allow-credentials": "true",
+              "access-control-allow-headers": "host, user-agent, content-length, accept, accept-encoding, accept-language, content-type, sec-fetch-mode, b3, traceparent, x-api-key, x-forwarded-for, x-forwarded-host, x-forwarded-proto, x-unkey-frontline-id, x-unkey-region, x-unkey-request-id",
+              "access-control-allow-methods": "POST",
+              "access-control-expose-headers": "X-Request-ID, Retry-After",
+              "content-length": "124",
+              "content-type": "application/json",
+              "date": "Thu, 03 Dec 2026 10:43:51 GMT",
+              "server-timing": "request.0.anon;dur=0.08238000422716141,request.1.anon;dur=0.0037399977445602417,request.2.VCa;dur=0.002449996769428253,request.3.anon;dur=0.015429005026817322,request.4.anon;dur=0.006310001015663147,request;dur=0.13696900010108948,parse;dur=0.0024000033736228943,transform.0.anon;dur=0.005810000002384186,transform;dur=0.014619998633861542,beforeHandle.0.anon;dur=0.008200004696846008,beforeHandle.1.anon;dur=0.017360001802444458,beforeHandle.2.anon;dur=1.6471819952130318,beforeHandle.3.anon;dur=2.1674690023064613,beforeHandle;dur=3.8571909964084625,handle.jqa;dur=110.69771499931812,afterHandle.0.WCn;dur=0.0065400004386901855,afterHandle;dur=0.015109002590179443,mapResponse.0.anon;dur=0.012690000236034393,mapResponse;dur=0.020759999752044678,total;dur=114.80580399930477",
+              "vary": "Origin",
+              "x-ratelimit-limit": "300",
+              "x-ratelimit-remaining": "261",
+              "x-ratelimit-reset": "1796294640000",
+              "x-request-id": "req_53c2e72143a3479e",
+              "x-robots-tag": "noindex",
+              "x-unkey-frontline-id": "frontline-7d5cb9c-x4qmh,frontline-db684dd8b-n49dn",
+              "x-unkey-region": "aws::ap-southeast-1,aws::eu-central-1",
+              "x-unkey-request-id": "req_0D6MKRsx8"
+            }
+          }
+        },
+        "{\"body\":\"{\\\"limit\\\":10000,\\\"params\\\":{\\\"end\\\":1796294430000,\\\"start\\\":1796294413162},\\\"sql\\\":\\\"SELECT client_id AS website_id, toUnixTimestamp64Milli(time) AS version,\\\\nevent_name, anonymous_id, session_id, profile_id, path, referrer, browser_name, os_name, device_type, country, region, city, utm_source, utm_medium, utm_campaign, utm_term, utm_content, time_on_page, scroll_depth, property_keys, groups,\\\\nsipHash64(tuple(client_id, time, event_name, anonymous_id, session_id, profile_id, path, referrer, browser_name, os_name, device_type, country, region, city, utm_source, utm_medium, utm_campaign, utm_term, utm_content, time_on_page, scroll_depth)) AS row_id\\\\nFROM analytics.events\\\\nWHERE time >= fromUnixTimestamp64Milli({start:Int64}, 'UTC') AND time < fromUnixTimestamp64Milli({end:Int64}, 'UTC')\\\\nORDER BY time, row_id\\\",\\\"websiteIds\\\":[\\\"6b1b9719-7ca4-49bb-b636-7de42d99f162\\\"]}\",\"headers\":{\"accept\":\"application/json\",\"content-length\":\"864\",\"content-type\":\"application/json\"},\"method\":\"POST\",\"url\":\"https://api.databuddy.cc/sql/query\"}": {
+          "request": {
+            "method": "POST",
+            "url": "https://api.databuddy.cc/sql/query",
+            "headers": {
+              "content-type": "application/json",
+              "content-length": "864",
+              "accept": "application/json"
+            },
+            "body": "{\"limit\":10000,\"params\":{\"end\":1796294430000,\"start\":1796294413162},\"sql\":\"SELECT client_id AS website_id, toUnixTimestamp64Milli(time) AS version,\\nevent_name, anonymous_id, session_id, profile_id, path, referrer, browser_name, os_name, device_type, country, region, city, utm_source, utm_medium, utm_campaign, utm_term, utm_content, time_on_page, scroll_depth, property_keys, groups,\\nsipHash64(tuple(client_id, time, event_name, anonymous_id, session_id, profile_id, path, referrer, browser_name, os_name, device_type, country, region, city, utm_source, utm_medium, utm_campaign, utm_term, utm_content, time_on_page, scroll_depth)) AS row_id\\nFROM analytics.events\\nWHERE time >= fromUnixTimestamp64Milli({start:Int64}, 'UTC') AND time < fromUnixTimestamp64Milli({end:Int64}, 'UTC')\\nORDER BY time, row_id\",\"websiteIds\":[\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"]}"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"columns\":[{\"name\":\"website_id\",\"type\":\"String\"},{\"name\":\"version\",\"type\":\"Int64\"},{\"name\":\"event_name\",\"type\":\"LowCardinality(String)\"},{\"name\":\"anonymous_id\",\"type\":\"String\"},{\"name\":\"session_id\",\"type\":\"String\"},{\"name\":\"profile_id\",\"type\":\"String\"},{\"name\":\"path\",\"type\":\"String\"},{\"name\":\"referrer\",\"type\":\"Nullable(String)\"},{\"name\":\"browser_name\",\"type\":\"LowCardinality(Nullable(String))\"},{\"name\":\"os_name\",\"type\":\"LowCardinality(Nullable(String))\"},{\"name\":\"device_type\",\"type\":\"LowCardinality(Nullable(String))\"},{\"name\":\"country\",\"type\":\"LowCardinality(Nullable(String))\"},{\"name\":\"region\",\"type\":\"LowCardinality(Nullable(String))\"},{\"name\":\"city\",\"type\":\"Nullable(String)\"},{\"name\":\"utm_source\",\"type\":\"Nullable(String)\"},{\"name\":\"utm_medium\",\"type\":\"Nullable(String)\"},{\"name\":\"utm_campaign\",\"type\":\"Nullable(String)\"},{\"name\":\"utm_term\",\"type\":\"Nullable(String)\"},{\"name\":\"utm_content\",\"type\":\"Nullable(String)\"},{\"name\":\"time_on_page\",\"type\":\"Nullable(Float32)\"},{\"name\":\"scroll_depth\",\"type\":\"Nullable(Float32)\"},{\"name\":\"property_keys\",\"type\":\"Array(String)\"},{\"name\":\"groups\",\"type\":\"Map(String, String)\"},{\"name\":\"row_id\",\"type\":\"UInt64\"}],\"elapsedMs\":105,\"rows\":[{\"anonymous_id\":\"5293c005dcaa973ca7d3a7bba5b60ca618b1dad6a8ec7834d187f2590c9263b6\",\"browser_name\":\"Chrome\",\"city\":\"San Francisco\",\"country\":\"United States\",\"device_type\":\"\",\"event_name\":\"screen_view\",\"groups\":{},\"os_name\":\"macOS\",\"path\":\"https://example.com/\",\"profile_id\":\"\",\"property_keys\":[],\"referrer\":\"\",\"region\":\"California\",\"row_id\":\"17215139489804501297\",\"scroll_depth\":null,\"session_id\":\"sess_92fefe0f-9952-4e43-912d-eb4376a0778a\",\"time_on_page\":null,\"utm_campaign\":null,\"utm_content\":null,\"utm_medium\":null,\"utm_source\":null,\"utm_term\":null,\"version\":\"1796294413162\",\"website_id\":\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"}],\"truncated\":false}",
+            "headers": {
+              "access-control-allow-credentials": "true",
+              "access-control-allow-headers": "host, user-agent, content-length, accept, accept-encoding, accept-language, content-type, sec-fetch-mode, b3, traceparent, x-api-key, x-forwarded-for, x-forwarded-host, x-forwarded-proto, x-unkey-frontline-id, x-unkey-region, x-unkey-request-id",
+              "access-control-allow-methods": "POST",
+              "access-control-expose-headers": "X-Request-ID, Retry-After",
+              "content-length": "1817",
+              "content-type": "application/json",
+              "date": "Thu, 03 Dec 2026 10:43:52 GMT",
+              "server-timing": "request.0.anon;dur=0.11614999920129776,request.1.anon;dur=0.006549999117851257,request.2.VCa;dur=0.0026900023221969604,request.3.anon;dur=0.015620000660419464,request.4.anon;dur=0.010679997503757477,request;dur=0.1708189994096756,parse;dur=0.003429993987083435,transform.0.anon;dur=0.009719997644424438,transform;dur=0.019439995288848877,beforeHandle.0.anon;dur=0.008749999105930328,beforeHandle.1.anon;dur=0.019349999725818634,beforeHandle.2.anon;dur=1.6834020018577576,beforeHandle.3.anon;dur=2.2224089950323105,beforeHandle;dur=3.9507410004734993,handle.jqa;dur=108.49581399559975,afterHandle.0.WCn;dur=0.007229998707771301,afterHandle;dur=0.01611999422311783,mapResponse.0.anon;dur=0.01381000131368637,mapResponse;dur=0.021060004830360413,total;dur=112.74056400358677",
+              "vary": "Origin",
+              "x-ratelimit-limit": "300",
+              "x-ratelimit-remaining": "260",
+              "x-ratelimit-reset": "1796294640000",
+              "x-request-id": "req_3a5af1eddb1e4e9f",
+              "x-robots-tag": "noindex",
+              "x-unkey-frontline-id": "frontline-7d5cb9c-x4qmh,frontline-db684dd8b-n49dn",
+              "x-unkey-region": "aws::ap-southeast-1,aws::eu-central-1",
+              "x-unkey-request-id": "req_pn8uHRJsG"
+            }
+          }
+        },
+        "{\"body\":\"{\\\"limit\\\":10000,\\\"params\\\":{\\\"end\\\":1796294640000,\\\"start\\\":1796287230000},\\\"sql\\\":\\\"SELECT client_id AS website_id, toUnixTimestamp64Milli(time) AS version,\\\\nevent_name, anonymous_id, session_id, profile_id, path, referrer, browser_name, os_name, device_type, country, region, city, utm_source, utm_medium, utm_campaign, utm_term, utm_content, time_on_page, scroll_depth, property_keys, groups,\\\\nsipHash64(tuple(client_id, time, event_name, anonymous_id, session_id, profile_id, path, referrer, browser_name, os_name, device_type, country, region, city, utm_source, utm_medium, utm_campaign, utm_term, utm_content, time_on_page, scroll_depth)) AS row_id\\\\nFROM analytics.events\\\\nWHERE time >= fromUnixTimestamp64Milli({start:Int64}, 'UTC') AND time < fromUnixTimestamp64Milli({end:Int64}, 'UTC')\\\\nORDER BY time, row_id\\\",\\\"websiteIds\\\":[\\\"6b1b9719-7ca4-49bb-b636-7de42d99f162\\\"]}\",\"headers\":{\"accept\":\"application/json\",\"content-length\":\"864\",\"content-type\":\"application/json\"},\"method\":\"POST\",\"url\":\"https://api.databuddy.cc/sql/query\"}": {
+          "request": {
+            "method": "POST",
+            "url": "https://api.databuddy.cc/sql/query",
+            "headers": {
+              "content-type": "application/json",
+              "content-length": "864",
+              "accept": "application/json"
+            },
+            "body": "{\"limit\":10000,\"params\":{\"end\":1796294640000,\"start\":1796287230000},\"sql\":\"SELECT client_id AS website_id, toUnixTimestamp64Milli(time) AS version,\\nevent_name, anonymous_id, session_id, profile_id, path, referrer, browser_name, os_name, device_type, country, region, city, utm_source, utm_medium, utm_campaign, utm_term, utm_content, time_on_page, scroll_depth, property_keys, groups,\\nsipHash64(tuple(client_id, time, event_name, anonymous_id, session_id, profile_id, path, referrer, browser_name, os_name, device_type, country, region, city, utm_source, utm_medium, utm_campaign, utm_term, utm_content, time_on_page, scroll_depth)) AS row_id\\nFROM analytics.events\\nWHERE time >= fromUnixTimestamp64Milli({start:Int64}, 'UTC') AND time < fromUnixTimestamp64Milli({end:Int64}, 'UTC')\\nORDER BY time, row_id\",\"websiteIds\":[\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"]}"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"columns\":[{\"name\":\"website_id\",\"type\":\"String\"},{\"name\":\"version\",\"type\":\"Int64\"},{\"name\":\"event_name\",\"type\":\"LowCardinality(String)\"},{\"name\":\"anonymous_id\",\"type\":\"String\"},{\"name\":\"session_id\",\"type\":\"String\"},{\"name\":\"profile_id\",\"type\":\"String\"},{\"name\":\"path\",\"type\":\"String\"},{\"name\":\"referrer\",\"type\":\"Nullable(String)\"},{\"name\":\"browser_name\",\"type\":\"LowCardinality(Nullable(String))\"},{\"name\":\"os_name\",\"type\":\"LowCardinality(Nullable(String))\"},{\"name\":\"device_type\",\"type\":\"LowCardinality(Nullable(String))\"},{\"name\":\"country\",\"type\":\"LowCardinality(Nullable(String))\"},{\"name\":\"region\",\"type\":\"LowCardinality(Nullable(String))\"},{\"name\":\"city\",\"type\":\"Nullable(String)\"},{\"name\":\"utm_source\",\"type\":\"Nullable(String)\"},{\"name\":\"utm_medium\",\"type\":\"Nullable(String)\"},{\"name\":\"utm_campaign\",\"type\":\"Nullable(String)\"},{\"name\":\"utm_term\",\"type\":\"Nullable(String)\"},{\"name\":\"utm_content\",\"type\":\"Nullable(String)\"},{\"name\":\"time_on_page\",\"type\":\"Nullable(Float32)\"},{\"name\":\"scroll_depth\",\"type\":\"Nullable(Float32)\"},{\"name\":\"property_keys\",\"type\":\"Array(String)\"},{\"name\":\"groups\",\"type\":\"Map(String, String)\"},{\"name\":\"row_id\",\"type\":\"UInt64\"}],\"elapsedMs\":111,\"rows\":[{\"anonymous_id\":\"5293c005dcaa973ca7d3a7bba5b60ca618b1dad6a8ec7834d187f2590c9263b6\",\"browser_name\":\"Chrome\",\"city\":\"San Francisco\",\"country\":\"United States\",\"device_type\":\"\",\"event_name\":\"screen_view\",\"groups\":{},\"os_name\":\"macOS\",\"path\":\"https://example.com/\",\"profile_id\":\"\",\"property_keys\":[],\"referrer\":\"\",\"region\":\"California\",\"row_id\":\"17215139489804501297\",\"scroll_depth\":null,\"session_id\":\"sess_92fefe0f-9952-4e43-912d-eb4376a0778a\",\"time_on_page\":null,\"utm_campaign\":null,\"utm_content\":null,\"utm_medium\":null,\"utm_source\":null,\"utm_term\":null,\"version\":\"1796294413162\",\"website_id\":\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"},{\"anonymous_id\":\"5293c005dcaa973ca7d3a7bba5b60ca618b1dad6a8ec7834d187f2590c9263b6\",\"browser_name\":\"Chrome\",\"city\":\"San Francisco\",\"country\":\"United States\",\"device_type\":\"\",\"event_name\":\"page_exit\",\"groups\":{},\"os_name\":\"macOS\",\"path\":\"https://example.com/\",\"profile_id\":\"\",\"property_keys\":[],\"referrer\":\"\",\"region\":\"California\",\"row_id\":\"5396764954291382898\",\"scroll_depth\":0,\"session_id\":\"sess_92fefe0f-9952-4e43-912d-eb4376a0778a\",\"time_on_page\":35,\"utm_campaign\":null,\"utm_content\":null,\"utm_medium\":null,\"utm_source\":null,\"utm_term\":null,\"version\":\"1796294448530\",\"website_id\":\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"},{\"anonymous_id\":\"5293c005dcaa973ca7d3a7bba5b60ca618b1dad6a8ec7834d187f2590c9263b6\",\"browser_name\":\"Chrome\",\"city\":\"San Francisco\",\"country\":\"United States\",\"device_type\":\"\",\"event_name\":\"screen_view\",\"groups\":{},\"os_name\":\"macOS\",\"path\":\"https://example.com/pricing\",\"profile_id\":\"\",\"property_keys\":[],\"referrer\":\"\",\"region\":\"California\",\"row_id\":\"2667156779486638091\",\"scroll_depth\":null,\"session_id\":\"sess_92fefe0f-9952-4e43-912d-eb4376a0778a\",\"time_on_page\":null,\"utm_campaign\":null,\"utm_content\":null,\"utm_medium\":null,\"utm_source\":null,\"utm_term\":null,\"version\":\"1796294448531\",\"website_id\":\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"},{\"anonymous_id\":\"5293c005dcaa973ca7d3a7bba5b60ca618b1dad6a8ec7834d187f2590c9263b6\",\"browser_name\":\"Chrome\",\"city\":\"San Francisco\",\"country\":\"United States\",\"device_type\":\"\",\"event_name\":\"page_exit\",\"groups\":{},\"os_name\":\"macOS\",\"path\":\"https://example.com/pricing\",\"profile_id\":\"\",\"property_keys\":[],\"referrer\":\"\",\"region\":\"California\",\"row_id\":\"874050221877854831\",\"scroll_depth\":0,\"session_id\":\"sess_92fefe0f-9952-4e43-912d-eb4376a0778a\",\"time_on_page\":2,\"utm_campaign\":null,\"utm_content\":null,\"utm_medium\":null,\"utm_source\":null,\"utm_term\":null,\"version\":\"1796294450033\",\"website_id\":\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"},{\"anonymous_id\":\"5293c005dcaa973ca7d3a7bba5b60ca618b1dad6a8ec7834d187f2590c9263b6\",\"browser_name\":\"Chrome\",\"city\":\"San Francisco\",\"country\":\"United States\",\"device_type\":\"\",\"event_name\":\"screen_view\",\"groups\":{},\"os_name\":\"macOS\",\"path\":\"https://example.com/docs/getting-started\",\"profile_id\":\"\",\"property_keys\":[],\"referrer\":\"\",\"region\":\"California\",\"row_id\":\"7158092443211849724\",\"scroll_depth\":null,\"session_id\":\"sess_92fefe0f-9952-4e43-912d-eb4376a0778a\",\"time_on_page\":null,\"utm_campaign\":null,\"utm_content\":null,\"utm_medium\":null,\"utm_source\":null,\"utm_term\":null,\"version\":\"1796294450034\",\"website_id\":\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"},{\"anonymous_id\":\"5293c005dcaa973ca7d3a7bba5b60ca618b1dad6a8ec7834d187f2590c9263b6\",\"browser_name\":\"Chrome\",\"city\":\"San Francisco\",\"country\":\"United States\",\"device_type\":\"\",\"event_name\":\"page_exit\",\"groups\":{},\"os_name\":\"macOS\",\"path\":\"https://example.com/docs/getting-started\",\"profile_id\":\"\",\"property_keys\":[],\"referrer\":\"\",\"region\":\"California\",\"row_id\":\"2335625600304521965\",\"scroll_depth\":0,\"session_id\":\"sess_92fefe0f-9952-4e43-912d-eb4376a0778a\",\"time_on_page\":2,\"utm_campaign\":null,\"utm_content\":null,\"utm_medium\":null,\"utm_source\":null,\"utm_term\":null,\"version\":\"1796294451534\",\"website_id\":\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"},{\"anonymous_id\":\"5293c005dcaa973ca7d3a7bba5b60ca618b1dad6a8ec7834d187f2590c9263b6\",\"browser_name\":\"Chrome\",\"city\":\"San Francisco\",\"country\":\"United States\",\"device_type\":\"\",\"event_name\":\"screen_view\",\"groups\":{},\"os_name\":\"macOS\",\"path\":\"https://example.com/blog/launch\",\"profile_id\":\"\",\"property_keys\":[],\"referrer\":\"\",\"region\":\"California\",\"row_id\":\"4885062764126184572\",\"scroll_depth\":null,\"session_id\":\"sess_92fefe0f-9952-4e43-912d-eb4376a0778a\",\"time_on_page\":null,\"utm_campaign\":null,\"utm_content\":null,\"utm_medium\":null,\"utm_source\":null,\"utm_term\":null,\"version\":\"1796294451535\",\"website_id\":\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"},{\"anonymous_id\":\"5293c005dcaa973ca7d3a7bba5b60ca618b1dad6a8ec7834d187f2590c9263b6\",\"browser_name\":\"Chrome\",\"city\":\"San Francisco\",\"country\":\"United States\",\"device_type\":\"\",\"event_name\":\"page_exit\",\"groups\":{},\"os_name\":\"macOS\",\"path\":\"https://example.com/blog/launch\",\"profile_id\":\"\",\"property_keys\":[],\"referrer\":\"\",\"region\":\"California\",\"row_id\":\"876464306243558377\",\"scroll_depth\":0,\"session_id\":\"sess_92fefe0f-9952-4e43-912d-eb4376a0778a\",\"time_on_page\":1,\"utm_campaign\":null,\"utm_content\":null,\"utm_medium\":null,\"utm_source\":null,\"utm_term\":null,\"version\":\"1796294453034\",\"website_id\":\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"},{\"anonymous_id\":\"5293c005dcaa973ca7d3a7bba5b60ca618b1dad6a8ec7834d187f2590c9263b6\",\"browser_name\":\"Chrome\",\"city\":\"San Francisco\",\"country\":\"United States\",\"device_type\":\"\",\"event_name\":\"screen_view\",\"groups\":{},\"os_name\":\"macOS\",\"path\":\"https://example.com/\",\"profile_id\":\"\",\"property_keys\":[],\"referrer\":\"\",\"region\":\"California\",\"row_id\":\"16616299135619452483\",\"scroll_depth\":null,\"session_id\":\"sess_92fefe0f-9952-4e43-912d-eb4376a0778a\",\"time_on_page\":null,\"utm_campaign\":null,\"utm_content\":null,\"utm_medium\":null,\"utm_source\":null,\"utm_term\":null,\"version\":\"1796294453034\",\"website_id\":\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"},{\"anonymous_id\":\"5293c005dcaa973ca7d3a7bba5b60ca618b1dad6a8ec7834d187f2590c9263b6\",\"browser_name\":\"Chrome\",\"city\":\"San Francisco\",\"country\":\"United States\",\"device_type\":\"\",\"event_name\":\"page_exit\",\"groups\":{},\"os_name\":\"macOS\",\"path\":\"https://example.com/\",\"profile_id\":\"\",\"property_keys\":[],\"referrer\":\"\",\"region\":\"California\",\"row_id\":\"13845756578732311037\",\"scroll_depth\":100,\"session_id\":\"sess_92fefe0f-9952-4e43-912d-eb4376a0778a\",\"time_on_page\":6,\"utm_campaign\":null,\"utm_content\":null,\"utm_medium\":null,\"utm_source\":null,\"utm_term\":null,\"version\":\"1796294458993\",\"website_id\":\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"}],\"truncated\":false}",
+            "headers": {
+              "access-control-allow-credentials": "true",
+              "access-control-allow-headers": "host, user-agent, content-length, accept, accept-encoding, accept-language, content-type, sec-fetch-mode, b3, traceparent, x-api-key, x-forwarded-for, x-forwarded-host, x-forwarded-proto, x-unkey-frontline-id, x-unkey-region, x-unkey-request-id",
+              "access-control-allow-methods": "POST",
+              "access-control-expose-headers": "X-Request-ID, Retry-After",
+              "content-length": "7373",
+              "content-type": "application/json",
+              "date": "Thu, 03 Dec 2026 10:43:52 GMT",
+              "server-timing": "request.0.anon;dur=0.08037000149488449,request.1.anon;dur=0.004930000752210617,request.2.VCa;dur=0.0028699971735477448,request.3.anon;dur=0.021889999508857727,request.4.anon;dur=0.005979999899864197,request;dur=0.1407799981534481,parse;dur=0.0021800026297569275,transform.0.anon;dur=0.006360001862049103,transform;dur=0.014070000499486923,beforeHandle.0.anon;dur=0.0073899999260902405,beforeHandle.1.anon;dur=0.017740000039339066,beforeHandle.2.anon;dur=2.4176400005817413,beforeHandle.3.anon;dur=1.9360809996724129,beforeHandle;dur=4.40107100084424,handle.jqa;dur=115.95719800144434,afterHandle.0.WCn;dur=0.009189996868371964,afterHandle;dur=0.025359999388456345,mapResponse.0.anon;dur=0.01988000050187111,mapResponse;dur=0.025180000811815262,total;dur=120.6319389976561",
+              "vary": "Origin",
+              "x-ratelimit-limit": "300",
+              "x-ratelimit-remaining": "260",
+              "x-ratelimit-reset": "1796294640000",
+              "x-request-id": "req_c37f352f80004cb7",
+              "x-robots-tag": "noindex",
+              "x-unkey-frontline-id": "frontline-7d5cb9c-x4qmh,frontline-db684dd8b-n49dn",
+              "x-unkey-region": "aws::ap-southeast-1,aws::eu-central-1",
+              "x-unkey-request-id": "req_JpLhjtn5W"
+            }
+          }
+        },
+        "{\"body\":\"{\\\"limit\\\":1,\\\"params\\\":{\\\"end\\\":1796294430000,\\\"start\\\":1793491200000},\\\"sql\\\":\\\"SELECT toUnixTimestamp64Milli(minOrNull(timestamp)) AS first\\\\nFROM analytics.custom_events\\\\nWHERE timestamp >= fromUnixTimestamp64Milli({start:Int64}, 'UTC') AND timestamp < fromUnixTimestamp64Milli({end:Int64}, 'UTC')\\\",\\\"websiteIds\\\":[\\\"6b1b9719-7ca4-49bb-b636-7de42d99f162\\\"]}\",\"headers\":{\"accept\":\"application/json\",\"content-length\":\"345\",\"content-type\":\"application/json\"},\"method\":\"POST\",\"url\":\"https://api.databuddy.cc/sql/query\"}": {
+          "request": {
+            "method": "POST",
+            "url": "https://api.databuddy.cc/sql/query",
+            "headers": {
+              "content-type": "application/json",
+              "content-length": "345",
+              "accept": "application/json"
+            },
+            "body": "{\"limit\":1,\"params\":{\"end\":1796294430000,\"start\":1793491200000},\"sql\":\"SELECT toUnixTimestamp64Milli(minOrNull(timestamp)) AS first\\nFROM analytics.custom_events\\nWHERE timestamp >= fromUnixTimestamp64Milli({start:Int64}, 'UTC') AND timestamp < fromUnixTimestamp64Milli({end:Int64}, 'UTC')\",\"websiteIds\":[\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"]}"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"columns\":[{\"name\":\"first\",\"type\":\"Nullable(Int64)\"}],\"elapsedMs\":106,\"rows\":[{\"first\":\"1796294428124\"}],\"truncated\":false}",
+            "headers": {
+              "access-control-allow-credentials": "true",
+              "access-control-allow-headers": "host, user-agent, content-length, accept, accept-encoding, accept-language, content-type, sec-fetch-mode, b3, traceparent, x-api-key, x-forwarded-for, x-forwarded-host, x-forwarded-proto, x-unkey-frontline-id, x-unkey-region, x-unkey-request-id",
+              "access-control-allow-methods": "POST",
+              "access-control-expose-headers": "X-Request-ID, Retry-After",
+              "content-length": "124",
+              "content-type": "application/json",
+              "date": "Thu, 03 Dec 2026 10:43:52 GMT",
+              "server-timing": "request.0.anon;dur=0.07615000009536743,request.1.anon;dur=0.00439000129699707,request.2.VCa;dur=0.002870000898838043,request.3.anon;dur=0.013360001146793365,request.4.anon;dur=0.006720002740621567,request;dur=0.12224999815225601,parse;dur=0.0021299980580806732,transform.0.anon;dur=0.00609000027179718,transform;dur=0.012459997087717056,beforeHandle.0.anon;dur=0.007229998707771301,beforeHandle.1.anon;dur=0.01820000261068344,beforeHandle.2.anon;dur=2.3261599987745285,beforeHandle.3.anon;dur=1.9394910000264645,beforeHandle;dur=4.309901002794504,handle.jqa;dur=110.9011069983244,afterHandle.0.WCn;dur=0.008270002901554108,afterHandle;dur=0.020160000771284103,mapResponse.0.anon;dur=0.018780000507831573,mapResponse;dur=0.023229997605085373,total;dur=115.45826799795032",
+              "vary": "Origin",
+              "x-ratelimit-limit": "300",
+              "x-ratelimit-remaining": "259",
+              "x-ratelimit-reset": "1796294640000",
+              "x-request-id": "req_e74610f770ce4f6f",
+              "x-robots-tag": "noindex",
+              "x-unkey-frontline-id": "frontline-7d5cb9c-x4qmh,frontline-db684dd8b-n49dn",
+              "x-unkey-region": "aws::ap-southeast-1,aws::eu-central-1",
+              "x-unkey-request-id": "req_qxkKoiAKl"
+            }
+          }
+        },
+        "{\"body\":\"{\\\"limit\\\":10000,\\\"params\\\":{\\\"end\\\":1796294430000,\\\"start\\\":1796294428124},\\\"sql\\\":\\\"SELECT website_id, toUnixTimestamp64Milli(timestamp) AS version,\\\\nevent_name, anonymous_id, session_id, profile_id, flag_key, flag_variant, flag_value, property_keys, groups,\\\\nsipHash64(tuple(website_id, timestamp, event_name, anonymous_id, session_id, profile_id, flag_key, flag_variant, flag_value)) AS row_id\\\\nFROM analytics.custom_events\\\\nWHERE timestamp >= fromUnixTimestamp64Milli({start:Int64}, 'UTC') AND timestamp < fromUnixTimestamp64Milli({end:Int64}, 'UTC')\\\\nORDER BY timestamp, row_id\\\",\\\"websiteIds\\\":[\\\"6b1b9719-7ca4-49bb-b636-7de42d99f162\\\"]}\",\"headers\":{\"accept\":\"application/json\",\"content-length\":\"628\",\"content-type\":\"application/json\"},\"method\":\"POST\",\"url\":\"https://api.databuddy.cc/sql/query\"}": {
+          "request": {
+            "method": "POST",
+            "url": "https://api.databuddy.cc/sql/query",
+            "headers": {
+              "content-type": "application/json",
+              "content-length": "628",
+              "accept": "application/json"
+            },
+            "body": "{\"limit\":10000,\"params\":{\"end\":1796294430000,\"start\":1796294428124},\"sql\":\"SELECT website_id, toUnixTimestamp64Milli(timestamp) AS version,\\nevent_name, anonymous_id, session_id, profile_id, flag_key, flag_variant, flag_value, property_keys, groups,\\nsipHash64(tuple(website_id, timestamp, event_name, anonymous_id, session_id, profile_id, flag_key, flag_variant, flag_value)) AS row_id\\nFROM analytics.custom_events\\nWHERE timestamp >= fromUnixTimestamp64Milli({start:Int64}, 'UTC') AND timestamp < fromUnixTimestamp64Milli({end:Int64}, 'UTC')\\nORDER BY timestamp, row_id\",\"websiteIds\":[\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"]}"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"columns\":[{\"name\":\"website_id\",\"type\":\"LowCardinality(Nullable(String))\"},{\"name\":\"version\",\"type\":\"Int64\"},{\"name\":\"event_name\",\"type\":\"LowCardinality(String)\"},{\"name\":\"anonymous_id\",\"type\":\"Nullable(String)\"},{\"name\":\"session_id\",\"type\":\"Nullable(String)\"},{\"name\":\"profile_id\",\"type\":\"String\"},{\"name\":\"flag_key\",\"type\":\"Nullable(String)\"},{\"name\":\"flag_variant\",\"type\":\"Nullable(String)\"},{\"name\":\"flag_value\",\"type\":\"Nullable(String)\"},{\"name\":\"property_keys\",\"type\":\"Array(String)\"},{\"name\":\"groups\",\"type\":\"Map(String, String)\"},{\"name\":\"row_id\",\"type\":\"UInt64\"}],\"elapsedMs\":99,\"rows\":[{\"anonymous_id\":\"5293c005dcaa973ca7d3a7bba5b60ca618b1dad6a8ec7834d187f2590c9263b6\",\"event_name\":\"feature_used\",\"flag_key\":null,\"flag_value\":null,\"flag_variant\":null,\"groups\":{},\"profile_id\":\"\",\"property_keys\":[\"feature\"],\"row_id\":\"7790706584272406290\",\"session_id\":\"sess_92fefe0f-9952-4e43-912d-eb4376a0778a\",\"version\":\"1796294428124\",\"website_id\":\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"},{\"anonymous_id\":\"5293c005dcaa973ca7d3a7bba5b60ca618b1dad6a8ec7834d187f2590c9263b6\",\"event_name\":\"purchase\",\"flag_key\":null,\"flag_value\":null,\"flag_variant\":null,\"groups\":{},\"profile_id\":\"\",\"property_keys\":[\"value\",\"currency\",\"items\"],\"row_id\":\"9287589924251859842\",\"session_id\":\"sess_92fefe0f-9952-4e43-912d-eb4376a0778a\",\"version\":\"1796294428124\",\"website_id\":\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"},{\"anonymous_id\":\"5293c005dcaa973ca7d3a7bba5b60ca618b1dad6a8ec7834d187f2590c9263b6\",\"event_name\":\"signup\",\"flag_key\":null,\"flag_value\":null,\"flag_variant\":null,\"groups\":{},\"profile_id\":\"\",\"property_keys\":[\"plan\",\"method\"],\"row_id\":\"13926437089693402329\",\"session_id\":\"sess_92fefe0f-9952-4e43-912d-eb4376a0778a\",\"version\":\"1796294428124\",\"website_id\":\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"}],\"truncated\":false}",
+            "headers": {
+              "access-control-allow-credentials": "true",
+              "access-control-allow-headers": "host, user-agent, content-length, accept, accept-encoding, accept-language, content-type, sec-fetch-mode, b3, traceparent, x-api-key, x-forwarded-for, x-forwarded-host, x-forwarded-proto, x-unkey-frontline-id, x-unkey-region, x-unkey-request-id",
+              "access-control-allow-methods": "POST",
+              "access-control-expose-headers": "X-Request-ID, Retry-After",
+              "content-length": "1794",
+              "content-type": "application/json",
+              "date": "Thu, 03 Dec 2026 10:43:53 GMT",
+              "server-timing": "request.0.anon;dur=0.10854899883270264,request.1.anon;dur=0.0044699981808662415,request.2.VCa;dur=0.0027699992060661316,request.3.anon;dur=0.012280002236366272,request.4.anon;dur=0.005839996039867401,request;dur=0.1559390053153038,parse;dur=0.0028600022196769714,transform.0.anon;dur=0.005929999053478241,transform;dur=0.01191999763250351,beforeHandle.0.anon;dur=0.008028998970985413,beforeHandle.1.anon;dur=0.018469996750354767,beforeHandle.2.anon;dur=1.782141998410225,beforeHandle.3.anon;dur=2.145098999142647,beforeHandle;dur=3.970770001411438,handle.jqa;dur=103.06352999806404,afterHandle.0.WCn;dur=0.007200002670288086,afterHandle;dur=0.01953999698162079,mapResponse.0.anon;dur=0.08997999876737595,mapResponse;dur=0.10145000368356705,total;dur=107.38935900479555",
+              "vary": "Origin",
+              "x-ratelimit-limit": "300",
+              "x-ratelimit-remaining": "259",
+              "x-ratelimit-reset": "1796294640000",
+              "x-request-id": "req_6f2fed6717254c74",
+              "x-robots-tag": "noindex",
+              "x-unkey-frontline-id": "frontline-7d5cb9c-x4qmh,frontline-db684dd8b-n49dn",
+              "x-unkey-region": "aws::ap-southeast-1,aws::eu-central-1",
+              "x-unkey-request-id": "req_s6JyNPjd1"
+            }
+          }
+        },
+        "{\"body\":\"{\\\"limit\\\":10000,\\\"params\\\":{\\\"end\\\":1796294640000,\\\"start\\\":1796287230000},\\\"sql\\\":\\\"SELECT website_id, toUnixTimestamp64Milli(timestamp) AS version,\\\\nevent_name, anonymous_id, session_id, profile_id, flag_key, flag_variant, flag_value, property_keys, groups,\\\\nsipHash64(tuple(website_id, timestamp, event_name, anonymous_id, session_id, profile_id, flag_key, flag_variant, flag_value)) AS row_id\\\\nFROM analytics.custom_events\\\\nWHERE timestamp >= fromUnixTimestamp64Milli({start:Int64}, 'UTC') AND timestamp < fromUnixTimestamp64Milli({end:Int64}, 'UTC')\\\\nORDER BY timestamp, row_id\\\",\\\"websiteIds\\\":[\\\"6b1b9719-7ca4-49bb-b636-7de42d99f162\\\"]}\",\"headers\":{\"accept\":\"application/json\",\"content-length\":\"628\",\"content-type\":\"application/json\"},\"method\":\"POST\",\"url\":\"https://api.databuddy.cc/sql/query\"}": {
+          "request": {
+            "method": "POST",
+            "url": "https://api.databuddy.cc/sql/query",
+            "headers": {
+              "content-type": "application/json",
+              "content-length": "628",
+              "accept": "application/json"
+            },
+            "body": "{\"limit\":10000,\"params\":{\"end\":1796294640000,\"start\":1796287230000},\"sql\":\"SELECT website_id, toUnixTimestamp64Milli(timestamp) AS version,\\nevent_name, anonymous_id, session_id, profile_id, flag_key, flag_variant, flag_value, property_keys, groups,\\nsipHash64(tuple(website_id, timestamp, event_name, anonymous_id, session_id, profile_id, flag_key, flag_variant, flag_value)) AS row_id\\nFROM analytics.custom_events\\nWHERE timestamp >= fromUnixTimestamp64Milli({start:Int64}, 'UTC') AND timestamp < fromUnixTimestamp64Milli({end:Int64}, 'UTC')\\nORDER BY timestamp, row_id\",\"websiteIds\":[\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"]}"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"columns\":[{\"name\":\"website_id\",\"type\":\"LowCardinality(Nullable(String))\"},{\"name\":\"version\",\"type\":\"Int64\"},{\"name\":\"event_name\",\"type\":\"LowCardinality(String)\"},{\"name\":\"anonymous_id\",\"type\":\"Nullable(String)\"},{\"name\":\"session_id\",\"type\":\"Nullable(String)\"},{\"name\":\"profile_id\",\"type\":\"String\"},{\"name\":\"flag_key\",\"type\":\"Nullable(String)\"},{\"name\":\"flag_variant\",\"type\":\"Nullable(String)\"},{\"name\":\"flag_value\",\"type\":\"Nullable(String)\"},{\"name\":\"property_keys\",\"type\":\"Array(String)\"},{\"name\":\"groups\",\"type\":\"Map(String, String)\"},{\"name\":\"row_id\",\"type\":\"UInt64\"}],\"elapsedMs\":106,\"rows\":[{\"anonymous_id\":\"5293c005dcaa973ca7d3a7bba5b60ca618b1dad6a8ec7834d187f2590c9263b6\",\"event_name\":\"feature_used\",\"flag_key\":null,\"flag_value\":null,\"flag_variant\":null,\"groups\":{},\"profile_id\":\"\",\"property_keys\":[\"feature\"],\"row_id\":\"7790706584272406290\",\"session_id\":\"sess_92fefe0f-9952-4e43-912d-eb4376a0778a\",\"version\":\"1796294428124\",\"website_id\":\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"},{\"anonymous_id\":\"5293c005dcaa973ca7d3a7bba5b60ca618b1dad6a8ec7834d187f2590c9263b6\",\"event_name\":\"purchase\",\"flag_key\":null,\"flag_value\":null,\"flag_variant\":null,\"groups\":{},\"profile_id\":\"\",\"property_keys\":[\"value\",\"currency\",\"items\"],\"row_id\":\"9287589924251859842\",\"session_id\":\"sess_92fefe0f-9952-4e43-912d-eb4376a0778a\",\"version\":\"1796294428124\",\"website_id\":\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"},{\"anonymous_id\":\"5293c005dcaa973ca7d3a7bba5b60ca618b1dad6a8ec7834d187f2590c9263b6\",\"event_name\":\"signup\",\"flag_key\":null,\"flag_value\":null,\"flag_variant\":null,\"groups\":{},\"profile_id\":\"\",\"property_keys\":[\"plan\",\"method\"],\"row_id\":\"13926437089693402329\",\"session_id\":\"sess_92fefe0f-9952-4e43-912d-eb4376a0778a\",\"version\":\"1796294428124\",\"website_id\":\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"}],\"truncated\":false}",
+            "headers": {
+              "access-control-allow-credentials": "true",
+              "access-control-allow-headers": "host, user-agent, content-length, accept, accept-encoding, accept-language, content-type, sec-fetch-mode, b3, traceparent, x-api-key, x-forwarded-for, x-forwarded-host, x-forwarded-proto, x-unkey-frontline-id, x-unkey-region, x-unkey-request-id",
+              "access-control-allow-methods": "POST",
+              "access-control-expose-headers": "X-Request-ID, Retry-After",
+              "content-length": "1795",
+              "content-type": "application/json",
+              "date": "Thu, 03 Dec 2026 10:43:53 GMT",
+              "server-timing": "request.0.anon;dur=0.07771000266075134,request.1.anon;dur=0.004240002483129501,request.2.VCa;dur=0.0028999969363212585,request.3.anon;dur=0.012639999389648438,request.4.anon;dur=0.009029999375343323,request;dur=0.12301000207662582,parse;dur=0.002080000936985016,transform.0.anon;dur=0.005280002951622009,transform;dur=0.010339997708797455,beforeHandle.0.anon;dur=0.0071999989449977875,beforeHandle.1.anon;dur=0.016540002077817917,beforeHandle.2.anon;dur=2.309679999947548,beforeHandle.3.anon;dur=1.8255209997296333,beforeHandle;dur=4.17969099804759,handle.jqa;dur=110.86783699691296,afterHandle.0.WCn;dur=0.006630003452301025,afterHandle;dur=0.015320003032684326,mapResponse.0.anon;dur=0.01176999881863594,mapResponse;dur=0.016690000891685486,total;dur=115.27310800179839",
+              "vary": "Origin",
+              "x-ratelimit-limit": "300",
+              "x-ratelimit-remaining": "258",
+              "x-ratelimit-reset": "1796294640000",
+              "x-request-id": "req_5a442e699ebf4978",
+              "x-robots-tag": "noindex",
+              "x-unkey-frontline-id": "frontline-7d5cb9c-x4qmh,frontline-db684dd8b-n49dn",
+              "x-unkey-region": "aws::ap-southeast-1,aws::eu-central-1",
+              "x-unkey-request-id": "req_Ph8oGq884"
+            }
+          }
+        },
+        "{\"body\":\"{\\\"limit\\\":1,\\\"params\\\":{\\\"end\\\":1796294430000,\\\"start\\\":1793491200000},\\\"sql\\\":\\\"SELECT toUnixTimestamp64Milli(minOrNull(timestamp)) AS first\\\\nFROM analytics.engagement_spans\\\\nWHERE timestamp >= fromUnixTimestamp64Milli({start:Int64}, 'UTC') AND timestamp < fromUnixTimestamp64Milli({end:Int64}, 'UTC')\\\",\\\"websiteIds\\\":[\\\"6b1b9719-7ca4-49bb-b636-7de42d99f162\\\"]}\",\"headers\":{\"accept\":\"application/json\",\"content-length\":\"348\",\"content-type\":\"application/json\"},\"method\":\"POST\",\"url\":\"https://api.databuddy.cc/sql/query\"}": {
+          "request": {
+            "method": "POST",
+            "url": "https://api.databuddy.cc/sql/query",
+            "headers": {
+              "content-type": "application/json",
+              "content-length": "348",
+              "accept": "application/json"
+            },
+            "body": "{\"limit\":1,\"params\":{\"end\":1796294430000,\"start\":1793491200000},\"sql\":\"SELECT toUnixTimestamp64Milli(minOrNull(timestamp)) AS first\\nFROM analytics.engagement_spans\\nWHERE timestamp >= fromUnixTimestamp64Milli({start:Int64}, 'UTC') AND timestamp < fromUnixTimestamp64Milli({end:Int64}, 'UTC')\",\"websiteIds\":[\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"]}"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"columns\":[{\"name\":\"first\",\"type\":\"Nullable(Int64)\"}],\"elapsedMs\":105,\"rows\":[{\"first\":null}],\"truncated\":false}",
+            "headers": {
+              "access-control-allow-credentials": "true",
+              "access-control-allow-headers": "host, user-agent, content-length, accept, accept-encoding, accept-language, content-type, sec-fetch-mode, b3, traceparent, x-api-key, x-forwarded-for, x-forwarded-host, x-forwarded-proto, x-unkey-frontline-id, x-unkey-region, x-unkey-request-id",
+              "access-control-allow-methods": "POST",
+              "access-control-expose-headers": "X-Request-ID, Retry-After",
+              "content-length": "113",
+              "content-type": "application/json",
+              "date": "Thu, 03 Dec 2026 10:43:53 GMT",
+              "server-timing": "request.0.anon;dur=0.0795699991285801,request.1.anon;dur=0.004300002008676529,request.2.VCa;dur=0.002920001745223999,request.3.anon;dur=0.013650000095367432,request.4.anon;dur=0.005920000374317169,request;dur=0.1281599998474121,parse;dur=0.002229999750852585,transform.0.anon;dur=0.005890000611543655,transform;dur=0.011879999190568924,beforeHandle.0.anon;dur=0.007370002567768097,beforeHandle.1.anon;dur=0.019700001925230026,beforeHandle.2.anon;dur=2.454211000353098,beforeHandle.3.anon;dur=1.8703910000622272,beforeHandle;dur=4.366442002356052,handle.jqa;dur=109.05156700313091,afterHandle.0.WCn;dur=0.006980001926422119,afterHandle;dur=0.01873999834060669,mapResponse.0.anon;dur=0.012330003082752228,mapResponse;dur=0.016989998519420624,total;dur=113.65566899999976",
+              "vary": "Origin",
+              "x-ratelimit-limit": "300",
+              "x-ratelimit-remaining": "257",
+              "x-ratelimit-reset": "1796294640000",
+              "x-request-id": "req_5e909d7c09114648",
+              "x-robots-tag": "noindex",
+              "x-unkey-frontline-id": "frontline-7d5cb9c-x4qmh,frontline-db684dd8b-n49dn",
+              "x-unkey-region": "aws::ap-southeast-1,aws::eu-central-1",
+              "x-unkey-request-id": "req_TK9gJxOPs"
+            }
+          }
+        },
+        "{\"body\":\"{\\\"limit\\\":10000,\\\"params\\\":{\\\"end\\\":1796294640000,\\\"start\\\":1796287230000},\\\"sql\\\":\\\"SELECT client_id AS website_id, toUnixTimestamp64Milli(timestamp) AS version,\\\\nanonymous_id, session_id, path, device_type, browser_name, country, page_index, exit_type, time_on_page, active_time, time_to_first_interaction, max_scroll_depth, scroll_count, click_count, key_count, interaction_count, copy_count, rage_click_count, dead_click_count, rage_click_target, dead_click_target, form_field_count, form_submit_count, last_form_field, form_abandoned, error_count,\\\\nsipHash64(tuple(client_id, timestamp, anonymous_id, session_id, path, device_type, browser_name, country, page_index, exit_type, time_on_page, active_time, time_to_first_interaction, max_scroll_depth, scroll_count, click_count, key_count, interaction_count, copy_count, rage_click_count, dead_click_count, rage_click_target, dead_click_target, form_field_count, form_submit_count, last_form_field, form_abandoned, error_count)) AS row_id\\\\nFROM analytics.engagement_spans\\\\nWHERE timestamp >= fromUnixTimestamp64Milli({start:Int64}, 'UTC') AND timestamp < fromUnixTimestamp64Milli({end:Int64}, 'UTC')\\\\nORDER BY timestamp, row_id\\\",\\\"websiteIds\\\":[\\\"6b1b9719-7ca4-49bb-b636-7de42d99f162\\\"]}\",\"headers\":{\"accept\":\"application/json\",\"content-length\":\"1226\",\"content-type\":\"application/json\"},\"method\":\"POST\",\"url\":\"https://api.databuddy.cc/sql/query\"}": {
+          "request": {
+            "method": "POST",
+            "url": "https://api.databuddy.cc/sql/query",
+            "headers": {
+              "content-type": "application/json",
+              "content-length": "1226",
+              "accept": "application/json"
+            },
+            "body": "{\"limit\":10000,\"params\":{\"end\":1796294640000,\"start\":1796287230000},\"sql\":\"SELECT client_id AS website_id, toUnixTimestamp64Milli(timestamp) AS version,\\nanonymous_id, session_id, path, device_type, browser_name, country, page_index, exit_type, time_on_page, active_time, time_to_first_interaction, max_scroll_depth, scroll_count, click_count, key_count, interaction_count, copy_count, rage_click_count, dead_click_count, rage_click_target, dead_click_target, form_field_count, form_submit_count, last_form_field, form_abandoned, error_count,\\nsipHash64(tuple(client_id, timestamp, anonymous_id, session_id, path, device_type, browser_name, country, page_index, exit_type, time_on_page, active_time, time_to_first_interaction, max_scroll_depth, scroll_count, click_count, key_count, interaction_count, copy_count, rage_click_count, dead_click_count, rage_click_target, dead_click_target, form_field_count, form_submit_count, last_form_field, form_abandoned, error_count)) AS row_id\\nFROM analytics.engagement_spans\\nWHERE timestamp >= fromUnixTimestamp64Milli({start:Int64}, 'UTC') AND timestamp < fromUnixTimestamp64Milli({end:Int64}, 'UTC')\\nORDER BY timestamp, row_id\",\"websiteIds\":[\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"]}"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"columns\":[{\"name\":\"website_id\",\"type\":\"String\"},{\"name\":\"version\",\"type\":\"Int64\"},{\"name\":\"anonymous_id\",\"type\":\"String\"},{\"name\":\"session_id\",\"type\":\"String\"},{\"name\":\"path\",\"type\":\"String\"},{\"name\":\"device_type\",\"type\":\"LowCardinality(String)\"},{\"name\":\"browser_name\",\"type\":\"LowCardinality(String)\"},{\"name\":\"country\",\"type\":\"LowCardinality(String)\"},{\"name\":\"page_index\",\"type\":\"UInt16\"},{\"name\":\"exit_type\",\"type\":\"LowCardinality(String)\"},{\"name\":\"time_on_page\",\"type\":\"UInt32\"},{\"name\":\"active_time\",\"type\":\"UInt32\"},{\"name\":\"time_to_first_interaction\",\"type\":\"UInt32\"},{\"name\":\"max_scroll_depth\",\"type\":\"UInt8\"},{\"name\":\"scroll_count\",\"type\":\"UInt16\"},{\"name\":\"click_count\",\"type\":\"UInt16\"},{\"name\":\"key_count\",\"type\":\"UInt16\"},{\"name\":\"interaction_count\",\"type\":\"UInt16\"},{\"name\":\"copy_count\",\"type\":\"UInt16\"},{\"name\":\"rage_click_count\",\"type\":\"UInt16\"},{\"name\":\"dead_click_count\",\"type\":\"UInt16\"},{\"name\":\"rage_click_target\",\"type\":\"LowCardinality(String)\"},{\"name\":\"dead_click_target\",\"type\":\"LowCardinality(String)\"},{\"name\":\"form_field_count\",\"type\":\"UInt16\"},{\"name\":\"form_submit_count\",\"type\":\"UInt16\"},{\"name\":\"last_form_field\",\"type\":\"LowCardinality(String)\"},{\"name\":\"form_abandoned\",\"type\":\"UInt8\"},{\"name\":\"error_count\",\"type\":\"UInt16\"},{\"name\":\"row_id\",\"type\":\"UInt64\"}],\"elapsedMs\":119,\"rows\":[{\"active_time\":35,\"anonymous_id\":\"5293c005dcaa973ca7d3a7bba5b60ca618b1dad6a8ec7834d187f2590c9263b6\",\"browser_name\":\"Chrome\",\"click_count\":0,\"copy_count\":0,\"country\":\"United States\",\"dead_click_count\":0,\"dead_click_target\":\"\",\"device_type\":\"\",\"error_count\":2,\"exit_type\":\"spa\",\"form_abandoned\":0,\"form_field_count\":0,\"form_submit_count\":0,\"interaction_count\":0,\"key_count\":0,\"last_form_field\":\"\",\"max_scroll_depth\":0,\"page_index\":1,\"path\":\"/\",\"rage_click_count\":0,\"rage_click_target\":\"\",\"row_id\":\"16046699244790678840\",\"scroll_count\":0,\"session_id\":\"sess_92fefe0f-9952-4e43-912d-eb4376a0778a\",\"time_on_page\":35,\"time_to_first_interaction\":0,\"version\":\"1796294448530\",\"website_id\":\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"},{\"active_time\":2,\"anonymous_id\":\"5293c005dcaa973ca7d3a7bba5b60ca618b1dad6a8ec7834d187f2590c9263b6\",\"browser_name\":\"Chrome\",\"click_count\":0,\"copy_count\":0,\"country\":\"United States\",\"dead_click_count\":0,\"dead_click_target\":\"\",\"device_type\":\"\",\"error_count\":0,\"exit_type\":\"spa\",\"form_abandoned\":0,\"form_field_count\":0,\"form_submit_count\":0,\"interaction_count\":0,\"key_count\":0,\"last_form_field\":\"\",\"max_scroll_depth\":0,\"page_index\":2,\"path\":\"/pricing\",\"rage_click_count\":0,\"rage_click_target\":\"\",\"row_id\":\"5141847099902109160\",\"scroll_count\":0,\"session_id\":\"sess_92fefe0f-9952-4e43-912d-eb4376a0778a\",\"time_on_page\":2,\"time_to_first_interaction\":0,\"version\":\"1796294450033\",\"website_id\":\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"},{\"active_time\":2,\"anonymous_id\":\"5293c005dcaa973ca7d3a7bba5b60ca618b1dad6a8ec7834d187f2590c9263b6\",\"browser_name\":\"Chrome\",\"click_count\":0,\"copy_count\":0,\"country\":\"United States\",\"dead_click_count\":0,\"dead_click_target\":\"\",\"device_type\":\"\",\"error_count\":0,\"exit_type\":\"spa\",\"form_abandoned\":0,\"form_field_count\":0,\"form_submit_count\":0,\"interaction_count\":0,\"key_count\":0,\"last_form_field\":\"\",\"max_scroll_depth\":0,\"page_index\":3,\"path\":\"/docs/getting-started\",\"rage_click_count\":0,\"rage_click_target\":\"\",\"row_id\":\"378064394407628021\",\"scroll_count\":0,\"session_id\":\"sess_92fefe0f-9952-4e43-912d-eb4376a0778a\",\"time_on_page\":2,\"time_to_first_interaction\":0,\"version\":\"1796294451534\",\"website_id\":\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"},{\"active_time\":1,\"anonymous_id\":\"5293c005dcaa973ca7d3a7bba5b60ca618b1dad6a8ec7834d187f2590c9263b6\",\"browser_name\":\"Chrome\",\"click_count\":0,\"copy_count\":0,\"country\":\"United States\",\"dead_click_count\":0,\"dead_click_target\":\"\",\"device_type\":\"\",\"error_count\":0,\"exit_type\":\"spa\",\"form_abandoned\":0,\"form_field_count\":0,\"form_submit_count\":0,\"interaction_count\":0,\"key_count\":0,\"last_form_field\":\"\",\"max_scroll_depth\":0,\"page_index\":4,\"path\":\"/blog/launch\",\"rage_click_count\":0,\"rage_click_target\":\"\",\"row_id\":\"13990752728504017742\",\"scroll_count\":0,\"session_id\":\"sess_92fefe0f-9952-4e43-912d-eb4376a0778a\",\"time_on_page\":1,\"time_to_first_interaction\":0,\"version\":\"1796294453034\",\"website_id\":\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"},{\"active_time\":6,\"anonymous_id\":\"5293c005dcaa973ca7d3a7bba5b60ca618b1dad6a8ec7834d187f2590c9263b6\",\"browser_name\":\"Chrome\",\"click_count\":1,\"copy_count\":0,\"country\":\"United States\",\"dead_click_count\":0,\"dead_click_target\":\"\",\"device_type\":\"\",\"error_count\":0,\"exit_type\":\"unload\",\"form_abandoned\":0,\"form_field_count\":0,\"form_submit_count\":0,\"interaction_count\":3,\"key_count\":0,\"last_form_field\":\"\",\"max_scroll_depth\":100,\"page_index\":5,\"path\":\"/\",\"rage_click_count\":0,\"rage_click_target\":\"\",\"row_id\":\"15476870866500308108\",\"scroll_count\":0,\"session_id\":\"sess_92fefe0f-9952-4e43-912d-eb4376a0778a\",\"time_on_page\":6,\"time_to_first_interaction\":5926,\"version\":\"1796294458993\",\"website_id\":\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"}],\"truncated\":false}",
+            "headers": {
+              "access-control-allow-credentials": "true",
+              "access-control-allow-headers": "host, user-agent, content-length, accept, accept-encoding, accept-language, content-type, sec-fetch-mode, b3, traceparent, x-api-key, x-forwarded-for, x-forwarded-host, x-forwarded-proto, x-unkey-frontline-id, x-unkey-region, x-unkey-request-id",
+              "access-control-allow-methods": "POST",
+              "access-control-expose-headers": "X-Request-ID, Retry-After",
+              "content-length": "4927",
+              "content-type": "application/json",
+              "date": "Thu, 03 Dec 2026 10:43:54 GMT",
+              "server-timing": "request.0.anon;dur=0.08532899618148804,request.1.anon;dur=0.004329994320869446,request.2.VCa;dur=0.002630002796649933,request.3.anon;dur=0.012759998440742493,request.4.anon;dur=0.005970001220703125,request;dur=0.1352190002799034,parse;dur=0.00276000052690506,transform.0.anon;dur=0.006060004234313965,transform;dur=0.015260003507137299,beforeHandle.0.anon;dur=0.007899999618530273,beforeHandle.1.anon;dur=0.018729999661445618,beforeHandle.2.anon;dur=1.852571003139019,beforeHandle.3.anon;dur=2.279308997094631,beforeHandle;dur=4.1833900064229965,handle.jqa;dur=123.47199100255966,afterHandle.0.WCn;dur=0.006769999861717224,afterHandle;dur=0.021639995276927948,mapResponse.0.anon;dur=0.013049997389316559,mapResponse;dur=0.017889998853206635,total;dur=127.91424000263214",
+              "vary": "Origin",
+              "x-ratelimit-limit": "300",
+              "x-ratelimit-remaining": "257",
+              "x-ratelimit-reset": "1796294640000",
+              "x-request-id": "req_5cd6b49583ad45aa",
+              "x-robots-tag": "noindex",
+              "x-unkey-frontline-id": "frontline-7d5cb9c-x4qmh,frontline-db684dd8b-n49dn",
+              "x-unkey-region": "aws::ap-southeast-1,aws::eu-central-1",
+              "x-unkey-request-id": "req_FV1yOLGvK"
+            }
+          }
+        },
+        "{\"body\":\"{\\\"limit\\\":1,\\\"params\\\":{\\\"end\\\":1796294430000,\\\"start\\\":1793491200000},\\\"sql\\\":\\\"SELECT toUnixTimestamp64Milli(minOrNull(timestamp)) AS first\\\\nFROM analytics.error_spans\\\\nWHERE timestamp >= fromUnixTimestamp64Milli({start:Int64}, 'UTC') AND timestamp < fromUnixTimestamp64Milli({end:Int64}, 'UTC')\\\",\\\"websiteIds\\\":[\\\"6b1b9719-7ca4-49bb-b636-7de42d99f162\\\"]}\",\"headers\":{\"accept\":\"application/json\",\"content-length\":\"343\",\"content-type\":\"application/json\"},\"method\":\"POST\",\"url\":\"https://api.databuddy.cc/sql/query\"}": {
+          "request": {
+            "method": "POST",
+            "url": "https://api.databuddy.cc/sql/query",
+            "headers": {
+              "content-type": "application/json",
+              "content-length": "343",
+              "accept": "application/json"
+            },
+            "body": "{\"limit\":1,\"params\":{\"end\":1796294430000,\"start\":1793491200000},\"sql\":\"SELECT toUnixTimestamp64Milli(minOrNull(timestamp)) AS first\\nFROM analytics.error_spans\\nWHERE timestamp >= fromUnixTimestamp64Milli({start:Int64}, 'UTC') AND timestamp < fromUnixTimestamp64Milli({end:Int64}, 'UTC')\",\"websiteIds\":[\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"]}"
+          },
+          "response": {
+            "status": 402,
+            "body": "{\"code\":\"FEATURE_UNAVAILABLE\",\"data\":{\"feature\":\"error_tracking\",\"requiredPlan\":\"hobby\"},\"defined\":true,\"message\":\"Error tracking is not available on your plan. Upgrade to Hobby to unlock it.\",\"status\":402}",
+            "headers": {
+              "access-control-allow-credentials": "true",
+              "access-control-allow-headers": "host, user-agent, content-length, accept, accept-encoding, accept-language, content-type, sec-fetch-mode, b3, traceparent, x-api-key, x-forwarded-for, x-forwarded-host, x-forwarded-proto, x-unkey-frontline-id, x-unkey-region, x-unkey-request-id",
+              "access-control-allow-methods": "POST",
+              "access-control-expose-headers": "X-Request-ID, Retry-After",
+              "content-length": "206",
+              "content-type": "application/json",
+              "date": "Thu, 03 Dec 2026 10:43:54 GMT",
+              "server-timing": "request.0.anon;dur=0.09408900141716003,request.1.anon;dur=0.00445999950170517,request.2.VCa;dur=0.002590000629425049,request.3.anon;dur=0.011929996311664581,request.4.anon;dur=0.0061599984765052795,request;dur=0.13885900378227234,parse;dur=0.002329997718334198,transform.0.anon;dur=0.008409999310970306,transform;dur=0.01328999549150467,beforeHandle.0.anon;dur=0.007899999618530273,beforeHandle.1.anon;dur=0.018348999321460724,beforeHandle.2.anon;dur=1.7065720036625862,beforeHandle.3.anon;dur=2.188579000532627,beforeHandle;dur=3.937579996883869,handle.jqa;dur=7.194265998899937,afterHandle.0.WCn;dur=0.00512000173330307,afterHandle;dur=0.013349004089832306,mapResponse.0.anon;dur=0.011500000953674316,mapResponse;dur=0.017410002648830414,total;dur=11.37414400279522",
+              "vary": "Origin",
+              "x-ratelimit-limit": "300",
+              "x-ratelimit-remaining": "256",
+              "x-ratelimit-reset": "1796294640000",
+              "x-request-id": "req_39b71615952c4482",
+              "x-robots-tag": "noindex",
+              "x-unkey-frontline-id": "frontline-7d5cb9c-x4qmh,frontline-db684dd8b-n49dn",
+              "x-unkey-region": "aws::ap-southeast-1,aws::eu-central-1",
+              "x-unkey-request-id": "req_BsRILmtz5"
+            }
+          }
+        },
+        "{\"body\":\"{\\\"limit\\\":1,\\\"params\\\":{\\\"end\\\":1796294430000,\\\"start\\\":1793491200000},\\\"sql\\\":\\\"SELECT toUnixTimestamp64Milli(minOrNull(timestamp)) AS first\\\\nFROM analytics.web_vitals_spans\\\\nWHERE timestamp >= fromUnixTimestamp64Milli({start:Int64}, 'UTC') AND timestamp < fromUnixTimestamp64Milli({end:Int64}, 'UTC')\\\",\\\"websiteIds\\\":[\\\"6b1b9719-7ca4-49bb-b636-7de42d99f162\\\"]}\",\"headers\":{\"accept\":\"application/json\",\"content-length\":\"348\",\"content-type\":\"application/json\"},\"method\":\"POST\",\"url\":\"https://api.databuddy.cc/sql/query\"}": {
+          "request": {
+            "method": "POST",
+            "url": "https://api.databuddy.cc/sql/query",
+            "headers": {
+              "content-type": "application/json",
+              "content-length": "348",
+              "accept": "application/json"
+            },
+            "body": "{\"limit\":1,\"params\":{\"end\":1796294430000,\"start\":1793491200000},\"sql\":\"SELECT toUnixTimestamp64Milli(minOrNull(timestamp)) AS first\\nFROM analytics.web_vitals_spans\\nWHERE timestamp >= fromUnixTimestamp64Milli({start:Int64}, 'UTC') AND timestamp < fromUnixTimestamp64Milli({end:Int64}, 'UTC')\",\"websiteIds\":[\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"]}"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"columns\":[{\"name\":\"first\",\"type\":\"Nullable(Int64)\"}],\"elapsedMs\":88,\"rows\":[{\"first\":\"1796294413161\"}],\"truncated\":false}",
+            "headers": {
+              "access-control-allow-credentials": "true",
+              "access-control-allow-headers": "host, user-agent, content-length, accept, accept-encoding, accept-language, content-type, sec-fetch-mode, b3, traceparent, x-api-key, x-forwarded-for, x-forwarded-host, x-forwarded-proto, x-unkey-frontline-id, x-unkey-region, x-unkey-request-id",
+              "access-control-allow-methods": "POST",
+              "access-control-expose-headers": "X-Request-ID, Retry-After",
+              "content-length": "123",
+              "content-type": "application/json",
+              "date": "Thu, 03 Dec 2026 10:43:54 GMT",
+              "server-timing": "request.0.anon;dur=0.08342999964952469,request.1.anon;dur=0.008109994232654572,request.2.VCa;dur=0.00266999751329422,request.3.anon;dur=0.011479996144771576,request.4.anon;dur=0.006189994513988495,request;dur=0.1371999979019165,parse;dur=0.0023600012063980103,transform.0.anon;dur=0.005370005965232849,transform;dur=0.013159997761249542,beforeHandle.0.anon;dur=0.008680000901222229,beforeHandle.1.anon;dur=0.018160000443458557,beforeHandle.2.anon;dur=1.7540309950709343,beforeHandle.3.anon;dur=2.0831300020217896,beforeHandle;dur=3.883991003036499,handle.jqa;dur=92.35304199904203,afterHandle.0.WCn;dur=0.009390003979206085,afterHandle;dur=0.017619997262954712,mapResponse.0.anon;dur=0.013680003583431244,mapResponse;dur=0.017899997532367706,total;dur=96.48569200187922",
+              "vary": "Origin",
+              "x-ratelimit-limit": "300",
+              "x-ratelimit-remaining": "255",
+              "x-ratelimit-reset": "1796294640000",
+              "x-request-id": "req_ee132caf8a45413f",
+              "x-robots-tag": "noindex",
+              "x-unkey-frontline-id": "frontline-7d5cb9c-x4qmh,frontline-db684dd8b-n49dn",
+              "x-unkey-region": "aws::ap-southeast-1,aws::eu-central-1",
+              "x-unkey-request-id": "req_aW99cE10E"
+            }
+          }
+        },
+        "{\"body\":\"{\\\"limit\\\":10000,\\\"params\\\":{\\\"end\\\":1796294430000,\\\"start\\\":1796294413161},\\\"sql\\\":\\\"SELECT client_id AS website_id, toUnixTimestamp64Milli(timestamp) AS version,\\\\nanonymous_id, session_id, path, metric_name, metric_value,\\\\nsipHash64(tuple(client_id, timestamp, anonymous_id, session_id, path, metric_name, metric_value)) AS row_id\\\\nFROM analytics.web_vitals_spans\\\\nWHERE timestamp >= fromUnixTimestamp64Milli({start:Int64}, 'UTC') AND timestamp < fromUnixTimestamp64Milli({end:Int64}, 'UTC')\\\\nORDER BY timestamp, row_id\\\",\\\"websiteIds\\\":[\\\"6b1b9719-7ca4-49bb-b636-7de42d99f162\\\"]}\",\"headers\":{\"accept\":\"application/json\",\"content-length\":\"566\",\"content-type\":\"application/json\"},\"method\":\"POST\",\"url\":\"https://api.databuddy.cc/sql/query\"}": {
+          "request": {
+            "method": "POST",
+            "url": "https://api.databuddy.cc/sql/query",
+            "headers": {
+              "content-type": "application/json",
+              "content-length": "566",
+              "accept": "application/json"
+            },
+            "body": "{\"limit\":10000,\"params\":{\"end\":1796294430000,\"start\":1796294413161},\"sql\":\"SELECT client_id AS website_id, toUnixTimestamp64Milli(timestamp) AS version,\\nanonymous_id, session_id, path, metric_name, metric_value,\\nsipHash64(tuple(client_id, timestamp, anonymous_id, session_id, path, metric_name, metric_value)) AS row_id\\nFROM analytics.web_vitals_spans\\nWHERE timestamp >= fromUnixTimestamp64Milli({start:Int64}, 'UTC') AND timestamp < fromUnixTimestamp64Milli({end:Int64}, 'UTC')\\nORDER BY timestamp, row_id\",\"websiteIds\":[\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"]}"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"columns\":[{\"name\":\"website_id\",\"type\":\"String\"},{\"name\":\"version\",\"type\":\"Int64\"},{\"name\":\"anonymous_id\",\"type\":\"String\"},{\"name\":\"session_id\",\"type\":\"String\"},{\"name\":\"path\",\"type\":\"String\"},{\"name\":\"metric_name\",\"type\":\"LowCardinality(String)\"},{\"name\":\"metric_value\",\"type\":\"Float64\"},{\"name\":\"row_id\",\"type\":\"UInt64\"}],\"elapsedMs\":94,\"rows\":[{\"anonymous_id\":\"5293c005dcaa973ca7d3a7bba5b60ca618b1dad6a8ec7834d187f2590c9263b6\",\"metric_name\":\"FCP\",\"metric_value\":356,\"path\":\"/\",\"row_id\":\"3236568416026731655\",\"session_id\":\"sess_92fefe0f-9952-4e43-912d-eb4376a0778a\",\"version\":\"1796294413161\",\"website_id\":\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"},{\"anonymous_id\":\"5293c005dcaa973ca7d3a7bba5b60ca618b1dad6a8ec7834d187f2590c9263b6\",\"metric_name\":\"TTFB\",\"metric_value\":304,\"path\":\"/\",\"row_id\":\"17936506943030246059\",\"session_id\":\"sess_92fefe0f-9952-4e43-912d-eb4376a0778a\",\"version\":\"1796294413162\",\"website_id\":\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"},{\"anonymous_id\":\"5293c005dcaa973ca7d3a7bba5b60ca618b1dad6a8ec7834d187f2590c9263b6\",\"metric_name\":\"FPS\",\"metric_value\":121,\"path\":\"/\",\"row_id\":\"16923942420887980323\",\"session_id\":\"sess_92fefe0f-9952-4e43-912d-eb4376a0778a\",\"version\":\"1796294415167\",\"website_id\":\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"}],\"truncated\":false}",
+            "headers": {
+              "access-control-allow-credentials": "true",
+              "access-control-allow-headers": "host, user-agent, content-length, accept, accept-encoding, accept-language, content-type, sec-fetch-mode, b3, traceparent, x-api-key, x-forwarded-for, x-forwarded-host, x-forwarded-proto, x-unkey-frontline-id, x-unkey-region, x-unkey-request-id",
+              "access-control-allow-methods": "POST",
+              "access-control-expose-headers": "X-Request-ID, Retry-After",
+              "content-length": "1270",
+              "content-type": "application/json",
+              "date": "Thu, 03 Dec 2026 10:43:55 GMT",
+              "server-timing": "request.0.anon;dur=0.0922200009226799,request.1.anon;dur=0.0043199993669986725,request.2.VCa;dur=0.002549998462200165,request.3.anon;dur=0.013409998267889023,request.4.anon;dur=0.005279999226331711,request;dur=0.1355700008571148,parse;dur=0.002240002155303955,transform.0.anon;dur=0.006510000675916672,transform;dur=0.01249999925494194,beforeHandle.0.anon;dur=0.007210001349449158,beforeHandle.1.anon;dur=0.018400002270936966,beforeHandle.2.anon;dur=2.222391001880169,beforeHandle.3.anon;dur=2.0670299977064133,beforeHandle;dur=4.332660999149084,handle.jqa;dur=98.16599399968982,afterHandle.0.WCn;dur=0.007270000874996185,afterHandle;dur=0.016089998185634613,mapResponse.0.anon;dur=0.012539997696876526,mapResponse;dur=0.01720999926328659,total;dur=102.74107500165701",
+              "vary": "Origin",
+              "x-ratelimit-limit": "300",
+              "x-ratelimit-remaining": "255",
+              "x-ratelimit-reset": "1796294640000",
+              "x-request-id": "req_9c9d8a31201d41da",
+              "x-robots-tag": "noindex",
+              "x-unkey-frontline-id": "frontline-7d5cb9c-x4qmh,frontline-db684dd8b-n49dn",
+              "x-unkey-region": "aws::ap-southeast-1,aws::eu-central-1",
+              "x-unkey-request-id": "req_mDp79EZHV"
+            }
+          }
+        },
+        "{\"body\":\"{\\\"limit\\\":10000,\\\"params\\\":{\\\"end\\\":1796294640000,\\\"start\\\":1796287230000},\\\"sql\\\":\\\"SELECT client_id AS website_id, toUnixTimestamp64Milli(timestamp) AS version,\\\\nanonymous_id, session_id, path, metric_name, metric_value,\\\\nsipHash64(tuple(client_id, timestamp, anonymous_id, session_id, path, metric_name, metric_value)) AS row_id\\\\nFROM analytics.web_vitals_spans\\\\nWHERE timestamp >= fromUnixTimestamp64Milli({start:Int64}, 'UTC') AND timestamp < fromUnixTimestamp64Milli({end:Int64}, 'UTC')\\\\nORDER BY timestamp, row_id\\\",\\\"websiteIds\\\":[\\\"6b1b9719-7ca4-49bb-b636-7de42d99f162\\\"]}\",\"headers\":{\"accept\":\"application/json\",\"content-length\":\"566\",\"content-type\":\"application/json\"},\"method\":\"POST\",\"url\":\"https://api.databuddy.cc/sql/query\"}": {
+          "request": {
+            "method": "POST",
+            "url": "https://api.databuddy.cc/sql/query",
+            "headers": {
+              "content-type": "application/json",
+              "content-length": "566",
+              "accept": "application/json"
+            },
+            "body": "{\"limit\":10000,\"params\":{\"end\":1796294640000,\"start\":1796287230000},\"sql\":\"SELECT client_id AS website_id, toUnixTimestamp64Milli(timestamp) AS version,\\nanonymous_id, session_id, path, metric_name, metric_value,\\nsipHash64(tuple(client_id, timestamp, anonymous_id, session_id, path, metric_name, metric_value)) AS row_id\\nFROM analytics.web_vitals_spans\\nWHERE timestamp >= fromUnixTimestamp64Milli({start:Int64}, 'UTC') AND timestamp < fromUnixTimestamp64Milli({end:Int64}, 'UTC')\\nORDER BY timestamp, row_id\",\"websiteIds\":[\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"]}"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"columns\":[{\"name\":\"website_id\",\"type\":\"String\"},{\"name\":\"version\",\"type\":\"Int64\"},{\"name\":\"anonymous_id\",\"type\":\"String\"},{\"name\":\"session_id\",\"type\":\"String\"},{\"name\":\"path\",\"type\":\"String\"},{\"name\":\"metric_name\",\"type\":\"LowCardinality(String)\"},{\"name\":\"metric_value\",\"type\":\"Float64\"},{\"name\":\"row_id\",\"type\":\"UInt64\"}],\"elapsedMs\":89,\"rows\":[{\"anonymous_id\":\"5293c005dcaa973ca7d3a7bba5b60ca618b1dad6a8ec7834d187f2590c9263b6\",\"metric_name\":\"FCP\",\"metric_value\":356,\"path\":\"/\",\"row_id\":\"3236568416026731655\",\"session_id\":\"sess_92fefe0f-9952-4e43-912d-eb4376a0778a\",\"version\":\"1796294413161\",\"website_id\":\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"},{\"anonymous_id\":\"5293c005dcaa973ca7d3a7bba5b60ca618b1dad6a8ec7834d187f2590c9263b6\",\"metric_name\":\"TTFB\",\"metric_value\":304,\"path\":\"/\",\"row_id\":\"17936506943030246059\",\"session_id\":\"sess_92fefe0f-9952-4e43-912d-eb4376a0778a\",\"version\":\"1796294413162\",\"website_id\":\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"},{\"anonymous_id\":\"5293c005dcaa973ca7d3a7bba5b60ca618b1dad6a8ec7834d187f2590c9263b6\",\"metric_name\":\"FPS\",\"metric_value\":121,\"path\":\"/\",\"row_id\":\"16923942420887980323\",\"session_id\":\"sess_92fefe0f-9952-4e43-912d-eb4376a0778a\",\"version\":\"1796294415167\",\"website_id\":\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"},{\"anonymous_id\":\"5293c005dcaa973ca7d3a7bba5b60ca618b1dad6a8ec7834d187f2590c9263b6\",\"metric_name\":\"FPS\",\"metric_value\":121,\"path\":\"/\",\"row_id\":\"785878829016164652\",\"session_id\":\"sess_92fefe0f-9952-4e43-912d-eb4376a0778a\",\"version\":\"1796294455042\",\"website_id\":\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"},{\"anonymous_id\":\"5293c005dcaa973ca7d3a7bba5b60ca618b1dad6a8ec7834d187f2590c9263b6\",\"metric_name\":\"LCP\",\"metric_value\":520,\"path\":\"/\",\"row_id\":\"17650371507555584925\",\"session_id\":\"sess_92fefe0f-9952-4e43-912d-eb4376a0778a\",\"version\":\"1796294458995\",\"website_id\":\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"},{\"anonymous_id\":\"5293c005dcaa973ca7d3a7bba5b60ca618b1dad6a8ec7834d187f2590c9263b6\",\"metric_name\":\"CLS\",\"metric_value\":0,\"path\":\"/\",\"row_id\":\"4801446234023773730\",\"session_id\":\"sess_92fefe0f-9952-4e43-912d-eb4376a0778a\",\"version\":\"1796294460097\",\"website_id\":\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"},{\"anonymous_id\":\"5293c005dcaa973ca7d3a7bba5b60ca618b1dad6a8ec7834d187f2590c9263b6\",\"metric_name\":\"INP\",\"metric_value\":40,\"path\":\"/\",\"row_id\":\"10739311046264980136\",\"session_id\":\"sess_92fefe0f-9952-4e43-912d-eb4376a0778a\",\"version\":\"1796294460097\",\"website_id\":\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"}],\"truncated\":false}",
+            "headers": {
+              "access-control-allow-credentials": "true",
+              "access-control-allow-headers": "host, user-agent, content-length, accept, accept-encoding, accept-language, content-type, sec-fetch-mode, b3, traceparent, x-api-key, x-forwarded-for, x-forwarded-host, x-forwarded-proto, x-unkey-frontline-id, x-unkey-region, x-unkey-request-id",
+              "access-control-allow-methods": "POST",
+              "access-control-expose-headers": "X-Request-ID, Retry-After",
+              "content-length": "2468",
+              "content-type": "application/json",
+              "date": "Thu, 03 Dec 2026 10:43:55 GMT",
+              "server-timing": "request.0.anon;dur=0.07127000018954277,request.1.anon;dur=0.004039999097585678,request.2.VCa;dur=0.002299997955560684,request.3.anon;dur=0.012170001864433289,request.4.anon;dur=0.006239999085664749,request;dur=0.11459999904036522,parse;dur=0.003929998725652695,transform.0.anon;dur=0.006219998002052307,transform;dur=0.015589997172355652,beforeHandle.0.anon;dur=0.006299998611211777,beforeHandle.1.anon;dur=0.015700001269578934,beforeHandle.2.anon;dur=2.263101000338793,beforeHandle.3.anon;dur=2.0919700004160404,beforeHandle;dur=4.39258100092411,handle.jqa;dur=93.69147299975157,afterHandle.0.WCn;dur=0.006650000810623169,afterHandle;dur=0.014479998499155045,mapResponse.0.anon;dur=0.01297999918460846,mapResponse;dur=0.018050000071525574,total;dur=98.30759400129318",
+              "vary": "Origin",
+              "x-ratelimit-limit": "300",
+              "x-ratelimit-remaining": "254",
+              "x-ratelimit-reset": "1796294640000",
+              "x-request-id": "req_79b20df7c31e48b1",
+              "x-robots-tag": "noindex",
+              "x-unkey-frontline-id": "frontline-7d5cb9c-x4qmh,frontline-db684dd8b-n49dn",
+              "x-unkey-region": "aws::ap-southeast-1,aws::eu-central-1",
+              "x-unkey-request-id": "req_KXKEn5CGD"
+            }
+          }
+        },
+        "{\"body\":\"{\\\"limit\\\":1,\\\"params\\\":{\\\"end\\\":1796294430000,\\\"start\\\":1793491200000},\\\"sql\\\":\\\"SELECT toUnixTimestamp64Milli(minOrNull(timestamp)) AS first\\\\nFROM analytics.outgoing_links\\\\nWHERE timestamp >= fromUnixTimestamp64Milli({start:Int64}, 'UTC') AND timestamp < fromUnixTimestamp64Milli({end:Int64}, 'UTC')\\\",\\\"websiteIds\\\":[\\\"6b1b9719-7ca4-49bb-b636-7de42d99f162\\\"]}\",\"headers\":{\"accept\":\"application/json\",\"content-length\":\"346\",\"content-type\":\"application/json\"},\"method\":\"POST\",\"url\":\"https://api.databuddy.cc/sql/query\"}": {
+          "request": {
+            "method": "POST",
+            "url": "https://api.databuddy.cc/sql/query",
+            "headers": {
+              "content-type": "application/json",
+              "content-length": "346",
+              "accept": "application/json"
+            },
+            "body": "{\"limit\":1,\"params\":{\"end\":1796294430000,\"start\":1793491200000},\"sql\":\"SELECT toUnixTimestamp64Milli(minOrNull(timestamp)) AS first\\nFROM analytics.outgoing_links\\nWHERE timestamp >= fromUnixTimestamp64Milli({start:Int64}, 'UTC') AND timestamp < fromUnixTimestamp64Milli({end:Int64}, 'UTC')\",\"websiteIds\":[\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"]}"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"columns\":[{\"name\":\"first\",\"type\":\"Nullable(Int64)\"}],\"elapsedMs\":83,\"rows\":[{\"first\":null}],\"truncated\":false}",
+            "headers": {
+              "access-control-allow-credentials": "true",
+              "access-control-allow-headers": "host, user-agent, content-length, accept, accept-encoding, accept-language, content-type, sec-fetch-mode, b3, traceparent, x-api-key, x-forwarded-for, x-forwarded-host, x-forwarded-proto, x-unkey-frontline-id, x-unkey-region, x-unkey-request-id",
+              "access-control-allow-methods": "POST",
+              "access-control-expose-headers": "X-Request-ID, Retry-After",
+              "content-length": "112",
+              "content-type": "application/json",
+              "date": "Thu, 03 Dec 2026 10:43:55 GMT",
+              "server-timing": "request.0.anon;dur=0.07044999673962593,request.1.anon;dur=0.003699999302625656,request.2.VCa;dur=0.004650000482797623,request.3.anon;dur=0.012889999896287918,request.4.anon;dur=0.005800001323223114,request;dur=0.11737000197172165,parse;dur=0.0021400004625320435,transform.0.anon;dur=0.006410002708435059,transform;dur=0.013520002365112305,beforeHandle.0.anon;dur=0.006199996918439865,beforeHandle.1.anon;dur=0.016720000654459,beforeHandle.2.anon;dur=2.402819998562336,beforeHandle.3.anon;dur=1.9788109995424747,beforeHandle;dur=4.42595100030303,handle.jqa;dur=87.42963100224733,afterHandle.0.WCn;dur=0.008909996598958969,afterHandle;dur=0.017020002007484436,mapResponse.0.anon;dur=0.012560002505779266,mapResponse;dur=0.019439999014139175,total;dur=92.08227200061083",
+              "vary": "Origin",
+              "x-ratelimit-limit": "300",
+              "x-ratelimit-remaining": "253",
+              "x-ratelimit-reset": "1796294640000",
+              "x-request-id": "req_9ab2f16340ff4a03",
+              "x-robots-tag": "noindex",
+              "x-unkey-frontline-id": "frontline-7d5cb9c-x4qmh,frontline-db684dd8b-n49dn",
+              "x-unkey-region": "aws::ap-southeast-1,aws::eu-central-1",
+              "x-unkey-request-id": "req_4OA8rQVPv"
+            }
+          }
+        },
+        "{\"body\":\"{\\\"limit\\\":10000,\\\"params\\\":{\\\"end\\\":1796294640000,\\\"start\\\":1796287230000},\\\"sql\\\":\\\"SELECT client_id AS website_id, toUnixTimestamp64Milli(timestamp) AS version,\\\\nanonymous_id, session_id, href, text,\\\\nsipHash64(tuple(client_id, timestamp, anonymous_id, session_id, href, text)) AS row_id\\\\nFROM analytics.outgoing_links\\\\nWHERE timestamp >= fromUnixTimestamp64Milli({start:Int64}, 'UTC') AND timestamp < fromUnixTimestamp64Milli({end:Int64}, 'UTC')\\\\nORDER BY timestamp, row_id\\\",\\\"websiteIds\\\":[\\\"6b1b9719-7ca4-49bb-b636-7de42d99f162\\\"]}\",\"headers\":{\"accept\":\"application/json\",\"content-length\":\"522\",\"content-type\":\"application/json\"},\"method\":\"POST\",\"url\":\"https://api.databuddy.cc/sql/query\"}": {
+          "request": {
+            "method": "POST",
+            "url": "https://api.databuddy.cc/sql/query",
+            "headers": {
+              "content-type": "application/json",
+              "content-length": "522",
+              "accept": "application/json"
+            },
+            "body": "{\"limit\":10000,\"params\":{\"end\":1796294640000,\"start\":1796287230000},\"sql\":\"SELECT client_id AS website_id, toUnixTimestamp64Milli(timestamp) AS version,\\nanonymous_id, session_id, href, text,\\nsipHash64(tuple(client_id, timestamp, anonymous_id, session_id, href, text)) AS row_id\\nFROM analytics.outgoing_links\\nWHERE timestamp >= fromUnixTimestamp64Milli({start:Int64}, 'UTC') AND timestamp < fromUnixTimestamp64Milli({end:Int64}, 'UTC')\\nORDER BY timestamp, row_id\",\"websiteIds\":[\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"]}"
+          },
+          "response": {
+            "status": 200,
+            "body": "{\"columns\":[{\"name\":\"website_id\",\"type\":\"String\"},{\"name\":\"version\",\"type\":\"Int64\"},{\"name\":\"anonymous_id\",\"type\":\"String\"},{\"name\":\"session_id\",\"type\":\"String\"},{\"name\":\"href\",\"type\":\"String\"},{\"name\":\"text\",\"type\":\"Nullable(String)\"},{\"name\":\"row_id\",\"type\":\"UInt64\"}],\"elapsedMs\":85,\"rows\":[{\"anonymous_id\":\"5293c005dcaa973ca7d3a7bba5b60ca618b1dad6a8ec7834d187f2590c9263b6\",\"href\":\"https://iana.org/help/example-domains\",\"row_id\":\"10903656248783199067\",\"session_id\":\"sess_92fefe0f-9952-4e43-912d-eb4376a0778a\",\"text\":\"Learn more\",\"version\":\"1796294458990\",\"website_id\":\"6b1b9719-7ca4-49bb-b636-7de42d99f162\"}],\"truncated\":false}",
+            "headers": {
+              "access-control-allow-credentials": "true",
+              "access-control-allow-headers": "host, user-agent, content-length, accept, accept-encoding, accept-language, content-type, sec-fetch-mode, b3, traceparent, x-api-key, x-forwarded-for, x-forwarded-host, x-forwarded-proto, x-unkey-frontline-id, x-unkey-region, x-unkey-request-id",
+              "access-control-allow-methods": "POST",
+              "access-control-expose-headers": "X-Request-ID, Retry-After",
+              "content-length": "631",
+              "content-type": "application/json",
+              "date": "Thu, 03 Dec 2026 10:43:56 GMT",
+              "server-timing": "request.0.anon;dur=0.07581000030040741,request.1.anon;dur=0.0039599984884262085,request.2.VCa;dur=0.003140002489089966,request.3.anon;dur=0.015790000557899475,request.4.anon;dur=0.005650002509355545,request;dur=0.12071000039577484,parse;dur=0.002059999853372574,transform.0.anon;dur=0.006310001015663147,transform;dur=0.012200001627206802,beforeHandle.0.anon;dur=0.022590000182390213,beforeHandle.1.anon;dur=0.016001001000404358,beforeHandle.2.anon;dur=2.27972000092268,beforeHandle.3.anon;dur=1.9803609997034073,beforeHandle;dur=4.316991999745369,handle.jqa;dur=89.9729520007968,afterHandle.0.WCn;dur=0.007490001618862152,afterHandle;dur=0.016290001571178436,mapResponse.0.anon;dur=0.011950001120567322,mapResponse;dur=0.01655999943614006,total;dur=94.55058399960399",
+              "vary": "Origin",
+              "x-ratelimit-limit": "300",
+              "x-ratelimit-remaining": "253",
+              "x-ratelimit-reset": "1796294640000",
+              "x-request-id": "req_c8005fb87f28445c",
+              "x-robots-tag": "noindex",
+              "x-unkey-frontline-id": "frontline-7d5cb9c-x4qmh,frontline-db684dd8b-n49dn",
+              "x-unkey-region": "aws::ap-southeast-1,aws::eu-central-1",
+              "x-unkey-request-id": "req_81jIOuzRB"
+            }
+          }
+        }
+      }
+    }
+  }
+}
