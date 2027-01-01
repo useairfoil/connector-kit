@@ -53,12 +53,6 @@ import type { RecordBatchWithMetadata } from "./record-batch-with-metadata";
 
 const invalidMessageType = (type: MessageHeader) =>
   `Expected ${MessageHeader[type]} Message in stream, but was null or length 0.`;
-// const nullMessage = (type: MessageHeader) =>
-//   `Header pointer of flatbuffer-encoded ${MessageHeader[type]} Message is null or length 0.`;
-// const invalidMessageMetadata = (expected: number, actual: number) =>
-//   `Expected to read ${expected} metadata bytes, but only read ${actual}.`;
-// const invalidMessageBodyLength = (expected: number, actual: number) =>
-//   `Expected to read ${expected} bytes for message body, but only read ${actual}.`;
 
 abstract class RecordBatchReaderImpl<T extends TypeMap = any> implements RecordBatchReaderImpl<T> {
   declare public schema: Schema<T>;
@@ -78,21 +72,6 @@ abstract class RecordBatchReaderImpl<T extends TypeMap = any> implements RecordB
   constructor(dictionaries = new Map<number, Vector>()) {
     this.dictionaries = dictionaries;
   }
-
-  /*
-  public isSync(): this is RecordBatchReaders<T> {
-    return false;
-  }
-  public isAsync(): this is AsyncRecordBatchReaders<T> {
-    return false;
-  }
-  public isFile(): this is RecordBatchFileReaders<T> {
-    return false;
-  }
-  public isStream(): this is RecordBatchStreamReaders<T> {
-    return false;
-  }
-  */
 
   public reset(schema?: Schema<T> | null) {
     this._dictionaryIndex = 0;
@@ -146,6 +125,7 @@ abstract class RecordBatchReaderImpl<T extends TypeMap = any> implements RecordB
   }
 
   protected _loadDictionaryBatch(header: metadata.DictionaryBatch, body: Uint8Array) {
+    const alignedBody = this._ensureAlignedBuffer(body);
     const { id, isDelta } = header;
     const { dictionaries, schema } = this;
     const dictionary = dictionaries.get(id);
@@ -154,7 +134,11 @@ abstract class RecordBatchReaderImpl<T extends TypeMap = any> implements RecordB
     if (header.data.compression != null) {
       const codec = compressionRegistry.get(header.data.compression.type);
       if (codec?.decode && typeof codec.decode === "function") {
-        const { decommpressedBody, buffers } = this._decompressBuffers(header.data, body, codec);
+        const { decommpressedBody, buffers } = this._decompressBuffers(
+          header.data,
+          alignedBody,
+          codec,
+        );
         data = this._loadCompressedVectors(header.data, decommpressedBody, [type]);
         header = new metadata.DictionaryBatch(
           new metadata.RecordBatch(header.data.length, header.data.nodes, buffers, null),
@@ -165,9 +149,8 @@ abstract class RecordBatchReaderImpl<T extends TypeMap = any> implements RecordB
         throw new Error("Dictionary batch is compressed but codec not found");
       }
     } else {
-      data = this._loadVectors(header.data, body, [type]);
+      data = this._loadVectors(header.data, alignedBody, [type]);
     }
-    // const data = this._loadVectors(header.data, body, [type]);
     return (
       dictionary && isDelta ? dictionary.concat(new Vector(data)) : new Vector(data)
     ).memoize() as Vector;
@@ -253,14 +236,6 @@ export class RecordBatchStreamReaderFromFlightData<T extends TypeMap = any>
 
     this._reader = this._source[Symbol.asyncIterator]();
   }
-
-  // public isAsync(): this is AsyncRecordBatchReaders<T> {
-  //   return true;
-  // }
-
-  // public isStream(): this is RecordBatchStreamReaders<T> {
-  //   return true;
-  // }
 
   public [Symbol.asyncIterator](): AsyncIterableIterator<RecordBatchWithMetadata<T>> {
     return this as AsyncIterableIterator<RecordBatchWithMetadata<T>>;
