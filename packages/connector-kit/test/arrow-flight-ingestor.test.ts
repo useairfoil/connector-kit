@@ -2,7 +2,8 @@ import type { RecordBatch, TypeMap } from "apache-arrow";
 
 import { describe, expect, it } from "@effect/vitest";
 import { CatalogManager, type Ingestor as ApiIngestor, IngestorError } from "@useairfoil/api";
-import { ConfigProvider, Effect, Layer, Ref, Schema } from "effect";
+import { ConfigProvider, Effect, Fiber, Layer, Ref, Schema } from "effect";
+import { TestClock } from "effect/testing";
 
 import { Connector, Resource } from "../src/core";
 import { ConnectorError } from "../src/errors";
@@ -32,6 +33,8 @@ const identifier = {
 
 const makeManagerLayer = (options: {
   readonly pushFailure?: IngestorError;
+  /** How many streams end on their first push. */
+  readonly closedStreams?: number;
   readonly opened: Ref.Ref<ReadonlyArray<ApiIngestor.IngestorOptions>>;
   readonly pushed: Ref.Ref<ReadonlyArray<RecordBatch<TypeMap>>>;
 }) =>
@@ -46,13 +49,17 @@ const makeManagerLayer = (options: {
     getIcebergCatalog: () => Effect.die("Ingestion must not access the catalog"),
 
     ingestor: (ingestorOptions) =>
-      Ref.update(options.opened, (opened) => [...opened, ingestorOptions]).pipe(
-        Effect.as({
-          push: (batch) =>
-            Ref.update(options.pushed, (pushed) => [...pushed, batch]).pipe(
-              Effect.andThen(options.pushFailure ? Effect.fail(options.pushFailure) : Effect.void),
-            ),
-        }),
+      Ref.updateAndGet(options.opened, (opened) => [...opened, ingestorOptions]).pipe(
+        Effect.map((opened) => ({
+          push: (batch: RecordBatch<TypeMap>) =>
+            opened.length <= (options.closedStreams ?? 0)
+              ? Effect.fail(new IngestorError({ message: "stream ended", closed: true }))
+              : Ref.update(options.pushed, (pushed) => [...pushed, batch]).pipe(
+                  Effect.andThen(
+                    options.pushFailure ? Effect.fail(options.pushFailure) : Effect.void,
+                  ),
+                ),
+        })),
       ),
   });
 
@@ -68,6 +75,7 @@ const useIngestor = <A, E, R>(
   use: (ingestor: IngestorService) => Effect.Effect<A, E, R>,
   options?: {
     readonly pushFailure?: IngestorError;
+    readonly closedStreams?: number;
   },
 ) =>
   Ingestor.use(use).pipe(
@@ -133,6 +141,50 @@ describe("Arrow Flight ingestor adapter", () => {
 
       expect(result).toEqual({ rows: 0, bytes: 0 });
       expect(yield* Ref.get(refs.pushed)).toEqual([]);
+    }),
+  );
+
+  it.effect("splits a batch that is too big for one message and keeps the row order", () =>
+    Effect.gen(function* () {
+      const refs = yield* makeTest;
+      const ids = Array.from({ length: 5 }, (_, index) => `${index}`.repeat(1024 * 1024));
+      const result = yield* useIngestor(refs, (ingestor) =>
+        ingestor.ingest({
+          resource: "products",
+          source: "backfill",
+          batch: { rows: ids.map((id) => ({ id, version: 1n })) },
+        }),
+      );
+
+      const batches = yield* Ref.get(refs.pushed);
+      const pushedIds = batches.map((batch) =>
+        Array.from({ length: batch.numRows }, (_, index) =>
+          String(batch.getChild("id")?.get(index)).slice(0, 1),
+        ),
+      );
+      expect(pushedIds).toEqual([["0", "1"], ["2"], ["3", "4"]]);
+      expect(result.rows).toBe(5);
+    }),
+  );
+
+  it.effect("opens a new stream when the current one ended", () =>
+    Effect.gen(function* () {
+      const refs = yield* makeTest;
+      const fiber = yield* useIngestor(
+        refs,
+        (ingestor) =>
+          ingestor.ingest({
+            resource: "products",
+            source: "changes",
+            batch: { rows: [{ id: "p1", version: 1n }] },
+          }),
+        { closedStreams: 1 },
+      ).pipe(Effect.forkChild);
+      yield* TestClock.adjust("1 second");
+      yield* Fiber.join(fiber);
+
+      expect(yield* Ref.get(refs.opened)).toHaveLength(2);
+      expect(yield* Ref.get(refs.pushed)).toHaveLength(1);
     }),
   );
 

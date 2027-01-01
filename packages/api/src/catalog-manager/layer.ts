@@ -45,7 +45,7 @@ export const make = Effect.fnUntraced(function* (
 
         return HttpClientResponse.schemaBodyJson(ErrorResponse)(response).pipe(
           Effect.map((body) => body.error),
-          Effect.catch(() => Effect.succeed(`Catalog request failed with HTTP ${response.status}`)),
+          Effect.orElseSucceed(() => `Catalog request failed with HTTP ${response.status}`),
           Effect.flatMap((message) =>
             Effect.fail(new CatalogManagerError({ message, status: response.status })),
           ),

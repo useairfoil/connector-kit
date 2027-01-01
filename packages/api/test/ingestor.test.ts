@@ -127,6 +127,7 @@ describe("Ingestor", () => {
 
         const error = yield* Effect.flip(Fiber.join(push));
         expect(error).toBeInstanceOf(IngestorError);
+        expect(error.closed).toBe(true);
       }),
     ),
   );

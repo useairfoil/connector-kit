@@ -17,9 +17,11 @@ import { IngestorError } from "./error";
 const textEncoder = new TextEncoder();
 const textDecoder = new TextDecoder();
 
-const Acknowledgement = Schema.Struct({
-  request_id: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)),
-});
+const Acknowledgement = Schema.fromJsonString(
+  Schema.Struct({
+    request_id: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)),
+  }),
+);
 
 const encodeJson = (value: unknown, message: string) =>
   Effect.try({
@@ -28,16 +30,9 @@ const encodeJson = (value: unknown, message: string) =>
   });
 
 const decodeAcknowledgement = (result: PutResult) =>
-  Effect.try({
-    try: () => JSON.parse(textDecoder.decode(result.appMetadata)),
-    catch: (cause) =>
-      new IngestorError({ message: "Ingestion acknowledgement was not valid JSON", cause }),
-  }).pipe(
-    Effect.flatMap(Schema.decodeUnknownEffect(Acknowledgement)),
-    Effect.mapError((cause) =>
-      cause instanceof IngestorError
-        ? cause
-        : new IngestorError({ message: "Ingestion acknowledgement was malformed", cause }),
+  Schema.decodeEffect(Acknowledgement)(textDecoder.decode(result.appMetadata)).pipe(
+    Effect.mapError(
+      (cause) => new IngestorError({ message: "Ingestion acknowledgement was malformed", cause }),
     ),
   );
 
@@ -59,9 +54,10 @@ export const make = Effect.fnUntraced(function* (
   // Keeps the first schema and request registration ordered across concurrent pushes.
   const lock = yield* Semaphore.make(1);
 
-  const failPending = (error: IngestorError) =>
+  const failPending = ({ message, cause, fenced }: IngestorError) =>
     lock.withPermit(
       Effect.gen(function* () {
+        const error = new IngestorError({ message, cause, fenced, closed: true });
         yield* Ref.set(terminalError, error);
         const deferreds = yield* Ref.getAndSet(pending, new Map());
         yield* Effect.forEach(deferreds.values(), (deferred) => Deferred.fail(deferred, error), {
