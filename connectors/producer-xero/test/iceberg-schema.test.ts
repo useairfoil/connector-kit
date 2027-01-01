@@ -1,0 +1,120 @@
+import { describe, expect, it } from "@effect/vitest";
+import * as Iceberg from "@useairfoil/connector-kit/iceberg";
+import { Effect } from "effect";
+
+import { tableSchemas } from "../src/tables";
+
+describe("producer-xero Iceberg schemas", () => {
+  it.effect("compiles every table with its key", () =>
+    Effect.gen(function* () {
+      const keys = yield* Effect.forEach(Object.entries(tableSchemas), ([name, schema]) =>
+        Iceberg.makeCreateTableRequest(schema, {
+          name,
+          location: `s3://warehouse/${name}`,
+        }).pipe(
+          Effect.map(({ schema }) =>
+            schema.fields
+              .filter((field) => schema["identifier-field-ids"]?.includes(field.id))
+              .map((field) => `${name}.${field.name}`),
+          ),
+        ),
+      );
+
+      expect(keys.flat()).toMatchInlineSnapshot(`
+        [
+          "organisation.OrganisationID",
+          "accounts.AccountID",
+          "contacts.ContactID",
+          "contact_groups.ContactGroupID",
+          "invoices.InvoiceID",
+          "credit_notes.CreditNoteID",
+          "payments.PaymentID",
+          "batch_payments.BatchPaymentID",
+          "overpayments.OverpaymentID",
+          "prepayments.PrepaymentID",
+          "bank_transactions.BankTransactionID",
+          "bank_transfers.BankTransferID",
+          "manual_journals.ManualJournalID",
+          "purchase_orders.PurchaseOrderID",
+          "quotes.QuoteID",
+          "repeating_invoices.RepeatingInvoiceID",
+          "linked_transactions.LinkedTransactionID",
+          "items.ItemID",
+          "tax_rates.TaxType",
+          "tracking_categories.TrackingCategoryID",
+          "currencies.Code",
+          "branding_themes.BrandingThemeID",
+          "users.UserID",
+          "budgets.BudgetID",
+          "history.id",
+          "attachments.AttachmentID",
+          "report_cells.id",
+          "aged_report_cells.id",
+          "tax_reports.id",
+          "ten_ninety_nine.id",
+          "assets.assetId",
+          "asset_types.assetTypeId",
+          "asset_settings.id",
+          "projects.projectId",
+          "project_tasks.taskId",
+          "project_time_entries.timeEntryId",
+          "project_users.userId",
+          "files.Id",
+          "folders.Id",
+          "file_associations.id",
+          "payroll_au_employees.EmployeeID",
+          "payroll_au_leave_applications.LeaveApplicationID",
+          "payroll_au_payroll_calendars.PayrollCalendarID",
+          "payroll_au_pay_runs.PayRunID",
+          "payroll_au_super_funds.SuperFundID",
+          "payroll_au_timesheets.TimesheetID",
+          "payroll_au_payslips.PayslipID",
+          "payroll_au_earnings_rates.EarningsRateID",
+          "payroll_au_deduction_types.DeductionTypeID",
+          "payroll_au_leave_types.LeaveTypeID",
+          "payroll_au_reimbursement_types.ReimbursementTypeID",
+          "payroll_au_settings.id",
+          "payroll_uk_employees.employeeID",
+          "payroll_uk_earnings_rates.earningsRateID",
+          "payroll_uk_deductions.deductionId",
+          "payroll_uk_leave_types.leaveTypeID",
+          "payroll_uk_reimbursements.reimbursementID",
+          "payroll_uk_pay_run_calendars.payrollCalendarID",
+          "payroll_uk_pay_runs.payRunID",
+          "payroll_uk_timesheets.timesheetID",
+          "payroll_uk_benefits.id",
+          "payroll_uk_earnings_orders.id",
+          "payroll_uk_payslips.paySlipID",
+          "payroll_uk_settings.id",
+          "payroll_uk_employee_tax.employeeID",
+          "payroll_uk_employee_leave.leaveID",
+          "payroll_uk_employee_leave_balances.id",
+          "payroll_uk_employee_leave_types.id",
+          "payroll_uk_employee_pay_templates.employeeID",
+          "payroll_uk_salary_and_wages.salaryAndWagesID",
+          "payroll_uk_statutory_leaves.statutoryLeaveID",
+          "payroll_nz_employees.employeeID",
+          "payroll_nz_earnings_rates.earningsRateID",
+          "payroll_nz_deductions.deductionId",
+          "payroll_nz_leave_types.leaveTypeID",
+          "payroll_nz_reimbursements.reimbursementID",
+          "payroll_nz_pay_run_calendars.payrollCalendarID",
+          "payroll_nz_pay_runs.payRunID",
+          "payroll_nz_timesheets.timesheetID",
+          "payroll_nz_statutory_deductions.id",
+          "payroll_nz_superannuations.id",
+          "payroll_nz_payslips.paySlipID",
+          "payroll_nz_settings.id",
+          "payroll_nz_employee_tax.employeeID",
+          "payroll_nz_employee_leave.leaveID",
+          "payroll_nz_employee_leave_balances.id",
+          "payroll_nz_employee_leave_types.id",
+          "payroll_nz_employee_pay_templates.employeeID",
+          "payroll_nz_salary_and_wages.salaryAndWagesID",
+          "payroll_nz_employee_opening_balances.id",
+          "payroll_nz_employee_working_patterns.payeeWorkingPatternID",
+        ]
+      `);
+    }),
+  );
+});
