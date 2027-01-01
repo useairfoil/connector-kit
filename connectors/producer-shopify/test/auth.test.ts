@@ -1,6 +1,7 @@
 import { describe, expect, it } from "@effect/vitest";
-import { Cause, Effect, Exit, Redacted, Ref } from "effect";
+import { Cause, Effect, Exit, Fiber, Redacted, Ref } from "effect";
 import { HttpClient, HttpClientError, HttpClientRequest, HttpClientResponse } from "effect/http";
+import { TestClock } from "effect/testing";
 
 import * as ShopifyAuth from "../src/api/auth";
 import * as ShopifyApiClient from "../src/api/client";
@@ -30,6 +31,14 @@ const jsonResponse = (request: HttpClientRequest.HttpClientRequest, body: unknow
 
 const makeAuth = (client: HttpClient.HttpClient) =>
   ShopifyAuth.make(authConfig).pipe(Effect.provideService(HttpClient.HttpClient, client));
+
+// Server and transport errors are retried, so move past the waits.
+const afterRetries = <A, E, R>(effect: Effect.Effect<A, E, R>) =>
+  Effect.gen(function* () {
+    const fiber = yield* Effect.forkChild(effect);
+    yield* TestClock.adjust("10 seconds");
+    return yield* Fiber.join(fiber);
+  });
 
 describe("Shopify client credentials", () => {
   it.effect("exchanges URL-encoded credentials and returns a redacted token", () =>
@@ -113,6 +122,7 @@ describe("Shopify client credentials", () => {
       ).pipe(
         Effect.flatMap((auth) => auth.get),
         Effect.flip,
+        afterRetries,
       );
       const transport = yield* makeAuth(
         HttpClient.make((request) =>
@@ -128,6 +138,7 @@ describe("Shopify client credentials", () => {
       ).pipe(
         Effect.flatMap((auth) => auth.get),
         Effect.exit,
+        afterRetries,
       );
 
       expect(malformed.reason).toBe("exchange_failed");
