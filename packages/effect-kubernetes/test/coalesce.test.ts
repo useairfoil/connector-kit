@@ -1,5 +1,5 @@
 import { describe, expect, it } from "@effect/vitest";
-import { Deferred, Effect, Ref } from "effect";
+import { Deferred, Duration, Effect, Ref } from "effect";
 import { TestClock } from "effect/testing";
 
 import { Coalesce } from "../src/operator";
@@ -50,6 +50,28 @@ describe("Coalesce", () => {
         yield* TestClock.adjust("1 millis");
 
         expect(yield* Ref.get(runs)).toBe(1);
+      }),
+    ),
+  );
+
+  it.effect("keeps one pending requeue per key", () =>
+    Effect.scoped(
+      Effect.gen(function* () {
+        const key = { namespace: "default", name: "one" };
+        const runs = yield* Ref.make(0);
+        const coalescer = yield* Coalesce.make({
+          run: () =>
+            Ref.update(runs, (n) => n + 1).pipe(Effect.as({ requeueAfter: Duration.minutes(1) })),
+        });
+
+        for (let i = 0; i < 3; i++) {
+          yield* coalescer.offer(key);
+          yield* TestClock.adjust("1 second");
+        }
+        expect(yield* Ref.get(runs)).toBe(3);
+        yield* TestClock.adjust("1 minute");
+
+        expect(yield* Ref.get(runs)).toBe(4);
       }),
     ),
   );

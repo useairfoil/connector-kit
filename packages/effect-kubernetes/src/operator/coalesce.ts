@@ -1,4 +1,4 @@
-import { Cause, Duration, Effect, Queue, Ref, Scope } from "effect";
+import { Cause, Duration, Effect, FiberMap, Queue, Ref, Scope } from "effect";
 
 import type { ResourceKey } from "./resource";
 
@@ -11,7 +11,7 @@ export interface RunResult {
 export interface Coalescer {
   /** Queues a key, or marks it dirty when it is already queued or running. */
   readonly offer: (key: ResourceKey) => Effect.Effect<void>;
-  /** Queues a key after a validated delay. */
+  /** Queues a key after a validated delay, replacing any delay already pending for it. */
   readonly offerAfter: (
     key: ResourceKey,
     delay: Duration.Input,
@@ -37,7 +37,7 @@ export const make = <R>(options: {
     if (!Number.isSafeInteger(concurrency) || concurrency < 1) {
       return yield* new Cause.IllegalArgumentError("concurrency must be a positive integer");
     }
-    const scope = yield* Effect.scope;
+    const timers = yield* FiberMap.make<string>();
     const states = yield* Ref.make(new Map<string, KeyState>());
     const queue = yield* Queue.unbounded<ResourceKey>();
     const failures = yield* Queue.unbounded<Cause.Cause<never>>();
@@ -73,7 +73,7 @@ export const make = <R>(options: {
           () => new Cause.IllegalArgumentError("delay must be non-negative and finite"),
         ),
         Effect.flatMap((duration) =>
-          Effect.sleep(duration).pipe(Effect.andThen(offer(key)), Effect.forkIn(scope)),
+          FiberMap.run(timers, keyId(key), Effect.sleep(duration).pipe(Effect.andThen(offer(key)))),
         ),
         Effect.asVoid,
       );
