@@ -1,9 +1,10 @@
 import { CatalogManager } from "@useairfoil/api";
-import { Duration, Effect, Option, Schema } from "effect";
+import { Array as Arr, Duration, Effect, Option, Predicate, Schema } from "effect";
 import { Command, Flag } from "effect/cli";
 
-import { retryCatalogRequest } from "../catalog/retry";
+import { isTransientStatus, retryCatalogRequest } from "../catalog/retry";
 import { ensureTable } from "../catalog/table";
+import { ConnectorError } from "../errors";
 import * as RuntimeConfig from "../runtime-config";
 
 export const catalogRetryFlags = {
@@ -25,6 +26,12 @@ export const catalogRetryFlags = {
     Flag.withDescription("Maximum retries per catalog request after the initial attempt"),
   ),
 };
+
+/** When the catalog itself is down, every other table would fail the same way. */
+const isCatalogFailure = ({ cause }: ConnectorError) =>
+  Predicate.hasProperty(cause, "status") &&
+  Predicate.isNumber(cause.status) &&
+  isTransientStatus(cause.status);
 
 /** Creates or verifies all bound tables without loading provider credentials. */
 export const makeSetupCommand = (schemas: Readonly<Record<string, Schema.Top>>) =>
@@ -57,17 +64,33 @@ export const makeSetupCommand = (schemas: Readonly<Record<string, Schema.Top>>) 
         const catalog = yield* retryCatalogRequest(manager.getIcebergCatalog(catalogId), retry);
 
         // Sequential setup avoids bursting the catalog's table-creation quota.
-        for (const resource of source.resources) {
-          const binding = tables[resource.name];
-          if (!binding) continue;
-          yield* ensureTable(resource.rowSchema, {
+        const failures = yield* Effect.forEach(source.resources, ({ name, rowSchema }) => {
+          const binding = tables[name];
+          if (!binding) return Effect.succeed([]);
+          const table = [...binding.namespace, binding.name].join(".");
+          return ensureTable(rowSchema, {
             catalog,
             identifier: binding,
             location: binding.location,
             retry,
             properties,
+          }).pipe(
+            Effect.andThen(Effect.logInfo(`Prepared ${table}`)),
+            Effect.as([]),
+            // One bad table doesn't stop the others. The command still fails at the end.
+            Effect.catchIf(
+              (error) => !isCatalogFailure(error),
+              (error) =>
+                Effect.logError(`Failed to prepare ${table}`, error).pipe(
+                  Effect.as([`${table}: ${error.message}`]),
+                ),
+            ),
+          );
+        }).pipe(Effect.map(Arr.flatten));
+        if (failures.length > 0) {
+          return yield* new ConnectorError({
+            message: `Failed to prepare ${failures.length} table(s). ${failures.join(" ")}`,
           });
-          yield* Effect.logInfo(`Prepared ${[...binding.namespace, binding.name].join(".")}`);
         }
       }),
   ).pipe(Command.withDescription("Create or verify the Iceberg tables in AIRFOIL_TABLE_BINDINGS"));
