@@ -4,6 +4,12 @@
 
 <!-- Start content -->
 
+## 0.1.3
+
+### Patch Changes
+
+- 30f95f3: Keep one pending requeue per key, so reconciles no longer pile up over time.
+
 ## 0.1.2
 
 Thu, 29 Oct 2026 08:35:20 GMT

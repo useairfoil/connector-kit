@@ -4,6 +4,12 @@
 
 <!-- Start content -->
 
+## 0.2.3
+
+### Patch Changes
+
+- 641ee4f: Test against storage engine 0.4.1.
+
 ## 0.2.2
 
 ### Patch Changes

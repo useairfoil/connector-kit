@@ -1,6 +1,6 @@
 {
   "name": "@useairfoil/producer-amplitude",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "repository": "useairfoil/connector-kit",
   "files": [
     "dist",

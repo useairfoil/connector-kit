@@ -4,6 +4,21 @@
 
 <!-- Start content -->
 
+## 0.4.1
+
+### Patch Changes
+
+- bccee8b: Reply to webhooks only after the engine has the rows.
+- Updated dependencies [841b389]
+- Updated dependencies [f0cc593]
+- Updated dependencies [587901c]
+- Updated dependencies [fee2ead]
+- Updated dependencies [65910ac]
+- Updated dependencies [65910ac]
+- Updated dependencies [841b389]
+- Updated dependencies [271b601]
+  - @useairfoil/connector-kit@0.15.1
+
 ## 0.4.0
 
 ### Minor Changes

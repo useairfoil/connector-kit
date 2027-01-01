@@ -4,6 +4,24 @@
 
 <!-- Start content -->
 
+## 0.6.1
+
+### Patch Changes
+
+- fee2ead: Remove personal data from the incident.io and Zendesk test recordings, add the missing auth and API version lines to the Polar, Shopify and Zendesk AGENTS.md files, and fix the Connector Kit README example.
+- 890441c: Read provider enums as strings, so a new value no longer stops a table.
+- 641ee4f: Use Effect's own `Retry-After` handling.
+- a86273f: Retry the token request.
+- Updated dependencies [841b389]
+- Updated dependencies [f0cc593]
+- Updated dependencies [587901c]
+- Updated dependencies [fee2ead]
+- Updated dependencies [65910ac]
+- Updated dependencies [65910ac]
+- Updated dependencies [841b389]
+- Updated dependencies [271b601]
+  - @useairfoil/connector-kit@0.15.1
+
 ## 0.6.0
 
 ### Minor Changes

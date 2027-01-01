@@ -4,6 +4,21 @@
 
 <!-- Start content -->
 
+## 0.15.1
+
+### Patch Changes
+
+- 841b389: Start changes from the saved backfill cutoff when no changes cursor is saved, so a restart loses no rows.
+- f0cc593: Answer `HEAD` and `GET` on webhook paths with `200`, so providers that check a webhook URL before saving it, such as Intercom, accept it.
+- 587901c: Let a webhook route suggest config values that the provider sends once, unsigned, when the customer makes the webhook, such as a signing secret. `start` reports them as a `webhook_config` notification, so the platform can show them to the customer and save them. The manifest webhook can also list setup `steps`.
+- fee2ead: Remove personal data from the incident.io and Zendesk test recordings, add the missing auth and API version lines to the Polar, Shopify and Zendesk AGENTS.md files, and fix the Connector Kit README example.
+- 65910ac: Split batches that are too big for one Arrow Flight message.
+- 65910ac: Open a new ingestion stream when the current one ends, such as after an engine restart.
+- 841b389: Try a failed source again every 5 minutes instead of stopping it until a restart.
+- 271b601: Set up the other tables when one fails, and report every failure at the end.
+- Updated dependencies [65910ac]
+  - @useairfoil/api@0.7.1
+
 ## 0.15.0
 
 ### Minor Changes

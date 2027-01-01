@@ -4,6 +4,23 @@
 
 <!-- Start content -->
 
+## 0.4.1
+
+### Patch Changes
+
+- fee2ead: Remove personal data from the incident.io and Zendesk test recordings, add the missing auth and API version lines to the Polar, Shopify and Zendesk AGENTS.md files, and fix the Connector Kit README example.
+- 641ee4f: Use Effect's own `Retry-After` handling.
+- bccee8b: Reply to webhooks only after the engine has the rows.
+- Updated dependencies [841b389]
+- Updated dependencies [f0cc593]
+- Updated dependencies [587901c]
+- Updated dependencies [fee2ead]
+- Updated dependencies [65910ac]
+- Updated dependencies [65910ac]
+- Updated dependencies [841b389]
+- Updated dependencies [271b601]
+  - @useairfoil/connector-kit@0.15.1
+
 ## 0.4.0
 
 ### Minor Changes
