@@ -20,6 +20,7 @@
   "scripts": {
     "build": "tsdown",
     "build:proto": "buf generate proto",
+    "test:ci": "vitest run",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

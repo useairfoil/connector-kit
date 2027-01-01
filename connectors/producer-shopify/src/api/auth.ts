@@ -1,5 +1,5 @@
 import { Auth } from "@useairfoil/connector-kit";
-import { Config, Context, Data, Duration, Effect, Layer, Redacted, Schema } from "effect";
+import { Config, Context, Data, Duration, Effect, Layer, Redacted, Schedule, Schema } from "effect";
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
 
 import type { ShopifyConnectionConfig } from "../manifest";
@@ -43,11 +43,16 @@ const decodeRejectedResponse = (
 ): Effect.Effect<ShopifyAuthErrorReason> =>
   HttpClientResponse.schemaBodyJson(ErrorResponseSchema)(response).pipe(
     Effect.map((body) => body.error),
-    Effect.catch(() => Effect.succeed<ShopifyAuthErrorReason>("exchange_failed")),
+    Effect.orElseSucceed(() => "exchange_failed" as const),
   );
 
 export const make = Effect.fnUntraced(function* (config: ShopifyConnectionConfig) {
-  const client = yield* HttpClient.HttpClient;
+  const client = (yield* HttpClient.HttpClient).pipe(
+    HttpClient.retryTransient({
+      schedule: Schedule.exponential("250 millis").pipe(Schedule.jittered),
+      times: 3,
+    }),
+  );
   const endpoint = `${shopUrl(config.shopDomain)}/admin/oauth/access_token`;
 
   return yield* Auth.makeTokenCache({

@@ -13,12 +13,10 @@ const CheckoutInputSchema = Schema.Struct({
   id: Schema.String.pipe(Schema.annotateKey({ description: "Unique checkout identifier." })),
   created_at: date("Time when the checkout was created."),
   modified_at: nullableDate("Time when the checkout was last changed."),
-  payment_processor: Schema.Literal("stripe").pipe(
+  payment_processor: Schema.String.pipe(
     Schema.annotateKey({ description: "Payment processor for the checkout." }),
   ),
-  status: Schema.Literals(["open", "expired", "confirmed", "succeeded", "failed"]).pipe(
-    Schema.annotateKey({ description: "Current checkout status." }),
-  ),
+  status: Schema.String.pipe(Schema.annotateKey({ description: "Current checkout status." })),
   expires_at: date("Time when the checkout expires."),
   amount: Schema.Int.pipe(
     Schema.annotateKey({ description: "Checkout amount in the smallest currency unit." }),
@@ -32,7 +30,7 @@ const CheckoutInputSchema = Schema.Struct({
   tax_amount: Schema.NullOr(Schema.Int).pipe(
     Schema.annotateKey({ description: "Tax in the smallest currency unit." }),
   ),
-  tax_behavior: Schema.NullOr(Schema.Literals(["inclusive", "exclusive"])).pipe(
+  tax_behavior: Schema.NullOr(Schema.String).pipe(
     Schema.annotateKey({ description: "How tax is applied." }),
   ),
   total_amount: Schema.Int.pipe(
@@ -99,14 +97,14 @@ const CheckoutInputSchema = Schema.Struct({
   allow_trial: Schema.NullOr(Schema.Boolean).pipe(
     Schema.annotateKey({ description: "Whether a trial can be used." }),
   ),
-  active_trial_interval: Schema.NullOr(Schema.Literals(["day", "week", "month", "year"])).pipe(
+  active_trial_interval: Schema.NullOr(Schema.String).pipe(
     Schema.annotateKey({ description: "Unit for the active trial." }),
   ),
   active_trial_interval_count: Schema.NullOr(Schema.Int).pipe(
     Schema.annotateKey({ description: "Number of active trial intervals." }),
   ),
   trial_end: nullableDate("Time when the trial ends."),
-  trial_interval: Schema.NullOr(Schema.Literals(["day", "week", "month", "year"])).pipe(
+  trial_interval: Schema.NullOr(Schema.String).pipe(
     Schema.annotateKey({ description: "Unit for the trial." }),
   ),
   trial_interval_count: Schema.NullOr(Schema.Int).pipe(

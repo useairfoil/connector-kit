@@ -435,6 +435,40 @@ describe("changes feed", () => {
     }),
   );
 
+  it.effect("starts from the oldest saved backfill cutoff when no cursor is saved", () =>
+    Effect.gen(function* () {
+      const fetched = yield* Deferred.make<CursorTypes.Value>();
+      const connector = Connector.define({
+        name: "test",
+        resources: [Products, Orders],
+        changes: Fetch.feed({
+          resources: [Products, Orders],
+          cursor: Cursor.string(),
+          fetch: ({ cursor }) =>
+            Deferred.succeed(fetched, cursor).pipe(Effect.andThen(Effect.never)),
+        }),
+      });
+
+      const cursor = yield* Effect.gen(function* () {
+        const store = yield* StateStore;
+        yield* store.setBackfillState("products", { cutoff: "2026-01-02", completed: true });
+        yield* store.setBackfillState("orders", { cutoff: "2026-01-01", completed: false });
+        yield* Effect.forkScoped(run(connector, { initialCutoff: "2026-01-05" }));
+        return yield* Deferred.await(fetched);
+      }).pipe(
+        Effect.scoped,
+        Effect.provide(
+          Layer.mergeAll(
+            StateStoreLayerMemory,
+            ingestorLayer(yield* Ref.make<ReadonlyArray<IngestOptions>>([])),
+          ),
+        ),
+      );
+
+      expect(cursor).toBe("2026-01-01");
+    }),
+  );
+
   it.effect("rejects a resource listed twice in the feed", () =>
     Effect.gen(function* () {
       const connector = Connector.define({

@@ -165,26 +165,6 @@ const verifyTable = (
       }),
   });
 
-/** Creates a table through the REST catalog, then checks the loaded schema. */
-export const createTable = (
-  schema: Schema.Top,
-  options: TableOptions,
-): Effect.Effect<TableSchema, ConnectorError> =>
-  Effect.gen(function* () {
-    const table = yield* compileTable(schema);
-    yield* options.catalog.createTable(
-      { namespace: options.identifier.namespace },
-      makeCreateRequest(table, {
-        name: options.identifier.name,
-        location: options.location,
-        properties: options.properties,
-      }),
-    );
-
-    const metadata = yield* options.catalog.loadTable(options.identifier);
-    return yield* verifyTable(metadata, table.schema);
-  }).pipe(Effect.mapError(tableError));
-
 /** Creates a missing table through an engine catalog and verifies its schema. */
 export const ensureTableFromEngine = (
   schema: Schema.Top,

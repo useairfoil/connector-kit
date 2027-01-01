@@ -2,7 +2,14 @@ import { describe, expect, it } from "@effect/vitest";
 import { Cause, Deferred, Effect, Exit, Fiber, Layer, Logger, Metric, Ref, Schema } from "effect";
 import { TestClock } from "effect/testing";
 
-import { Connector, Cursor, Fetch, Resource, type ResourceUpdate } from "../src/core";
+import {
+  Connector,
+  Cursor,
+  type CursorTypes,
+  Fetch,
+  Resource,
+  type ResourceUpdate,
+} from "../src/core";
 import { ConnectorError } from "../src/errors";
 import { identifier } from "../src/iceberg/annotations";
 import { run } from "../src/ingestion/engine";
@@ -722,7 +729,7 @@ describe("resource ingestion engine", () => {
     }).pipe(Effect.provideService(Metric.MetricRegistry, new Map())),
   );
 
-  it.effect("logs why a source was parked", () =>
+  it.effect("logs why a source failed", () =>
     Effect.gen(function* () {
       const errorWritten = yield* Deferred.make<void>();
       const logged: Array<ReadonlyArray<unknown>> = [];
@@ -768,7 +775,7 @@ describe("resource ingestion engine", () => {
 
       expect(
         logged
-          .filter(([message]) => message === "Connector source parked")
+          .filter(([message]) => message === "Connector source failed")
           .map(([message, error]) => [
             message,
             error instanceof ConnectorError ? error.message : error,
@@ -776,11 +783,96 @@ describe("resource ingestion engine", () => {
       ).toMatchInlineSnapshot(`
         [
           [
-            "Connector source parked",
+            "Connector source failed",
             "Provider returned 401: Invalid API Key",
           ],
         ]
       `);
+    }),
+  );
+
+  it.effect("starts changes from the saved backfill cutoff", () =>
+    Effect.gen(function* () {
+      const fetched = yield* Deferred.make<CursorTypes.Value>();
+      const resource = Resource.entity({
+        name: "products",
+        rowSchema: TestRowSchema,
+        version: "updatedAt",
+        check: Effect.void,
+        changes: Fetch.changes({
+          cursor: Cursor.string(),
+          fetch: ({ cursor }) =>
+            Deferred.succeed(fetched, cursor).pipe(Effect.andThen(Effect.never)),
+        }),
+      });
+      const connector = Connector.define({ name: "test", resources: [resource] });
+      const ingestedRef = yield* Ref.make<ReadonlyArray<IngestOptions>>([]);
+
+      const cursor = yield* Effect.gen(function* () {
+        const store = yield* StateStore;
+        // The first run saved a backfill page, but its changes never succeeded.
+        yield* store.setBackfillState("products", {
+          cutoff: "2026-01-01T00:00:00Z",
+          completed: true,
+        });
+        yield* Effect.forkScoped(run(connector, { initialCutoff: "2026-01-05T00:00:00Z" }));
+        return yield* Deferred.await(fetched);
+      }).pipe(
+        Effect.scoped,
+        Effect.provide(
+          runtimeLayer(
+            StateStoreLayerMemory,
+            makeIngestorLayer(ingestedRef, () => Effect.void),
+          ),
+        ),
+      );
+
+      expect(cursor).toBe("2026-01-01T00:00:00Z");
+    }),
+  );
+
+  it.effect("tries a failed source again and clears its error", () =>
+    Effect.gen(function* () {
+      const calls = yield* Ref.make(0);
+      const resource = Resource.entity({
+        name: "products",
+        rowSchema: TestRowSchema,
+        version: "updatedAt",
+        check: Effect.void,
+        changes: Fetch.changes({
+          cursor: Cursor.string(),
+          fetch: ({ cursor }) =>
+            Ref.updateAndGet(calls, (count) => count + 1).pipe(
+              Effect.flatMap((count) =>
+                count === 1
+                  ? Effect.fail(new ConnectorError({ message: "provider unavailable" }))
+                  : Effect.succeed({ cursor, rows: [], hasMore: false }),
+              ),
+            ),
+        }),
+      });
+      const connector = Connector.define({ name: "test", resources: [resource] });
+      const ingestedRef = yield* Ref.make<ReadonlyArray<IngestOptions>>([]);
+
+      const errors = yield* Effect.gen(function* () {
+        const store = yield* StateStore;
+        yield* Effect.forkScoped(run(connector, { initialCutoff: "2026-01-01T00:00:00Z" }));
+        yield* TestClock.adjust("1 minute");
+        const failed = yield* store.getResourceState("products");
+        yield* TestClock.adjust("5 minutes");
+        const recovered = yield* store.getResourceState("products");
+        return [failed?.lastError?.source, recovered?.lastError?.source];
+      }).pipe(
+        Effect.scoped,
+        Effect.provide(
+          runtimeLayer(
+            StateStoreLayerMemory,
+            makeIngestorLayer(ingestedRef, () => Effect.void),
+          ),
+        ),
+      );
+
+      expect(errors).toEqual(["changes", undefined]);
     }),
   );
 

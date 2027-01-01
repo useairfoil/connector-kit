@@ -1,4 +1,4 @@
-import { Array as Arr, DateTime, Effect, Layer, Order, Queue, Ref } from "effect";
+import { Array as Arr, DateTime, Effect, Layer, Order, Queue, Ref, Schedule } from "effect";
 import { HttpRouter, type HttpServer, HttpServerResponse } from "effect/http";
 import * as Observability from "effect/observability";
 
@@ -214,6 +214,8 @@ const bySavedAt = Order.mapInput(
   (state: NonNullable<ResourceState["changes"]>) => state.lastSuccessAt ?? "",
 );
 
+const byValue = Order.make<Cursor.Value>((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+
 const validateFeed = (connector: ConnectorDefinition, feed: ChangesFeed) =>
   Effect.forEach(feed.resources, (member, index) => {
     if (feed.resources.findIndex((item) => item.name === member.name) !== index) {
@@ -250,7 +252,8 @@ const initializeResourceState = (
   initialCutoff: Cursor.Value,
 ): ResourceState => ({
   ...existing,
-  changes: existing?.changes ?? { cursor: initialCutoff },
+  // Changes start where the backfill ends, also when they failed before a restart.
+  changes: existing?.changes ?? { cursor: existing?.backfill?.cutoff ?? initialCutoff },
   backfill: existing?.backfill ?? {
     cutoff: initialCutoff,
     completed: false,
@@ -271,38 +274,31 @@ const runResourceSources = (
   resource: ResourceDefinition,
   initialCutoff: Cursor.Value,
 ) => {
+  const annotations = { [Attr.connectorName]: connector.name, resource: resource.name };
+  // A failed status write can leave the metric behind, so every attempt sets it again.
+  const refreshStatus = refreshRuntimeStatus(connector, resource, initialCutoff);
   const runs = [
     resource.backfill
-      ? isolateSourceFailure(
-          runBackfill(connector, resource, initialCutoff),
-          connector,
-          resource,
-          "backfill",
+      ? refreshStatus.pipe(
+          Effect.andThen(runBackfill(connector, resource, initialCutoff)),
+          retryFailure("Connector source failed", { ...annotations, source: "backfill" }),
         )
       : Effect.void,
     resource.changes
-      ? isolateSourceFailure(
-          runChanges(connector, resource, initialCutoff),
-          connector,
-          resource,
-          "changes",
+      ? refreshStatus.pipe(
+          Effect.andThen(runChanges(connector, resource, initialCutoff)),
+          retryFailure("Connector source failed", { ...annotations, source: "changes" }),
         )
       : Effect.void,
   ];
 
   return initializeRuntimeStatus(connector, resource, initialCutoff).pipe(
+    Effect.tapError(() =>
+      Metrics.setSyncState({ connector: connector.name, resource: resource.name }, "error"),
+    ),
+    retryFailure("Connector resource initialization failed", annotations),
     Effect.andThen(Effect.all(runs, { concurrency: "unbounded" })),
     Effect.asVoid,
-    Effect.catch((error) =>
-      Metrics.setSyncState({ connector: connector.name, resource: resource.name }, "error").pipe(
-        Effect.andThen(Effect.logError("Connector resource initialization failed", error)),
-        Effect.annotateLogs({
-          [Attr.connectorName]: connector.name,
-          resource: resource.name,
-        }),
-        Effect.andThen(Effect.never),
-      ),
-    ),
   );
 };
 
@@ -328,25 +324,20 @@ const recordResourceError =
       ),
     );
 
-const isolateSourceFailure = <A, R>(
-  effect: Effect.Effect<A, ConnectorError, R>,
-  connector: ConnectorDefinition,
-  resource: ResourceDefinition,
-  source: StateSource,
-): Effect.Effect<A, never, R> =>
-  // Only typed source errors are isolated. Defects and interruption still stop the runtime.
-  effect.pipe(
-    Effect.catch((error) =>
-      Effect.logError("Connector source parked", error).pipe(
-        Effect.annotateLogs({
-          [Attr.connectorName]: connector.name,
-          resource: resource.name,
-          source,
-        }),
-        Effect.andThen(Effect.never),
+/**
+ * Tries a failed source again later, so an outage ends without a restart and other
+ * sources keep running. Only typed errors are retried. Defects and interruption
+ * still stop the runtime.
+ */
+const retryFailure =
+  (message: string, annotations: Record<string, unknown>) =>
+  <A, R>(effect: Effect.Effect<A, ConnectorError, R>): Effect.Effect<A, ConnectorError, R> =>
+    effect.pipe(
+      Effect.tapError((error) =>
+        Effect.logError(message, error).pipe(Effect.annotateLogs(annotations)),
       ),
-    ),
-  );
+      Effect.retry(Schedule.spaced("5 minutes")),
+    );
 
 const refreshRuntimeStatus = Effect.fnUntraced(function* (
   connector: ConnectorDefinition,
@@ -367,11 +358,7 @@ const initializeRuntimeStatus = Effect.fnUntraced(function* (
   resource: ResourceDefinition,
   initialCutoff: Cursor.Value,
 ) {
-  const state = yield* getInitializedState(resource.name, initialCutoff);
-  yield* Metrics.setSyncState(
-    { connector: connector.name, resource: resource.name },
-    deriveSyncState(connector, resource, state),
-  );
+  const state = yield* refreshRuntimeStatus(connector, resource, initialCutoff);
 
   if (resource.backfill) {
     yield* Metrics.setLastSuccessTimestamp(
@@ -534,7 +521,7 @@ const runChangesFeed = (
   connector: ConnectorDefinition,
   feed: ChangesFeed,
   initialCutoff: Cursor.Value,
-): Effect.Effect<void, never, StateStore | Ingestor> =>
+): Effect.Effect<void, ConnectorError, StateStore | Ingestor> =>
   Effect.gen(function* () {
     const store = yield* StateStore;
     const members = feed.resources;
@@ -557,6 +544,12 @@ const runChangesFeed = (
           ),
         );
 
+    yield* Effect.forEach(
+      members,
+      (resource) => refreshRuntimeStatus(connector, resource, initialCutoff),
+      { discard: true },
+    );
+
     while (true) {
       const states = yield* Effect.forEach(members, (resource) =>
         store.getResourceState(resource.name),
@@ -564,9 +557,12 @@ const runChangesFeed = (
       // A resource that was off has an older cursor. Resume from the oldest, so it
       // gets the changes it missed. The others read some changes again.
       const saved = states.flatMap((state) => (state?.changes ? [state.changes] : []));
+      const cutoffs = states.flatMap((state) => (state?.backfill ? [state.backfill.cutoff] : []));
       const cursor = Arr.isReadonlyArrayNonEmpty(saved)
         ? Arr.min(saved, bySavedAt).cursor
-        : initialCutoff;
+        : Arr.isReadonlyArrayNonEmpty(cutoffs)
+          ? Arr.min(cutoffs, byValue)
+          : initialCutoff;
       const result = yield* feed.fetch({ cursor, selected }).pipe(recordFeedError("fetch"));
 
       yield* Effect.forEach(
@@ -621,14 +617,8 @@ const runChangesFeed = (
       }
     }
   }).pipe(
-    // Only typed errors park the feed. Defects and interruption still stop the runtime.
-    Effect.catch((error) =>
-      Effect.logError("Connector changes feed parked", error).pipe(
-        Effect.annotateLogs({
-          [Attr.connectorName]: connector.name,
-          resources: feed.resources.map((resource) => resource.name).join(","),
-        }),
-        Effect.andThen(Effect.never),
-      ),
-    ),
+    retryFailure("Connector changes feed failed", {
+      [Attr.connectorName]: connector.name,
+      resources: feed.resources.map((resource) => resource.name).join(","),
+    }),
   );

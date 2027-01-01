@@ -1,5 +1,7 @@
 import * as Schema from "effect/Schema";
 
+import type { Refund } from "./row";
+
 import {
   GraphQLMoneyBagSchema,
   MoneyBagFields,
@@ -11,12 +13,6 @@ import {
   normalizeAmount,
   pageQuery,
 } from "../shared";
-import {
-  type Refund,
-  RestockTypeSchema,
-  TransactionKindSchema,
-  TransactionStatusSchema,
-} from "./row";
 
 const TransactionFields = `id kind status gateway test errorCode parentTransaction { id } createdAt processedAt amountSet { ${MoneyBagFields} }`;
 
@@ -70,8 +66,8 @@ export const RefundOrderAdjustmentsQuery = refundConnectionQuery(
 export const GraphQLRefundTransactionsSchema = connection(
   Schema.Struct({
     id: Schema.String,
-    kind: TransactionKindSchema,
-    status: TransactionStatusSchema,
+    kind: Schema.String,
+    status: Schema.String,
     gateway: Schema.NullOr(Schema.String),
     test: Schema.Boolean,
     errorCode: Schema.NullOr(Schema.String),
@@ -87,7 +83,7 @@ export const GraphQLRefundLineItemsSchema = connection(
     id: Schema.NullOr(Schema.String),
     lineItem: Schema.Struct({ id: Schema.String }),
     quantity: Schema.Int,
-    restockType: RestockTypeSchema,
+    restockType: Schema.String,
     location: idRef,
     subtotalSet: GraphQLMoneyBagSchema,
     totalTaxSet: GraphQLMoneyBagSchema,

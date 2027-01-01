@@ -1,5 +1,7 @@
 import * as Schema from "effect/Schema";
 
+import type { DiscountApplication, Order } from "./row";
+
 import {
   RestAddressSchema,
   RestAttributeSchema,
@@ -11,19 +13,8 @@ import {
   gid,
   normalizeAmount,
   splitTags,
-  upper,
+  UpperString,
 } from "../shared";
-import {
-  DiscountAllocationMethodSchema,
-  type DiscountApplication,
-  DiscountApplicationTypeSchema,
-  DiscountTargetSelectionSchema,
-  DiscountTargetTypeSchema,
-  DiscountValueTypeSchema,
-  OrderCancelReasonSchema,
-  OrderFinancialStatusSchema,
-  type Order,
-} from "./row";
 
 const nullableMoney = Schema.NullOr(RestMoneyBagSchema);
 
@@ -64,14 +55,14 @@ const RestLineItemSchema = Schema.Struct({
 });
 
 const RestDiscountApplicationSchema = Schema.Struct({
-  type: upper(DiscountApplicationTypeSchema),
+  type: UpperString,
   code: Schema.optional(Schema.NullOr(Schema.String)),
   title: Schema.optional(Schema.NullOr(Schema.String)),
   description: Schema.optional(Schema.NullOr(Schema.String)),
-  allocation_method: upper(DiscountAllocationMethodSchema),
-  target_selection: upper(DiscountTargetSelectionSchema),
-  target_type: upper(DiscountTargetTypeSchema),
-  value_type: upper(DiscountValueTypeSchema),
+  allocation_method: UpperString,
+  target_selection: UpperString,
+  target_type: UpperString,
+  value_type: UpperString,
   value: Schema.String,
 });
 
@@ -101,8 +92,8 @@ export const OrderWebhookPayloadSchema = Schema.Struct({
   duties_included: Schema.Boolean,
   estimated_taxes: Schema.Boolean,
   total_weight: Schema.NullOr(Schema.Int),
-  financial_status: Schema.NullOr(upper(OrderFinancialStatusSchema)),
-  cancel_reason: Schema.NullOr(upper(OrderCancelReasonSchema)),
+  financial_status: Schema.NullOr(UpperString),
+  cancel_reason: Schema.NullOr(UpperString),
   cancelled_at: Schema.NullOr(Schema.DateFromString),
   closed_at: Schema.NullOr(Schema.DateFromString),
   processed_at: Schema.DateFromString,

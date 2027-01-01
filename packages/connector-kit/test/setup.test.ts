@@ -39,6 +39,7 @@ const fixture = Effect.gen(function* () {
     args: string[] = [],
     schemas: Readonly<Record<string, Schema.Top>> = { events: Row, unused: Row },
     table = identifier,
+    otherTables: Readonly<Record<string, typeof identifier>> = {},
   ) =>
     Command.runWith(makeSetupCommand(schemas), { version: "1.0.0", renderErrors: false })(
       args,
@@ -49,7 +50,7 @@ const fixture = Effect.gen(function* () {
           ConfigProvider.fromUnknown({
             ENGINE_URI: uri,
             AIRFOIL_CATALOG: catalogId,
-            AIRFOIL_TABLE_BINDINGS: JSON.stringify({ events: table }),
+            AIRFOIL_TABLE_BINDINGS: JSON.stringify({ events: table, ...otherTables }),
           }),
         ),
       ),
@@ -106,8 +107,13 @@ describe("setup command", () => {
           version: Schema.BigInt,
           extra: Schema.String,
         }).pipe(Iceberg.identifier("id"));
-        const error = yield* run([], { events: changed }).pipe(Effect.flip);
+        const other = { ...identifier, name: "other" };
+        const error = yield* run([], { events: changed, other: Row }, identifier, { other }).pipe(
+          Effect.flip,
+        );
         expect(error.message).toContain("Table schema does not match");
+        // The table after the bad one is still created.
+        expect((yield* catalog.loadTable(other))["format-version"]).toBe(3);
         const after = yield* catalog.loadTable(identifier);
         expect(after["table-uuid"]).toBe(before["table-uuid"]);
         expect(getCurrentSchema(after)).toEqual(getCurrentSchema(before));

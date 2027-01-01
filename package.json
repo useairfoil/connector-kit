@@ -5,7 +5,7 @@
   "description": "Airfoil Typescript monorepo",
   "repository": {
     "type": "git",
-    "url": "https://github.com/usearifoil/connector-kit.git"
+    "url": "https://github.com/useairfoil/connector-kit.git"
   },
   "workspaces": [
     "connectors/*",

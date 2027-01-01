@@ -7,18 +7,8 @@ const RefundInputSchema = Schema.Struct({
   id: Schema.String.pipe(Schema.annotateKey({ description: "Unique refund identifier." })),
   created_at: date("Time when the refund was created."),
   modified_at: nullableDate("Time when the refund was last changed."),
-  status: Schema.Literals(["pending", "succeeded", "failed", "canceled"]).pipe(
-    Schema.annotateKey({ description: "Current refund status." }),
-  ),
-  reason: Schema.Literals([
-    "duplicate",
-    "fraudulent",
-    "customer_request",
-    "service_disruption",
-    "satisfaction_guarantee",
-    "dispute_prevention",
-    "other",
-  ]).pipe(Schema.annotateKey({ description: "Reason for the refund." })),
+  status: Schema.String.pipe(Schema.annotateKey({ description: "Current refund status." })),
+  reason: Schema.String.pipe(Schema.annotateKey({ description: "Reason for the refund." })),
   amount: Schema.Int.pipe(
     Schema.annotateKey({ description: "Refunded amount in the smallest currency unit." }),
   ),

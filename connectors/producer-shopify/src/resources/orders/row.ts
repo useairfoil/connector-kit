@@ -3,64 +3,24 @@ import * as Schema from "effect/Schema";
 
 import { address, attributes, discountAllocations, moneyBag, taxLines } from "../schemas/shared";
 
-export const OrderCancelReasonSchema = Schema.Literals([
-  "CUSTOMER",
-  "DECLINED",
-  "FRAUD",
-  "INVENTORY",
-  "STAFF",
-  "OTHER",
-]);
-
-export const OrderFinancialStatusSchema = Schema.Literals([
-  "PENDING",
-  "AUTHORIZED",
-  "PARTIALLY_PAID",
-  "PARTIALLY_REFUNDED",
-  "VOIDED",
-  "PAID",
-  "REFUNDED",
-  "EXPIRED",
-]);
-
-export const DiscountApplicationTypeSchema = Schema.Literals([
-  "DISCOUNT_CODE",
-  "MANUAL",
-  "AUTOMATIC",
-  "SCRIPT",
-]);
-
-// Shopify deprecated ONE but still returns it for older orders.
-export const DiscountAllocationMethodSchema = Schema.Literals(["ACROSS", "EACH", "ONE"]);
-
-export const DiscountTargetSelectionSchema = Schema.Literals(["ALL", "ENTITLED", "EXPLICIT"]);
-
-export const DiscountTargetTypeSchema = Schema.Literals(["LINE_ITEM", "SHIPPING_LINE"]);
-
-export const DiscountValueTypeSchema = Schema.Literals(["PERCENTAGE", "FIXED_AMOUNT"]);
-
 export const DiscountApplicationSchema = Schema.Struct({
   index: Schema.Int.pipe(
     Schema.annotateKey({ description: "Position used by discount allocations." }),
   ),
-  type: DiscountApplicationTypeSchema.pipe(
-    Schema.annotateKey({ description: "How the discount was applied." }),
-  ),
+  type: Schema.String.pipe(Schema.annotateKey({ description: "How the discount was applied." })),
   code: Schema.NullOr(Schema.String).pipe(Schema.annotateKey({ description: "Discount code." })),
   title: Schema.NullOr(Schema.String).pipe(Schema.annotateKey({ description: "Discount title." })),
   description: Schema.NullOr(Schema.String).pipe(
     Schema.annotateKey({ description: "Manual discount description." }),
   ),
-  allocationMethod: DiscountAllocationMethodSchema.pipe(
+  allocationMethod: Schema.String.pipe(
     Schema.annotateKey({ description: "How the value is split." }),
   ),
-  targetSelection: DiscountTargetSelectionSchema.pipe(
+  targetSelection: Schema.String.pipe(
     Schema.annotateKey({ description: "Which lines are targeted." }),
   ),
-  targetType: DiscountTargetTypeSchema.pipe(
-    Schema.annotateKey({ description: "Kind of lines targeted." }),
-  ),
-  valueType: DiscountValueTypeSchema.pipe(
+  targetType: Schema.String.pipe(Schema.annotateKey({ description: "Kind of lines targeted." })),
+  valueType: Schema.String.pipe(
     Schema.annotateKey({ description: "Whether the value is a percent." }),
   ),
   value: Schema.String.pipe(
@@ -216,10 +176,10 @@ export const OrderSchema = Schema.Struct({
   totalWeight: Schema.NullOr(Schema.Int).pipe(
     Schema.annotateKey({ description: "Total weight in grams." }),
   ),
-  displayFinancialStatus: Schema.NullOr(OrderFinancialStatusSchema).pipe(
+  displayFinancialStatus: Schema.NullOr(Schema.String).pipe(
     Schema.annotateKey({ description: "Payment status of the order." }),
   ),
-  cancelReason: Schema.NullOr(OrderCancelReasonSchema).pipe(
+  cancelReason: Schema.NullOr(Schema.String).pipe(
     Schema.annotateKey({ description: "Reason the order was cancelled." }),
   ),
   cancelledAt: Schema.NullOr(Schema.Date).pipe(
@@ -302,5 +262,3 @@ export const OrderSchema = Schema.Struct({
 export type Order = Schema.Schema.Type<typeof OrderSchema>;
 
 export type DiscountApplication = Schema.Schema.Type<typeof DiscountApplicationSchema>;
-
-export type DiscountApplicationType = Schema.Schema.Type<typeof DiscountApplicationTypeSchema>;

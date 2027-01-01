@@ -16,10 +16,8 @@ const DiscountInputSchema = Schema.Struct({
   code: Schema.NullOr(Schema.String).pipe(
     Schema.annotateKey({ description: "Code customers enter at checkout." }),
   ),
-  type: Schema.Literals(["fixed", "percentage"]).pipe(
-    Schema.annotateKey({ description: "Discount type." }),
-  ),
-  duration: Schema.Literals(["once", "forever", "repeating"]).pipe(
+  type: Schema.String.pipe(Schema.annotateKey({ description: "Discount type." })),
+  duration: Schema.String.pipe(
     Schema.annotateKey({ description: "How long the discount applies." }),
   ),
   duration_in_months: Schema.optional(Schema.NullOr(Schema.Int)).pipe(

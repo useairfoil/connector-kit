@@ -2,7 +2,16 @@ import type { RecordBatch, TypeMap } from "apache-arrow";
 import type { TableIdentifier } from "iceberg-js";
 
 import { CatalogManager, type Ingestor as EngineIngestor } from "@useairfoil/api";
-import { Config, Effect, Layer, Schedule, ScopedRef, Semaphore } from "effect";
+import {
+  Array as Arr,
+  Config,
+  Effect,
+  Layer,
+  Number as Num,
+  Schedule,
+  ScopedRef,
+  Semaphore,
+} from "effect";
 import { FetchHttpClient } from "effect/http";
 
 import type { TableSource } from "../core/types";
@@ -30,6 +39,24 @@ type PreparedTable = {
   readonly identifier: TableIdentifier;
   readonly encode: RowEncoder;
 };
+
+// The engine rejects messages over 4 MB. This leaves room for the message headers.
+const maxBatchBytes = 3 * 1024 * 1024;
+
+const encodeBatches = (
+  encode: RowEncoder,
+  rows: ReadonlyArray<object>,
+): Effect.Effect<ReadonlyArray<RecordBatch<TypeMap>>, ConnectorError> =>
+  encode(rows).pipe(
+    Effect.flatMap((encoded) => {
+      if (encoded.data.byteLength <= maxBatchBytes || rows.length === 1) {
+        return Effect.succeed([encoded]);
+      }
+      return Effect.forEach(Arr.splitAt(rows, Math.ceil(rows.length / 2)), (half) =>
+        encodeBatches(encode, half),
+      ).pipe(Effect.map(Arr.flatten));
+    }),
+  );
 
 const connectorError = (message: string, cause?: unknown) => new ConnectorError({ message, cause });
 
@@ -73,12 +100,12 @@ export const layerArrowFlight = <const Source extends TableSource>(
         );
         const reopening = yield* Semaphore.make(1);
 
-        // A fenced stream fails every push, so only the first push to see it opens a new one.
-        const reopen = (fenced: EngineIngestor.Ingestor) =>
+        // A closed stream fails every push, so only the first push to see it opens a new one.
+        const reopen = (closed: EngineIngestor.Ingestor) =>
           reopening.withPermit(
             ScopedRef.get(current).pipe(
               Effect.flatMap((ingestor) =>
-                ingestor === fenced ? ScopedRef.set(current, open) : Effect.void,
+                ingestor === closed ? ScopedRef.set(current, open) : Effect.void,
               ),
             ),
           );
@@ -91,11 +118,11 @@ export const layerArrowFlight = <const Source extends TableSource>(
                 ingestor
                   .push(batch)
                   .pipe(
-                    Effect.tapError((error) => (error.fenced ? reopen(ingestor) : Effect.void)),
+                    Effect.tapError((error) => (error.closed ? reopen(ingestor) : Effect.void)),
                   ),
               ),
               Effect.retry({
-                while: (error) => error.fenced ?? false,
+                while: (error) => error.closed ?? false,
                 times: 3,
                 schedule: Schedule.spaced("1 second"),
               }),
@@ -114,15 +141,13 @@ export const layerArrowFlight = <const Source extends TableSource>(
           if (!entry) return Effect.fail(connectorError(`Unknown resource ${resource}`));
           if (batch.rows.length === 0) return Effect.succeed({ rows: 0, bytes: 0 });
 
-          return entry
-            .encode(batch.rows)
-            .pipe(
-              Effect.flatMap((encoded) =>
-                entry
-                  .push(encoded)
-                  .pipe(Effect.as({ rows: batch.rows.length, bytes: encoded.data.byteLength })),
-              ),
-            );
+          return encodeBatches(entry.encode, batch.rows).pipe(
+            Effect.tap((batches) => Effect.forEach(batches, entry.push, { discard: true })),
+            Effect.map((batches) => ({
+              rows: batch.rows.length,
+              bytes: Num.sumAll(batches.map((encoded) => encoded.data.byteLength)),
+            })),
+          );
         },
       };
 

@@ -6,6 +6,10 @@ export type TableRetryOptions = {
   readonly times: number;
 };
 
+/** The catalog itself is failing, not one table. */
+export const isTransientStatus = (status: number | undefined) =>
+  status === 408 || status === 429 || (status !== undefined && status >= 500 && status <= 599);
+
 /** Retries transient catalog responses at the request boundary. */
 export const retryCatalogRequest = <A, E extends { readonly status?: number }, R>(
   request: Effect.Effect<A, E, R>,
@@ -17,9 +21,6 @@ export const retryCatalogRequest = <A, E extends { readonly status?: number }, R
         Effect.retry({
           schedule: Schedule.spaced(options.interval),
           times: options.times,
-          while: (error) =>
-            error.status === 408 ||
-            error.status === 429 ||
-            (error.status !== undefined && error.status >= 500 && error.status <= 599),
+          while: (error) => isTransientStatus(error.status),
         }),
       );

@@ -1,16 +1,5 @@
 import { ConnectorError, Metrics, Telemetry } from "@useairfoil/connector-kit";
-import {
-  Config,
-  Context,
-  Duration,
-  Effect,
-  Layer,
-  Option,
-  Predicate,
-  Redacted,
-  Schedule,
-  Schema,
-} from "effect";
+import { Config, Context, Duration, Effect, Layer, Option, Redacted, Schema } from "effect";
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
 import { RateLimiter } from "effect/persistence";
 
@@ -68,20 +57,11 @@ const statusError = (response: HttpClientResponse.HttpClientResponse, path: stri
     Effect.tapError((error) => Telemetry.annotateError("api_status", error)),
   );
 
-const isResponse = (value: unknown): value is HttpClientResponse.HttpClientResponse =>
-  Predicate.hasProperty(value, HttpClientResponse.TypeId);
-
 const retrySchedule = Metrics.retrySchedule({
   connector: manifest.name,
   baseDelay: retryBaseDelay,
   times: maxRetries,
-}).pipe(
-  Schedule.modifyDelay(({ input, duration }) => {
-    const retryAfter =
-      isResponse(input) && input.status === 429 ? Number(input.headers["retry-after"]) : Number.NaN;
-    return Effect.succeed(Number.isFinite(retryAfter) ? Duration.seconds(retryAfter) : duration);
-  }),
-);
+});
 
 export const make = Effect.fnUntraced(function* (config: Pick<ZendeskConfig, "subdomain">) {
   const auth = yield* ZendeskAuth.ZendeskAuth;

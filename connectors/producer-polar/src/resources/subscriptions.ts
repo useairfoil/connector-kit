@@ -11,22 +11,13 @@ const SubscriptionInputSchema = Schema.Struct({
     Schema.annotateKey({ description: "Subscription amount in the smallest currency unit." }),
   ),
   currency: Schema.String.pipe(Schema.annotateKey({ description: "Three-letter currency code." })),
-  recurring_interval: Schema.Literals(["day", "week", "month", "year"]).pipe(
+  recurring_interval: Schema.String.pipe(
     Schema.annotateKey({ description: "Unit used for recurring billing." }),
   ),
   recurring_interval_count: Schema.Int.pipe(
     Schema.annotateKey({ description: "Number of recurring billing intervals." }),
   ),
-  status: Schema.Literals([
-    "incomplete",
-    "incomplete_expired",
-    "trialing",
-    "active",
-    "past_due",
-    "canceled",
-    "unpaid",
-    "paused",
-  ]).pipe(Schema.annotateKey({ description: "Current subscription status." })),
+  status: Schema.String.pipe(Schema.annotateKey({ description: "Current subscription status." })),
   current_period_start: date("Start of the current billing period."),
   current_period_end: date("End of the current billing period."),
   current_meter_period_start: nullableDate("Start of the current metered period."),
@@ -60,18 +51,7 @@ const SubscriptionInputSchema = Schema.Struct({
   checkout_id: Schema.NullOr(Schema.String).pipe(
     Schema.annotateKey({ description: "Checkout that created the subscription." }),
   ),
-  customer_cancellation_reason: Schema.NullOr(
-    Schema.Literals([
-      "customer_service",
-      "low_quality",
-      "missing_features",
-      "switched_service",
-      "too_complex",
-      "too_expensive",
-      "unused",
-      "other",
-    ]),
-  ).pipe(
+  customer_cancellation_reason: Schema.NullOr(Schema.String).pipe(
     Schema.annotateKey({ description: "Reason selected when the subscription was canceled." }),
   ),
   customer_cancellation_comment: Schema.NullOr(Schema.String).pipe(

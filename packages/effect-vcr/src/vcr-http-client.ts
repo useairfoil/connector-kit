@@ -413,35 +413,23 @@ const makeVcrHttpClient = Effect.fnUntraced(function* (config: VcrConfig = {}) {
           .exists(name)
           .pipe(Effect.mapError((error) => toRequestError(request, error)));
 
-        if (!available) {
-          if (isCi) {
-            return yield* Effect.fail(
-              new HttpClientError.HttpClientError({
-                reason: new HttpClientError.TransportError({
-                  request,
-                  description: "VCR cassette missing in CI for auto mode",
-                }),
-              }),
-            );
-          }
-
-          return yield* record(
-            writeLock,
-            store,
-            request,
-            vcrRequest,
-            effect,
-            normalized,
-            name,
-            exportKey,
-          );
+        if (available) {
+          const cassette = yield* readCassetteExport(store, name, exportKey, request);
+          const entry = yield* findEntry(vcrRequest, cassette, normalized);
+          if (entry) return replayResponse(request, entry);
         }
 
-        const cassette = yield* readCassetteExport(store, name, exportKey, request);
-        const entry = yield* findEntry(vcrRequest, cassette, normalized);
-
-        if (entry) {
-          return replayResponse(request, entry);
+        if (isCi) {
+          return yield* Effect.fail(
+            new HttpClientError.HttpClientError({
+              reason: new HttpClientError.TransportError({
+                request,
+                description: available
+                  ? "VCR cassette has no entry for this request in CI for auto mode"
+                  : "VCR cassette missing in CI for auto mode",
+              }),
+            }),
+          );
         }
 
         return yield* record(

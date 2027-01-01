@@ -470,6 +470,38 @@ describe("auto mode in CI", () => {
   });
 });
 
+describe("auto mode in CI with an existing cassette", () => {
+  it.effect("fails when the request has no entry, and records nothing", () => {
+    const { layer: storeLayer, cassettes } = mockCassetteStoreLayer();
+    cassettes.set("auto-ci-entry.cassette", {
+      exports: { default: { meta: { createdAt: "x", version: "1" }, entries: {} } },
+    });
+    const vcrLayer = layer({ cassetteName: "auto-ci-entry", mode: "auto" }).pipe(
+      Layer.provide(
+        Layer.mergeAll(
+          storeLayer,
+          Layer.succeed(HttpClient.HttpClient)(makeLiveClient("live")),
+          NodeServices.layer,
+        ),
+      ),
+    );
+
+    return Effect.gen(function* () {
+      const client = yield* HttpClient.HttpClient;
+      const result = yield* Effect.exit(client.get("https://example.com/new"));
+
+      expect(Exit.isFailure(result)).toBe(true);
+      expect(cassettes.get("auto-ci-entry.cassette")?.exports.default?.entries).toEqual({});
+    }).pipe(
+      Effect.provide(
+        vcrLayer.pipe(
+          Layer.provide(ConfigProvider.layer(ConfigProvider.fromUnknown({ CI: true }))),
+        ),
+      ),
+    );
+  });
+});
+
 describe("ACK_DISABLE_VCR with vcr name", () => {
   it.effect("bypasses VCR in replay mode when vcrName is disabled", () => {
     const config: VcrConfig = {

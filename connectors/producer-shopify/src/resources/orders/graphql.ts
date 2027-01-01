@@ -1,5 +1,7 @@
 import * as Schema from "effect/Schema";
 
+import type { DiscountApplication, Order } from "./row";
+
 import {
   AddressFields,
   DiscountAllocationFields,
@@ -19,16 +21,6 @@ import {
   normalizeAmount,
   pageQuery,
 } from "../shared";
-import {
-  DiscountAllocationMethodSchema,
-  type DiscountApplication,
-  type DiscountApplicationType,
-  DiscountTargetSelectionSchema,
-  DiscountTargetTypeSchema,
-  type Order,
-  OrderCancelReasonSchema,
-  OrderFinancialStatusSchema,
-} from "./row";
 
 const LineItemFields = `
   id
@@ -202,9 +194,9 @@ export const GraphQLShippingLinesSchema = connection(
 
 const discountApplicationBase = {
   index: Schema.Int,
-  allocationMethod: DiscountAllocationMethodSchema,
-  targetSelection: DiscountTargetSelectionSchema,
-  targetType: DiscountTargetTypeSchema,
+  allocationMethod: Schema.String,
+  targetSelection: Schema.String,
+  targetType: Schema.String,
   value: Schema.Union([
     Schema.Struct({ __typename: Schema.Literal("MoneyV2"), amount: Schema.String }),
     Schema.Struct({
@@ -261,8 +253,8 @@ export const GraphQLOrderNodeSchema = Schema.Struct({
   dutiesIncluded: Schema.Boolean,
   estimatedTaxes: Schema.Boolean,
   totalWeight: Schema.NullOr(Schema.NumberFromString),
-  displayFinancialStatus: Schema.NullOr(OrderFinancialStatusSchema),
-  cancelReason: Schema.NullOr(OrderCancelReasonSchema),
+  displayFinancialStatus: Schema.NullOr(Schema.String),
+  cancelReason: Schema.NullOr(Schema.String),
   cancelledAt: Schema.NullOr(Schema.DateFromString),
   closedAt: Schema.NullOr(Schema.DateFromString),
   processedAt: Schema.DateFromString,
@@ -296,7 +288,7 @@ const discountApplicationType = {
   ManualDiscountApplication: "MANUAL",
   AutomaticDiscountApplication: "AUTOMATIC",
   ScriptDiscountApplication: "SCRIPT",
-} as const satisfies Record<string, DiscountApplicationType>;
+} as const;
 
 export const fromOrderNode = (
   node: GraphQLOrderNode,

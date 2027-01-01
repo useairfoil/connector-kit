@@ -89,7 +89,7 @@ export const makeWebhookRoute = (options: {
 
   return Webhook.route({
     path: webhookPath,
-    ackMode: "after-enqueue",
+    ackMode: "after-ingest",
     verify: ({ request, rawBody, payload }) =>
       Effect.gen(function* () {
         yield* verifySignature({

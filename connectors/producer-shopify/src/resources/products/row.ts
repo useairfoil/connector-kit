@@ -1,9 +1,9 @@
 import * as Iceberg from "@useairfoil/connector-kit/iceberg";
 import * as Schema from "effect/Schema";
 
-export const ProductStatusSchema = Schema.Literals(["ACTIVE", "ARCHIVED", "DRAFT", "UNLISTED"]);
+export const ProductStatusSchema = Schema.String;
 
-export const ProductVariantInventoryPolicySchema = Schema.Literals(["CONTINUE", "DENY"]);
+export const ProductVariantInventoryPolicySchema = Schema.String;
 
 const ProductImageSchema = Schema.Struct({
   url: Schema.String.pipe(Schema.annotateKey({ description: "URL of the image." })),

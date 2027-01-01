@@ -1,5 +1,7 @@
 import * as Schema from "effect/Schema";
 
+import type { Customer } from "./row";
+
 import {
   AddressFields,
   GraphQLAddressSchema,
@@ -9,15 +11,6 @@ import {
   normalizeAmount,
   pageQuery,
 } from "../shared";
-import {
-  ConsentCollectedFromSchema,
-  type Customer,
-  CustomerStateSchema,
-  EmailMarketingStateSchema,
-  MarketingOptInLevelSchema,
-  ProductSubscriberStatusSchema,
-  SmsMarketingStateSchema,
-} from "./row";
 
 const CustomerAddressNodeFields = `id ${AddressFields}`;
 
@@ -82,7 +75,7 @@ export const GraphQLCustomerNodeSchema = Schema.Struct({
   lastName: Schema.NullOr(Schema.String),
   displayName: Schema.String,
   note: Schema.NullOr(Schema.String),
-  state: CustomerStateSchema,
+  state: Schema.String,
   verifiedEmail: Schema.Boolean,
   taxExempt: Schema.Boolean,
   taxExemptions: Schema.Array(Schema.String),
@@ -91,23 +84,23 @@ export const GraphQLCustomerNodeSchema = Schema.Struct({
   numberOfOrders: Schema.NumberFromString,
   amountSpent: Schema.Struct({ amount: Schema.String, currencyCode: Schema.String }),
   lastOrder: Schema.NullOr(Schema.Struct({ id: Schema.String })),
-  productSubscriberStatus: ProductSubscriberStatusSchema,
+  productSubscriberStatus: Schema.String,
   dataSaleOptOut: Schema.Boolean,
   defaultEmailAddress: Schema.NullOr(
     Schema.Struct({
       emailAddress: Schema.String,
-      marketingState: EmailMarketingStateSchema,
-      marketingOptInLevel: Schema.NullOr(MarketingOptInLevelSchema),
+      marketingState: Schema.String,
+      marketingOptInLevel: Schema.NullOr(Schema.String),
       marketingUpdatedAt: Schema.NullOr(Schema.DateFromString),
     }),
   ),
   defaultPhoneNumber: Schema.NullOr(Schema.Struct({ phoneNumber: Schema.String })),
   smsMarketingConsent: Schema.NullOr(
     Schema.Struct({
-      marketingState: SmsMarketingStateSchema,
-      marketingOptInLevel: MarketingOptInLevelSchema,
+      marketingState: Schema.String,
+      marketingOptInLevel: Schema.String,
       consentUpdatedAt: Schema.NullOr(Schema.DateFromString),
-      consentCollectedFrom: Schema.NullOr(ConsentCollectedFromSchema),
+      consentCollectedFrom: Schema.NullOr(Schema.String),
     }),
   ),
   defaultAddress: Schema.NullOr(Schema.Struct({ id: Schema.String })),

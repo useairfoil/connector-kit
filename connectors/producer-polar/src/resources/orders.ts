@@ -14,14 +14,7 @@ const OrderInputSchema = Schema.Struct({
   id: Schema.String.pipe(Schema.annotateKey({ description: "Unique order identifier." })),
   created_at: date("Time when the order was created."),
   modified_at: nullableDate("Time when the order was last changed."),
-  status: Schema.Literals([
-    "draft",
-    "pending",
-    "paid",
-    "refunded",
-    "partially_refunded",
-    "void",
-  ]).pipe(Schema.annotateKey({ description: "Current order status." })),
+  status: Schema.String.pipe(Schema.annotateKey({ description: "Current order status." })),
   paid: Schema.Boolean.pipe(Schema.annotateKey({ description: "Whether the order is paid." })),
   subtotal_amount: Schema.Int.pipe(
     Schema.annotateKey({ description: "Subtotal in the smallest currency unit." }),
@@ -51,13 +44,9 @@ const OrderInputSchema = Schema.Struct({
     Schema.annotateKey({ description: "Tax that can still be refunded." }),
   ),
   currency: Schema.String.pipe(Schema.annotateKey({ description: "Three-letter currency code." })),
-  billing_reason: Schema.Literals([
-    "purchase",
-    "subscription_create",
-    "subscription_cycle",
-    "subscription_update",
-    "subscription_meter_cycle",
-  ]).pipe(Schema.annotateKey({ description: "Reason the order was created." })),
+  billing_reason: Schema.String.pipe(
+    Schema.annotateKey({ description: "Reason the order was created." }),
+  ),
   billing_name: Schema.NullOr(Schema.String).pipe(
     Schema.annotateKey({ description: "Name shown on the order billing details." }),
   ),
