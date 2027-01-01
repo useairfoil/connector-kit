@@ -16,7 +16,7 @@ const configLayer = ConfigProvider.layer(
   ConfigProvider.fromEnv().pipe(
     ConfigProvider.orElse(
       ConfigProvider.fromUnknown({
-        ZENDESK_SUBDOMAIN: "stealth-37618",
+        ZENDESK_SUBDOMAIN: "acme-demo",
         ZENDESK_CLIENT_ID: "zendesk-client-id-placeholder",
         ZENDESK_CLIENT_SECRET: "zendesk-client-secret-placeholder",
       }),

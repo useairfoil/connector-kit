@@ -36,9 +36,9 @@ written once, such as a catalog, in `src/demo/setup.ts`.
 | ------------------------- | -------- | -------------------------------------- |
 | `TEMPLATE_API_BASE_URL`   | no       | `https://jsonplaceholder.typicode.com` |
 | `TEMPLATE_API_TOKEN`      | no       | none                                   |
-| `TEMPLATE_WEBHOOK_SECRET` | no       | none                                   |
+| `TEMPLATE_WEBHOOK_SECRET` | yes      | none                                   |
 | `AIRFOIL_HTTP_PORT`       | no       | `8080`                                 |
 
-The webhook is `POST /webhooks/template`. Its signature check accepts every
-request because JSONPlaceholder has no webhooks. A real connector must replace
-this check.
+The webhook is `POST /webhooks/template`. Its signature check is an HMAC
+example, because JSONPlaceholder has no webhooks. A real connector must replace
+it with the provider's scheme.

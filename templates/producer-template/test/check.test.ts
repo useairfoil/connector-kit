@@ -1,5 +1,5 @@
-import { describe, expect, it } from "@effect/vitest";
-import { ConnectorApp, ConnectorError } from "@useairfoil/connector-kit";
+import { assert, describe, expect, it } from "@effect/vitest";
+import { ConnectorApp } from "@useairfoil/connector-kit";
 import { ConfigProvider, Effect, Layer, Ref } from "effect";
 
 import type { TemplateApiClientService } from "../src/api";
@@ -13,7 +13,6 @@ describe("producer-template configuration checks", () => {
     Effect.gen(function* () {
       const requests = yield* Ref.make<ReadonlyArray<{ path: string; limit: number }>>([]);
       const api: TemplateApiClientService = {
-        fetchJson: () => Effect.fail(new ConnectorError({ message: "Unexpected fetchJson" })),
         fetchList: (_schema, path, options) =>
           Ref.update(requests, (current) => [...current, { path, limit: options.limit }]).pipe(
             Effect.as({ items: [], hasMore: false }),
@@ -63,9 +62,26 @@ describe("producer-template configuration checks", () => {
         ConfigProvider.layer(
           ConfigProvider.fromUnknown({
             TEMPLATE_API_BASE_URL: "https://example.test",
+            TEMPLATE_WEBHOOK_SECRET: "secret",
           }),
         ),
       ),
     ),
+  );
+
+  it.effect("reads the newest page for changes and returns a time cursor", () =>
+    Effect.gen(function* () {
+      const [posts] = yield* TemplateConnector.resources.pipe(
+        Effect.provideService(TemplateApiClient.TemplateApiClient, {
+          fetchList: () => Effect.succeed({ items: [], hasMore: false }),
+        }),
+      );
+
+      assert(posts.changes !== undefined);
+      const result = yield* posts.changes.fetch({ cursor: "1970-01-01T00:00:00.000Z" });
+
+      expect(result.rows).toEqual([]);
+      expect(Number.isNaN(Date.parse(String(result.cursor)))).toBe(false);
+    }),
   );
 });

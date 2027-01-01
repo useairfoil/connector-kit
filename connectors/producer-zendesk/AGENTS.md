@@ -2,6 +2,7 @@
 
 - Auth: one OAuth client, client credentials grant, one account.
 - Webhooks: none.
+- API version: `/api/v2` in the URL.
 
 ## Rules
 
