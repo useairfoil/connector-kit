@@ -46,7 +46,7 @@ export const makeWebhookRoute = (options: {
     });
   return Webhook.route({
     path: webhookPath,
-    ackMode: "after-enqueue",
+    ackMode: "after-ingest",
     suggestConfig: (payload) =>
       "verification_token" in payload
         ? Option.some({
