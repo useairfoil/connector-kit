@@ -1,6 +1,6 @@
 {
   "name": "@useairfoil/flight",
-  "version": "0.4.9",
+  "version": "0.4.10",
   "repository": "useairfoil/connector-kit",
   "files": [
     "dist",

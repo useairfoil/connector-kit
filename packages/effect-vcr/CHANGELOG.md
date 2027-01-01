@@ -4,6 +4,12 @@
 
 <!-- Start content -->
 
+## 0.4.10
+
+### Patch Changes
+
+- f56339f: Fail on CI when a cassette has no entry for a request, instead of making a live request.
+
 ## 0.4.9
 
 ### Patch Changes

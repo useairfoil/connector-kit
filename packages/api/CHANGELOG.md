@@ -4,6 +4,14 @@
 
 <!-- Start content -->
 
+## 0.7.1
+
+### Patch Changes
+
+- 65910ac: Open a new ingestion stream when the current one ends, such as after an engine restart.
+- Updated dependencies [3aa7333]
+  - @useairfoil/flight@0.4.10
+
 ## 0.7.0
 
 ### Minor Changes

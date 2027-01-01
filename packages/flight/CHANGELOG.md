@@ -4,6 +4,12 @@
 
 <!-- Start content -->
 
+## 0.4.10
+
+### Patch Changes
+
+- 3aa7333: Decode dictionary columns from unaligned buffers.
+
 ## 0.4.9
 
 ### Patch Changes
