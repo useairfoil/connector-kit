@@ -69,16 +69,28 @@ jobs:
       fail-fast: false
       matrix:
         connector:
+          - producer-amplitude
+          - producer-attio
+          - producer-calcom
+          - producer-databuddy
           - producer-github
           - producer-google-analytics
+          - producer-google-calendar
+          - producer-google-search-console
           - producer-hubspot
+          - producer-ics
           - producer-incident-io
+          - producer-intercom
           - producer-linear
           - producer-meta-ads
+          - producer-mixpanel
+          - producer-notion
           - producer-polar
           - producer-salesforce
           - producer-shopify
           - producer-stripe
+          - producer-surveymonkey
+          - producer-xero
           - producer-zendesk
         platform:
           - name: linux/amd64
