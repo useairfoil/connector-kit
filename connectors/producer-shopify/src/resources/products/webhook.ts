@@ -1,13 +1,11 @@
 import * as Schema from "effect/Schema";
 
-import { gid, splitTags, upper } from "../shared";
+import { gid, splitTags, UpperString } from "../shared";
 import {
   type Product,
   type ProductFeaturedMedia,
   type ProductOption,
-  ProductStatusSchema,
   type ProductVariant,
-  ProductVariantInventoryPolicySchema,
 } from "./row";
 
 export const ProductWebhookImageSchema = Schema.Struct({
@@ -28,7 +26,7 @@ export const ProductWebhookVariantSchema = Schema.Struct({
   title: Schema.String,
   price: Schema.String,
   inventory_item_id: Schema.optionalKey(Schema.NullOr(Schema.Number)),
-  inventory_policy: upper(ProductVariantInventoryPolicySchema),
+  inventory_policy: UpperString,
   compare_at_price: Schema.NullOr(Schema.String),
   created_at: Schema.DateFromString,
   updated_at: Schema.DateFromString,
@@ -52,7 +50,7 @@ export const ProductWebhookPayloadSchema = Schema.Struct({
   options: Schema.Array(ProductWebhookOptionSchema),
   product_type: Schema.String,
   published_at: Schema.NullOr(Schema.DateFromString),
-  status: upper(ProductStatusSchema),
+  status: UpperString,
   tags: Schema.String,
   template_suffix: Schema.NullOr(Schema.String),
   title: Schema.String,

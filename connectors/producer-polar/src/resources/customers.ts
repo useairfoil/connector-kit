@@ -7,9 +7,7 @@ const CustomerInputSchema = Schema.Struct({
   id: Schema.String.pipe(Schema.annotateKey({ description: "Unique customer identifier." })),
   created_at: date("Time when the customer was created."),
   modified_at: nullableDate("Time when the customer was last changed."),
-  type: Schema.Literals(["individual", "team"]).pipe(
-    Schema.annotateKey({ description: "Customer account type." }),
-  ),
+  type: Schema.String.pipe(Schema.annotateKey({ description: "Customer account type." })),
   deleted_at: nullableDate("Time when the customer was deleted."),
   external_id: Schema.optional(Schema.NullOr(Schema.String)).pipe(
     Schema.annotateKey({ description: "Customer identifier from another system." }),

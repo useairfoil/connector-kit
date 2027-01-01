@@ -258,15 +258,4 @@ describe("producer-polar schemas", () => {
         `);
     }),
   );
-
-  it.effect("rejects undocumented checkout statuses", () =>
-    Effect.gen(function* () {
-      const result = yield* Schema.decodeUnknownEffect(CheckoutSchema)({
-        ...checkout,
-        status: "unknown",
-      }).pipe(Effect.match({ onFailure: () => false, onSuccess: () => true }));
-
-      expect(result).toBe(false);
-    }),
-  );
 });

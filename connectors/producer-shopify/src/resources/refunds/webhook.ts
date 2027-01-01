@@ -1,12 +1,8 @@
 import * as Schema from "effect/Schema";
 
-import { RestMoneyBagSchema, fromRest, gid, normalizeAmount, upper } from "../shared";
-import {
-  type Refund,
-  RestockTypeSchema,
-  TransactionKindSchema,
-  TransactionStatusSchema,
-} from "./row";
+import type { Refund } from "./row";
+
+import { RestMoneyBagSchema, fromRest, gid, normalizeAmount, UpperString } from "../shared";
 
 export const RefundWebhookPayloadSchema = Schema.Struct({
   id: Schema.Number,
@@ -18,8 +14,8 @@ export const RefundWebhookPayloadSchema = Schema.Struct({
   transactions: Schema.Array(
     Schema.Struct({
       admin_graphql_api_id: Schema.String,
-      kind: upper(TransactionKindSchema),
-      status: upper(TransactionStatusSchema),
+      kind: UpperString,
+      status: UpperString,
       amount: Schema.String,
       currency: Schema.String,
       gateway: Schema.NullOr(Schema.String),
@@ -35,7 +31,7 @@ export const RefundWebhookPayloadSchema = Schema.Struct({
       id: Schema.Number,
       line_item_id: Schema.Number,
       quantity: Schema.Int,
-      restock_type: upper(RestockTypeSchema),
+      restock_type: UpperString,
       location_id: Schema.NullOr(Schema.Number),
       subtotal_set: RestMoneyBagSchema,
       total_tax_set: RestMoneyBagSchema,

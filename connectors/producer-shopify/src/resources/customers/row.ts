@@ -3,42 +3,6 @@ import * as Schema from "effect/Schema";
 
 import { address } from "../schemas/shared";
 
-export const CustomerStateSchema = Schema.Literals(["DECLINED", "DISABLED", "ENABLED", "INVITED"]);
-
-export const EmailMarketingStateSchema = Schema.Literals([
-  "INVALID",
-  "NOT_SUBSCRIBED",
-  "PENDING",
-  "REDACTED",
-  "SUBSCRIBED",
-  "UNSUBSCRIBED",
-]);
-
-export const SmsMarketingStateSchema = Schema.Literals([
-  "NOT_SUBSCRIBED",
-  "PENDING",
-  "SUBSCRIBED",
-  "UNSUBSCRIBED",
-  "REDACTED",
-]);
-
-export const MarketingOptInLevelSchema = Schema.Literals([
-  "SINGLE_OPT_IN",
-  "CONFIRMED_OPT_IN",
-  "UNKNOWN",
-]);
-
-export const ConsentCollectedFromSchema = Schema.Literals(["SHOPIFY", "OTHER"]);
-
-export const ProductSubscriberStatusSchema = Schema.Literals([
-  "ACTIVE",
-  "CANCELLED",
-  "EXPIRED",
-  "FAILED",
-  "NEVER_SUBSCRIBED",
-  "PAUSED",
-]);
-
 export const CustomerAddressSchema = Schema.Struct({
   id: Schema.String.pipe(Schema.annotateKey({ description: "Unique address identifier." })),
   ...address.fields,
@@ -57,10 +21,10 @@ export const CustomerSchema = Schema.Struct({
   email: Schema.NullOr(Schema.String).pipe(
     Schema.annotateKey({ description: "Default email address." }),
   ),
-  emailMarketingState: Schema.NullOr(EmailMarketingStateSchema).pipe(
+  emailMarketingState: Schema.NullOr(Schema.String).pipe(
     Schema.annotateKey({ description: "Email marketing consent state." }),
   ),
-  emailMarketingOptInLevel: Schema.NullOr(MarketingOptInLevelSchema).pipe(
+  emailMarketingOptInLevel: Schema.NullOr(Schema.String).pipe(
     Schema.annotateKey({ description: "Email marketing opt-in level." }),
   ),
   emailMarketingUpdatedAt: Schema.NullOr(Schema.Date).pipe(
@@ -69,22 +33,22 @@ export const CustomerSchema = Schema.Struct({
   phone: Schema.NullOr(Schema.String).pipe(
     Schema.annotateKey({ description: "Default phone number." }),
   ),
-  smsMarketingState: Schema.NullOr(SmsMarketingStateSchema).pipe(
+  smsMarketingState: Schema.NullOr(Schema.String).pipe(
     Schema.annotateKey({ description: "SMS marketing consent state." }),
   ),
-  smsMarketingOptInLevel: Schema.NullOr(MarketingOptInLevelSchema).pipe(
+  smsMarketingOptInLevel: Schema.NullOr(Schema.String).pipe(
     Schema.annotateKey({ description: "SMS marketing opt-in level." }),
   ),
   smsMarketingUpdatedAt: Schema.NullOr(Schema.Date).pipe(
     Schema.annotateKey({ description: "Time when SMS marketing consent last changed." }),
   ),
-  smsMarketingCollectedFrom: Schema.NullOr(ConsentCollectedFromSchema).pipe(
+  smsMarketingCollectedFrom: Schema.NullOr(Schema.String).pipe(
     Schema.annotateKey({ description: "Where SMS marketing consent was collected." }),
   ),
   note: Schema.NullOr(Schema.String).pipe(
     Schema.annotateKey({ description: "Merchant note about the customer." }),
   ),
-  state: CustomerStateSchema.pipe(Schema.annotateKey({ description: "Customer account state." })),
+  state: Schema.String.pipe(Schema.annotateKey({ description: "Customer account state." })),
   verifiedEmail: Schema.Boolean.pipe(
     Schema.annotateKey({ description: "Whether the email address is verified." }),
   ),
@@ -110,7 +74,7 @@ export const CustomerSchema = Schema.Struct({
   lastOrderId: Schema.NullOr(Schema.String).pipe(
     Schema.annotateKey({ description: "Most recent order identifier." }),
   ),
-  productSubscriberStatus: Schema.NullOr(ProductSubscriberStatusSchema).pipe(
+  productSubscriberStatus: Schema.NullOr(Schema.String).pipe(
     Schema.annotateKey({ description: "Subscription status for products." }),
   ),
   dataSaleOptOut: Schema.NullOr(Schema.Boolean).pipe(

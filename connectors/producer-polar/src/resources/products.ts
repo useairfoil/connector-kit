@@ -3,14 +3,10 @@ import { Option, Schema } from "effect";
 
 import { MetadataJsonSchema, date, nullableDate } from "./shared";
 
-const intervalLiterals = ["day", "week", "month", "year"] as const;
-
-const tierTypeLiterals = ["volume", "graduated"] as const;
-
 const PriceTiersJsonSchema = Schema.flip(
   Schema.fromJsonString(
     Schema.Struct({
-      type: Schema.Literals(tierTypeLiterals),
+      type: Schema.String,
       tiers: Schema.Array(
         Schema.Struct({
           bound: Schema.optional(Schema.NullOr(Schema.Int)),
@@ -24,7 +20,7 @@ const PriceTiersJsonSchema = Schema.flip(
 const SeatTiersJsonSchema = Schema.flip(
   Schema.fromJsonString(
     Schema.Struct({
-      seat_tier_type: Schema.optional(Schema.Literals(tierTypeLiterals)),
+      seat_tier_type: Schema.optional(Schema.String),
       tiers: Schema.Array(
         Schema.Struct({
           min_seats: Schema.Int,
@@ -42,26 +38,19 @@ export const ProductPriceSchema = Schema.Struct({
   id: Schema.String.pipe(Schema.annotateKey({ description: "Unique price identifier." })),
   created_at: date("Time when the price was created."),
   modified_at: nullableDate("Time when the price was last changed."),
-  amount_type: Schema.Literals([
-    "fixed",
-    "custom",
-    "seat_based",
-    "unit_based",
-    "metered_unit",
-    "metered_tiers",
-  ]).pipe(Schema.annotateKey({ description: "How the price amount is set." })),
+  amount_type: Schema.String.pipe(
+    Schema.annotateKey({ description: "How the price amount is set." }),
+  ),
   price_currency: Schema.String.pipe(
     Schema.annotateKey({ description: "Three-letter currency code." }),
   ),
   is_archived: Schema.Boolean.pipe(
     Schema.annotateKey({ description: "Whether the price is archived." }),
   ),
-  tax_behavior: Schema.NullOr(Schema.Literals(["location", "inclusive", "exclusive"])).pipe(
+  tax_behavior: Schema.NullOr(Schema.String).pipe(
     Schema.annotateKey({ description: "How tax is applied." }),
   ),
-  source: Schema.Literals(["catalog", "ad_hoc"]).pipe(
-    Schema.annotateKey({ description: "Where the price came from." }),
-  ),
+  source: Schema.String.pipe(Schema.annotateKey({ description: "Where the price came from." })),
   price_amount: Schema.optional(Schema.NullOr(Schema.Int)).pipe(
     Schema.annotateKey({ description: "Fixed price in the smallest currency unit." }),
   ),
@@ -105,7 +94,7 @@ const ProductInputSchema = Schema.Struct({
   description: Schema.NullOr(Schema.String).pipe(
     Schema.annotateKey({ description: "Product description." }),
   ),
-  visibility: Schema.Literals(["draft", "private", "public"]).pipe(
+  visibility: Schema.String.pipe(
     Schema.annotateKey({ description: "Where the product is shown." }),
   ),
   is_recurring: Schema.Boolean.pipe(
@@ -114,19 +103,19 @@ const ProductInputSchema = Schema.Struct({
   is_archived: Schema.Boolean.pipe(
     Schema.annotateKey({ description: "Whether the product is archived." }),
   ),
-  recurring_interval: Schema.NullOr(Schema.Literals(intervalLiterals)).pipe(
+  recurring_interval: Schema.NullOr(Schema.String).pipe(
     Schema.annotateKey({ description: "Unit used for recurring billing." }),
   ),
   recurring_interval_count: Schema.NullOr(Schema.Int).pipe(
     Schema.annotateKey({ description: "Number of recurring billing intervals." }),
   ),
-  trial_interval: Schema.NullOr(Schema.Literals(intervalLiterals)).pipe(
+  trial_interval: Schema.NullOr(Schema.String).pipe(
     Schema.annotateKey({ description: "Unit for the trial." }),
   ),
   trial_interval_count: Schema.NullOr(Schema.Int).pipe(
     Schema.annotateKey({ description: "Number of trial intervals." }),
   ),
-  meter_interval: Schema.optional(Schema.NullOr(Schema.Literals(intervalLiterals))).pipe(
+  meter_interval: Schema.optional(Schema.NullOr(Schema.String)).pipe(
     Schema.annotateKey({ description: "Unit used for metered billing." }),
   ),
   meter_interval_count: Schema.optional(Schema.NullOr(Schema.Int)).pipe(

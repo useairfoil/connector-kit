@@ -216,8 +216,7 @@ export const fromGraphQL = {
 };
 
 // Webhooks send enum values in lower case.
-export const upper = <const L extends ReadonlyArray<string>>(literals: Schema.Literals<L>) =>
-  Schema.String.pipe(Schema.decode(SchemaTransformation.toUpperCase()), Schema.decodeTo(literals));
+export const UpperString = Schema.String.pipe(Schema.decode(SchemaTransformation.toUpperCase()));
 
 export const PageInfoFields = `pageInfo { hasNextPage endCursor }`;
 

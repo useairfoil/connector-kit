@@ -3,33 +3,6 @@ import * as Schema from "effect/Schema";
 
 import { moneyBag } from "../schemas/shared";
 
-export const TransactionKindSchema = Schema.Literals([
-  "SALE",
-  "CAPTURE",
-  "AUTHORIZATION",
-  "VOID",
-  "REFUND",
-  "CHANGE",
-  "EMV_AUTHORIZATION",
-  "SUGGESTED_REFUND",
-]);
-
-export const TransactionStatusSchema = Schema.Literals([
-  "SUCCESS",
-  "FAILURE",
-  "PENDING",
-  "ERROR",
-  "AWAITING_RESPONSE",
-  "UNKNOWN",
-]);
-
-export const RestockTypeSchema = Schema.Literals([
-  "RETURN",
-  "CANCEL",
-  "LEGACY_RESTOCK",
-  "NO_RESTOCK",
-]);
-
 export const RefundSchema = Schema.Struct({
   id: Schema.String.pipe(Schema.annotateKey({ description: "Unique refund identifier." })),
   legacyResourceId: Schema.String.pipe(
@@ -47,8 +20,8 @@ export const RefundSchema = Schema.Struct({
   transactions: Schema.Array(
     Schema.Struct({
       id: Schema.String.pipe(Schema.annotateKey({ description: "Unique transaction identifier." })),
-      kind: TransactionKindSchema.pipe(Schema.annotateKey({ description: "Kind of transaction." })),
-      status: TransactionStatusSchema.pipe(
+      kind: Schema.String.pipe(Schema.annotateKey({ description: "Kind of transaction." })),
+      status: Schema.String.pipe(
         Schema.annotateKey({ description: "Status reported for the transaction." }),
       ),
       amount: Schema.String.pipe(
@@ -86,7 +59,7 @@ export const RefundSchema = Schema.Struct({
         Schema.annotateKey({ description: "Refunded order line item identifier." }),
       ),
       quantity: Schema.Int.pipe(Schema.annotateKey({ description: "Quantity refunded." })),
-      restockType: RestockTypeSchema.pipe(
+      restockType: Schema.String.pipe(
         Schema.annotateKey({ description: "How the items were restocked." }),
       ),
       locationId: Schema.NullOr(Schema.String).pipe(
