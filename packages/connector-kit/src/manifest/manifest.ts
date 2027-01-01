@@ -11,6 +11,8 @@ export type WebhookSetup = {
     readonly types: ReadonlyArray<string>;
   }>;
   readonly documentationUrl?: string;
+  /** Setup steps in the provider, shown next to the webhook URL. */
+  readonly steps?: ReadonlyArray<string>;
 };
 
 /** Browser-safe connector metadata consumed by the platform and runtime adapters. */

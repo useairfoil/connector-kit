@@ -1,4 +1,4 @@
-import type { Duration, Effect, Schema } from "effect";
+import type { Duration, Effect, Option, Schema } from "effect";
 import type { HttpRouter, HttpServerRequest, HttpServerResponse } from "effect/http";
 
 import type { ConnectorError } from "../errors";
@@ -245,6 +245,13 @@ export type WebhookRoute<
   verify?(
     context: Pick<WebhookRouteContext<Resources, Payload>, "request" | "rawBody" | "payload">,
   ): Effect.Effect<boolean, ConnectorError>;
+  /**
+   * Reads config values that the provider sends once, unsigned, when the
+   * customer makes the webhook, such as a signing secret. Keys are the
+   * connector's config field names. The connector reports them to the platform
+   * instead of handling the request, so the customer can save them.
+   */
+  suggestConfig?(payload: Payload): Option.Option<Readonly<Record<string, string>>>;
   readonly schema: Schema.Decoder<Payload>;
   handler(
     context: WebhookRouteContext<Resources, Payload>,

@@ -1,5 +1,5 @@
 import { NodeHttpServer } from "@effect/platform-node";
-import { DateTime, Effect } from "effect";
+import { Config, DateTime, Effect, Layer } from "effect";
 import { HttpRouter } from "effect/http";
 import { createServer } from "node:http";
 
@@ -7,6 +7,8 @@ import type { ConnectorDefinition } from "../core";
 import type { Cursor } from "../core/types";
 
 import { run as runIngestion } from "../ingestion";
+import { PlatformRuntimeKey } from "../runtime-config";
+import { Notifier, notifierLayer } from "./notifier";
 
 export type App = ConnectorDefinition;
 
@@ -24,6 +26,7 @@ export const start = (app: App, options: StartOptions) =>
     const initialCutoff =
       options.initialCutoff ?? (yield* DateTime.now.pipe(Effect.map(DateTime.formatIso)));
     const routes = app.webhooks?.map((route) => route.path) ?? [];
+    const { notify } = yield* Notifier;
 
     yield* Effect.logInfo("webhook server ready").pipe(
       Effect.annotateLogs({ port: options.port, routes }),
@@ -37,6 +40,14 @@ export const start = (app: App, options: StartOptions) =>
         metricsPath: options.metricsPath,
         statusPath: options.statusPath,
         disableHttpLogger: options.disableHttpLogger ?? true,
+        suggestConfig: (values) => notify({ _tag: "webhook_config", values }),
       },
     }).pipe(Effect.provide(NodeHttpServer.layer(createServer, { port: options.port })));
-  });
+  }).pipe(
+    Effect.provide(
+      Config.option(Config.URL(PlatformRuntimeKey.notifierUrl)).pipe(
+        Effect.map(notifierLayer),
+        Layer.unwrap,
+      ),
+    ),
+  );

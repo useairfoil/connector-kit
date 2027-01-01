@@ -1,4 +1,4 @@
-import { Cause, Context, DateTime, Effect, Queue, Ref, Schema } from "effect";
+import { Cause, Context, DateTime, Effect, Option, Queue, Ref, Schema } from "effect";
 import { HttpRouter, HttpServerRequest, HttpServerResponse } from "effect/http";
 
 import type {
@@ -108,6 +108,9 @@ type RouterOptions = {
   /** Events for other resources are skipped. */
   readonly resourceNames: ReadonlyArray<string>;
   readonly webhooks?: Ref.Ref<ReadonlyArray<WebhookStatus>>;
+  readonly suggestConfig?: (
+    values: Readonly<Record<string, string>>,
+  ) => Effect.Effect<void, ConnectorError>;
 };
 
 const makeHandler = (route: WebhookRoute, options: RouterOptions) =>
@@ -169,6 +172,16 @@ const makeHandler = (route: WebhookRoute, options: RouterOptions) =>
         outcome: "invalid_payload",
       });
       return badRequest(payloadResult.message);
+    }
+
+    const suggested = route.suggestConfig?.(payloadResult.value) ?? Option.none();
+    if (Option.isSome(suggested)) {
+      return yield* (options.suggestConfig?.(suggested.value) ?? Effect.void).pipe(
+        Effect.match({
+          onFailure: () => HttpServerResponse.empty({ status: 503 }),
+          onSuccess: () => HttpServerResponse.empty({ status: 200 }),
+        }),
+      );
     }
 
     const response = yield* Effect.withSpan(
