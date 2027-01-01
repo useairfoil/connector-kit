@@ -4,7 +4,6 @@ import { HttpClient, HttpClientRequest } from "effect/http";
 
 import { manifest, type ShopifyConnectionConfig } from "../manifest";
 import * as ShopifyAuth from "./auth";
-import { retrySchedule } from "./http";
 
 // Keep this version aligned with the queries and webhook schemas.
 export const SHOPIFY_API_VERSION = "2026-07";
@@ -73,7 +72,11 @@ export const make = Effect.fnUntraced(function* (config: ShopifyConnectionConfig
     ),
     HttpClient.mapRequest(HttpClientRequest.acceptJson),
     HttpClient.retryTransient({
-      schedule: retrySchedule({ maxRetries, baseDelay: retryBaseDelay }),
+      schedule: Metrics.retrySchedule({
+        connector: manifest.name,
+        baseDelay: retryBaseDelay,
+        times: maxRetries,
+      }),
     }),
   );
   const endpoint = `${ShopifyAuth.shopUrl(config.shopDomain)}/admin/api/${SHOPIFY_API_VERSION}/graphql.json`;

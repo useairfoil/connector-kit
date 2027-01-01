@@ -1,6 +1,6 @@
 # Airfoil testing
 
-This package provides an Effect layer to spin up the Airfoir storage engine and
+This package provides an Effect layer to spin up the Airfoil storage engine and
 its dependencies in a container.
 
 Docker is required.

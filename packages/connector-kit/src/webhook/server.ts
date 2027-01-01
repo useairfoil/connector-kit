@@ -96,11 +96,12 @@ const badRequest = (message: string) =>
 const readRawBody = (request: HttpServerRequest.HttpServerRequest) =>
   request.arrayBuffer.pipe(Effect.map((buffer) => new Uint8Array(buffer)));
 
+const JsonBody = Schema.fromJsonString(Schema.Unknown);
+
 const parseJson = (rawBody: Uint8Array) =>
-  Effect.try({
-    try: () => JSON.parse(new TextDecoder().decode(rawBody)),
-    catch: (cause) => new ConnectorError({ message: "Invalid webhook JSON", cause }),
-  });
+  Schema.decodeEffect(JsonBody)(new TextDecoder().decode(rawBody)).pipe(
+    Effect.mapError((cause) => new ConnectorError({ message: "Invalid webhook JSON", cause })),
+  );
 
 type RouterOptions = {
   readonly connectorName: string;

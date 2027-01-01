@@ -87,7 +87,7 @@ The Airfoil Storage Engine supports upsert operations on Iceberg rows. Use the
 `Iceberg.identifier` helper to annotate identifier rows (primary keys). This
 annotation must always be used last.
 
-Upsert operations replace the full row conten, for this reason the change feed
+Upsert operations replace the full row content, for this reason the change feed
 must include all fields. If the webhook events don't include all fields, the
 implementation must fetch the resource before pushing it into the engine.
 
